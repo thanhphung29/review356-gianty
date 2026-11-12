@@ -1,0 +1,483 @@
+{
+  "header": {
+    "nav": {
+      "howItWorks": "How It Works",
+      "successStories": "Success Stories",
+      "plans": "Plans",
+      "partnership": "Partnership",
+      "faq": "FAQ"
+    },
+    "currentLanguage": "EN",
+    "cta": "Free Diagnosis",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu"
+  },
+  "hero": {
+    "eyebrow": "<span class=\"eb-flag\"><img src=\"/japan-flag.webp\" alt=\"\" width=\"15\" height=\"10\" class=\"lang-flag\"></span> <span class=\"eb-hl\">Japan's #1</span> <span class=\"eb-sep\">·</span> <span class=\"eb-hl\">10,000+</span> <span class=\"eb-dim\">Stores</span> <span class=\"eb-sep\">·</span> <span class=\"eb-dim\">Boost</span> <span class=\"eb-hl\">Google Maps</span> <span class=\"eb-dim\">Traffic</span>",
+    "title": "Acquire new customers <span>on Google Maps</span>",
+    "lead": "Review365 partners with your business to attract authentic customer reviews, optimize Google Maps visibility, and protect your store's reputation.",
+    "howItWorksLink": "See How It Works <span>↓</span>",
+    "promise": {
+      "noFakeReviews": "<b>✓</b> No fake reviews",
+      "realCustomers": "<b>✓</b> Reviews from real customers"
+    },
+    "cta": "🚀 Free Diagnosis ↗",
+    "ctaNote": "No credit card required · GIANTY replies within the day",
+    "demoBadge": "<span class=\"demo-badge-dot\"></span>LIVE DEMO — Sample Diagnostic Report"
+  },
+  "trustStrip": {
+    "locations": {
+      "value": "10,000+",
+      "label": "Locations · Worldwide"
+    },
+    "reviews": {
+      "label": "AI-Collected Reviews"
+    },
+    "countries": {
+      "label": "Countries Deployed"
+    },
+    "goLive": {
+      "value": "1–3 days",
+      "label": "To Go Live"
+    }
+  },
+  "problem": {
+    "kicker": "EVERY DAY, CUSTOMERS ARE SEARCHING",
+    "title": "Your shop is doing great, but how can new customers find and trust you?",
+    "phone": {
+      "searchQuery": "quán ăn ngon gần đây",
+      "featuredShop": "Quán Góc Phố",
+      "yourShop": "Tiệm của bạn?"
+    },
+    "intro": "Customers don't know how good your store is — they only see <strong style=\"color:#17231f;\">star ratings, past reviews, and response speed.</strong> A decision is made in seconds.",
+    "checks": {
+      "visibility": {
+        "title": "Is your store showing up?",
+        "stat": "<span class=\"decision-stat\">–42%</span> impressions when your profile hasn't been updated in 90 days"
+      },
+      "reviews": {
+        "title": "Are your reviews fresh and trustworthy?",
+        "stat": "<span class=\"decision-stat\">97%</span> of satisfied customers leave without writing a review — only ~3% do"
+      },
+      "replies": {
+        "title": "Does the owner respond to customers?",
+        "stat": "<span class=\"decision-stat\">67%</span> of reviews go unanswered for 72+ hours — Google notices the silence"
+      }
+    },
+    "outcome": "If your profile is weak, customers quietly move on to competitors — and you'd never know.",
+    "warning": {
+      "label": "RISK WARNING",
+      "body": "Google removed <strong>292 million fake reviews</strong> in 2025. Purchasing fake reviews violates Google's policies and may result in <strong style=\"color:#ba493b;\">permanent removal from Google Maps</strong>.",
+      "badge": "Review365: 100% real reviews — fully policy compliant"
+    }
+  },
+  "solutions": {
+    "kicker": "THREE THINGS REVIEW365 DOES WITH YOU",
+    "title": "Attract. Nurture. Protect.",
+    "subtitle": "Every feature points to one goal: make your store more trustworthy in the eyes of new customers.",
+    "attract": {
+      "surveyImageAlt": "QR survey — the customer picks their experience",
+      "reviewImageAlt": "AI-drafted review, ready to post",
+      "label": "ATTRACT",
+      "title": "More genuine reviews, without prompting every customer.",
+      "flow": {
+        "scanQr": "Customer scans QR",
+        "answerSurvey": "Answers survey",
+        "aiDraft": "AI drafts a review optimized for Google Maps",
+        "postToMaps": "Customer copies and posts it to Maps"
+      }
+    },
+    "nurture": {
+      "replyImageAlt": "Review365 drafts the reply — the owner just sends it",
+      "label": "NURTURE",
+      "title": "Every review gets a timely reply.",
+      "description": "All reviews managed in one place. AI drafts replies in your chosen language — you approve and post in one tap."
+    },
+    "protect": {
+      "label": "PROTECT",
+      "title": "Proactively keeping your shop's reputation safe at all times.",
+      "description": "Get early alerts, properly categorize and handle negative reviews — before situations escalate."
+    }
+  },
+  "results": {
+    "title": "Success Stories",
+    "subtitle": "From Japan, Vietnam, Taiwan and worldwide",
+    "utage": {
+      "imageAlt": "UTAGE Yokocho store",
+      "location": "📍 Ho Chi Minh City, Vietnam",
+      "category": "Restaurant",
+      "reviewsLabel": "Reviews / 2 months",
+      "clickRateLabel": "Maps Click Rate",
+      "keyword": "\"Japanese restaurant\"",
+      "impressionsLabel": "Maps Impressions",
+      "menuClicksLabel": "Menu clicks/2 months",
+      "directionsLabel": "Directions/2 months"
+    },
+    "eng": {
+      "location": "📍 Ho Chi Minh City, Vietnam",
+      "category": "Hair & Beauty",
+      "reviewsLabel": "Reviews / 4 months",
+      "clickRateLabel": "Maps Click Rate",
+      "directionsLabel": "Directions/month"
+    },
+    "noRank": "None ",
+    "naruto": {
+      "name": "Halal Wagyu Yakiniku Naruto",
+      "location": "📍 Shibuya, Japan",
+      "category": "Restaurant",
+      "reviewsLabel": "Reviews / 10 months",
+      "impressionsLabel": "Maps Impressions",
+      "directionsLabel": "Directions/month"
+    },
+    "morimoto": {
+      "name": "Japanese Shokudo Morimoto",
+      "location": "📍 Taiwan",
+      "category": "Restaurant",
+      "reviewsLabel": "Reviews / 5 months",
+      "impressionsLabel": "Maps Impressions",
+      "keyword": "\"hamburg\" local search",
+      "menuClicksLabel": "Menu clicks/month"
+    }
+  },
+  "marquee": {
+    "industries": {
+      "food": "🍜 F&B & Food",
+      "beauty": "💆 Health & Beauty",
+      "medical": "🏥 Medical & Clinic",
+      "travel": "🏨 Accommodation & Travel",
+      "retail": "🛍️ Retail & Services",
+      "education": "🎓 Education & Training",
+      "repair": "🔧 Technical & Repair Services"
+    }
+  },
+  "trusted": {
+    "kicker": "TRUSTED",
+    "title": "Featured customers — across every industry",
+    "subtitle": "9,000+ stores in Japan • Restaurants · Spas · Clinics · Hotels · And many more",
+    "food": {
+      "title": "F&B & Food",
+      "tagline": "Attract diners every day"
+    },
+    "beauty": {
+      "title": "Health & Beauty",
+      "tagline": "Build reputation & footfall"
+    },
+    "medical": {
+      "title": "Medical & Clinic",
+      "tagline": "Patients choose you with confidence"
+    },
+    "hospitality": {
+      "title": "Accommodation & Services",
+      "tagline": "Fully booked all year round"
+    },
+    "closing": "Join thousands of stores growing with Review365."
+  },
+  "plan": {
+    "planName": "LIGHT PLAN · VIETNAM",
+    "intro": {
+      "title": "Start simple<br>No dedicated marketing team needed",
+      "getStarted": "Get Started",
+      "description": "Let Review365 run alongside your store through an entire business season.",
+      "setupNote": "GIANTY handles setup within 1–3 business days and supports you in Vietnamese.",
+      "badges": {
+        "noFakeReviews": "✓ No fake reviews",
+        "vatInvoice": "✓ VAT INVOICE",
+        "vietnameseSupport": "✓ VIETNAMESE-LANGUAGE SUPPORT"
+      },
+      "operatedBy": "Operated by GIANTY Vietnam × Yello Japan"
+    },
+    "card": {
+      "badge": "Co-Managed",
+      "savingsNote": "Enjoy more cost savings when purchasing through GIANTY Vietnam",
+      "cta": "Explore our plans ↗",
+      "note": "Consultation first — no commitment needed yet."
+    },
+    "features": {
+      "gbp": {
+        "title": "Connect Google Business Profile",
+        "detail": "Syncs directly with your Maps profile"
+      },
+      "qr": {
+        "title": "Create surveys & QR Codes per location",
+        "detail": "Ready to place on tables or at the counter the same day"
+      },
+      "keywords": {
+        "title": "Set up optimized local keywords",
+        "detail": "Google Maps keywords — set up by GIANTY experts, nothing for you to do"
+      },
+      "autoPost": {
+        "title": "Auto-post to GBP 2× per week",
+        "detail": "Your profile stays active — Google favors consistently active shops"
+      },
+      "replyDrafts": {
+        "title": "Response Drafting Support — Up to 30 reviews/week",
+        "detail": "Saves 3+ hours a week — the draft is done, you just hit post"
+      },
+      "dashboard": {
+        "title": "Basic monitoring dashboard",
+        "detail": "Ratings, reviews and trends — check from your phone anytime"
+      },
+      "brandPrompt": {
+        "title": "Brand-Aligned Response Prompt Setup",
+        "detail": "Maintains a professional tone aligned with your brand identity and guidelines"
+      },
+      "support": {
+        "title": "Vietnamese-language technical support",
+        "detail": "The GIANTY team replies within the business day"
+      }
+    }
+  },
+  "reassure": {
+    "kicker": "DEVELOPMENT PARTNERS",
+    "headingAria": "Japanese Technology – Pricing & Vietnam Operations Team",
+    "headingLine1": "Japanese Technology",
+    "headingLine2": "Pricing & Vietnam Operations Team",
+    "yello": {
+      "company": "Yello Corp. · Shinagawa, Tokyo",
+      "locationsLabel": "Locations",
+      "countriesLabel": "Countries",
+      "knownAs": "Known in Japan as: <strong style=\"color:#17231f;\">Kuchikomi 365</strong>"
+    },
+    "gianty": {
+      "role": "Official Distributor in Vietnam",
+      "benefits": {
+        "technical": "Technical deployment",
+        "support": "Vietnamese support",
+        "vatInvoice": "VAT invoicing",
+        "localPayment": "Local payment"
+      },
+      "footnote": "Business & Operations Partner for Review365 in Vietnam"
+    }
+  },
+  "contact": {
+    "kicker": "START FROM YOUR CURRENT PROFILE",
+    "title": "Where is your store losing<br>new customers?",
+    "description": "Get a short, plain-language Google Maps diagnosis — no technical jargon.",
+    "perks": {
+      "noCreditCard": "✓ No credit card required",
+      "sameDayReply": "✓ GIANTY responds same day"
+    },
+    "formA": {
+      "shopPlaceholder": "Your store name",
+      "industryAria": "Industry",
+      "industryPlaceholder": "Industry",
+      "industries": {
+        "food": "F&B & Food",
+        "beauty": "Health & Beauty",
+        "medical": "Medical & Clinic",
+        "travel": "Accommodation & Travel",
+        "retail": "Retail & Services",
+        "education": "Education & Training",
+        "repair": "Technical & Repair Services",
+        "other": "Other"
+      },
+      "branchesAria": "Number of branches",
+      "branchesPlaceholder": "Number of branches",
+      "phonePlaceholder": "Phone number / Zalo",
+      "emailPlaceholder": "Email",
+      "submit": "Free Diagnosis ↗",
+      "note": "GIANTY Vietnam responds within business hours",
+      "sending": "Sending…",
+      "sendError": "Failed to send. Please try again or contact us on Zalo.",
+      "errors": {
+        "required": "Please fill in all fields.",
+        "invalidEmail": "Invalid email address.",
+        "invalidPhone": "Invalid phone number.",
+        "captcha": "Please verify you are not a robot."
+      }
+    },
+    "signupUrl": "https://meo-tools.com/users/sign_up?agency=1i16qi24&locale=en",
+    "formB": {
+      "phonePlaceholder": "Phone number / Zalo",
+      "referralPlaceholder": "Referral Code (Optional)",
+      "submit": "Free Diagnosis ↗",
+      "gmailNote": "Please use the Gmail account that manages your store's Google Maps so the system can start the diagnosis.",
+      "guideUrl": "https://drive.google.com/file/d/1iu5uaA7nM1rpx7wR9pVN0znFFKJKiPop/view",
+      "guideLabel": "Registration Guide",
+      "errors": {
+        "required": "Please enter your phone number.",
+        "invalidPhone": "Invalid phone number.",
+        "captcha": "Please verify you are not a robot."
+      }
+    },
+    "successB": {
+      "title": "✓ Thank you for registering!",
+      "redirectTitle": "Redirecting to the Review365 account sign-up page (meo-tools.com)",
+      "gmailNote": "Please complete sign-up using the Gmail that manages your store's Google Maps.",
+      "countdown": "Redirecting automatically in {n}s",
+      "redirectNow": "Redirect now",
+      "blocked": "Please tap the button below.",
+      "titleManual": "Please proceed to the Review365 account sign-up page (meo-tools.com)"
+    },
+    "successA": {
+      "titleStyle": "font-size:22px;color:#E3A73C;font-weight:700;margin-bottom:6px;",
+      "title": "✓ Thank you for your request!",
+      "message": "Thank you for your interest in Review365.<br>Please check your inbox for the registration link and support details."
+    }
+  },
+  "partner": {
+    "kicker": "Partnership opportunities",
+    "title": "Grow with Review365",
+    "subtitle": "Choose the way that suits you best",
+    "salesPartner": {
+      "title": "Sales Partner",
+      "tagline": "Attractive commissions, flexible hours",
+      "copyLinkAria": "Copy link to the Sales Partner card",
+      "benefits": {
+        "commission": "Refer customers and earn commission",
+        "flexibleHours": "Flexible hours, no fixed schedule",
+        "training": "Full sales materials and training provided",
+        "audience": "For freelancers, agencies and brokers"
+      },
+      "cta": "Become a Partner"
+    },
+    "linkCopied": "Link copied!",
+    "intern": {
+      "title": "Sales Intern",
+      "tagline": "Hands-on B2B sales from day one",
+      "copyLinkAria": "Copy link to the Sales Intern card",
+      "benefits": {
+        "location": "Work in Ho Chi Minh City or remotely",
+        "learning": "Learn real-world sales processes",
+        "commission": "Commission on every closed deal",
+        "fullTime": "Chance to become a full-time employee with strong results"
+      },
+      "cta": "Apply for Internship"
+    }
+  },
+  "faq": {
+    "kicker": "FAQ",
+    "title": "Frequently<br>Asked Questions",
+    "contactNote": "If your question isn't covered here, <br class=\"faq-contact-break\"><a href=\"https://zalo.me/3120150977239370107\" target=\"_blank\" rel=\"noopener\" style=\"color:rgb(14 70 64);font-weight:700;text-decoration:underline;text-underline-offset:3px;\">contact us directly.</a>",
+    "fakeReviews": {
+      "question": "Does Review365 create fake reviews?<span class=\"faq-plus\">+</span>",
+      "answer": "No. Review365 helps real customers share real experiences. Customers choose their own star rating, edit the content themselves, and decide whether to post on Google Maps. Fully compliant with Google's policies."
+    },
+    "setup": {
+      "question": "How long does setup take? Is technical knowledge required?<span class=\"faq-plus\">+</span>",
+      "answer": "Simple Setup: Just place the QR code on your tables or at the checkout counter, and you can start collecting reviews right away."
+    },
+    "gianty": {
+      "question": "Who is GIANTY? Do you issue VAT invoices?<span class=\"faq-plus\">+</span>",
+      "answer": "GIANTY is the official Review365 distributor in Vietnam. We offer Vietnamese-language contracts, full VAT invoicing, local payment options."
+    },
+    "ranking": {
+      "question": "Can you guarantee Top 3 ranking?<span class=\"faq-plus\">+</span>",
+      "answer": "No service can guarantee a fixed ranking. Positions depend on relevance, distance, and competition. Review365 helps you proactively manage the factors that can be improved."
+    },
+    "whyGianty": {
+      "question": "Why should businesses in Vietnam register for Review365 through GIANTY?<span class=\"faq-plus\">+</span>",
+      "intro": "GIANTY is the official distributor of Review365 dedicated to the Vietnamese market. Registering through GIANTY unlocks full local support privileges:",
+      "points": {
+        "language": "<strong>100% Vietnamese Language Support:</strong> Direct onboarding, consulting, and troubleshooting by local experts in Vietnam (eliminating the need for Japanese or English communication).",
+        "payment": "<strong>Seamless Payment &amp; Legal Compliance:</strong> Issuance of official VAT invoices under Vietnamese regulations and fast domestic bank transfer options.",
+        "localMarket": "<strong>Optimized for the Local Market:</strong> Feature configurations and review strategies tailored specifically to the search behaviors of Google Maps users in Vietnam."
+      }
+    }
+  },
+  "fab": {
+    "zaloAria": "Message on Zalo",
+    "supportAria": "Support",
+    "supportLabel": "ONLINE SUPPORT",
+    "diagnosisAria": "Free Diagnosis",
+    "diagnosisArcTop": "DIAGNOSIS",
+    "diagnosisArcBottom": "FREE",
+    "zaloWelcome": "Happy to help you!",
+    "korivaLocale": "en"
+  },
+  "footer": {
+    "tagline": "A SaaS solution that boosts your Google Maps visibility and brings in new customers",
+    "product": {
+      "heading": "PRODUCT",
+      "howItWorks": "How It Works",
+      "results": "Real Results",
+      "lightPlan": "Light Plan"
+    },
+    "contactHeading": "CONTACT",
+    "socialHeading": "SOCIAL",
+    "aboutHeading": "ABOUT US",
+    "terms": "Terms of Service"
+  },
+  "termsModal": {
+    "closeAria": "Close",
+    "title": "Terms of Service",
+    "intro": {
+      "owner": "This website is owned and managed by GIANTY VIETNAM Co., Ltd. (hereinafter referred to as \"GIANTY VN\"). The information published on this website is intended to provide information regarding 365 Review, a Software as a Service (SaaS).",
+      "changes": "GIANTY VN reserves the right to modify the policies and terms of use stated on this website at any time. These modifications will take effect immediately upon being posted on this website <a href=\"https://review365.vn/\" target=\"_blank\" rel=\"noopener\" style=\"color:#0d4640;text-decoration:underline;text-underline-offset:2px;\">https://review365.vn/</a>. You are responsible for periodically reviewing relevant changes when using this website <a href=\"https://review365.vn\" target=\"_blank\" rel=\"noopener\" style=\"color:#0d4640;text-decoration:underline;text-underline-offset:2px;\">https://review365.vn</a>.",
+      "readCarefully": "Please read these Terms of Use carefully before accessing this website.",
+      "acceptance": "By accessing or using the content and images on GIANTY VN's website, the user (hereinafter referred to as \"the customer\") is deemed to have read, understood, and agreed to comply with the provisions of these Terms. If you do not agree to these Terms, please do not use this website.",
+      "legality": "GIANTY VN is responsible for ensuring the legality of the content on the website provided to users. All information, images, and all content published on the website shall comply with legal regulations and not contravene the good customs of Vietnam."
+    },
+    "definitions": {
+      "heading": "1. Definitions",
+      "domain": "Domain name: <a href=\"https://review365.vn/\" target=\"_blank\" rel=\"noopener\" style=\"color:#0d4640;text-decoration:underline;text-underline-offset:2px;\">https://review365.vn/</a> is the electronic information site of GIANTY VIETNAM Co., Ltd.",
+      "terms": "Terms of Use refers to this document, also referred to as \"these Terms\".",
+      "resources": "Resources include, but are not limited to, information, images, audio files, and other information and materials on this website.",
+      "user": "User refers to any person who can access this website to use the website and its resources, and may be referred to as \"you\" within these Terms."
+    },
+    "ip": {
+      "heading": "2. Intellectual Property Rights",
+      "ownership": "All resources within this website belong to GIANTY VN and/or its licensors and are protected by intellectual property laws, including matters concerning copyrights, trademarks, brands, and other objects. Intellectual property rights are also protected in many other countries based on multilateral and bilateral international treaties.",
+      "otherUse": "Any other use, including the reproduction, modification, republication, transmission, distribution, licensing, sale, or publication of part or all of the resources without prior written consent from GIANTY VN is prohibited."
+    },
+    "restrictions": {
+      "heading": "3. Restrictions on Use",
+      "intro": "GIANTY VN does not permit any of the following acts regarding any use of this website and/or its resources:",
+      "items": {
+        "againstState": "Acts against the Socialist Republic of Vietnam.",
+        "personalFreedom": "Acts that infringe upon the personal freedom of others, and/or acts that insult, defame, or slander others, and/or acts that cause damage or disadvantage to others.",
+        "publicOrder": "Acts that disturb public order and/or acts that fall under criminal penalties.",
+        "personalData": "Acts of disseminating or distributing third-party personal information without the individual's consent.",
+        "commercialUse": "Use for business and/or commercial purposes such as contests, gambling, bartering, advertising, or multi-level marketing without our prior written consent.",
+        "viruses": "Sending computer files infected with viruses that cause damage to the operation of other computers.",
+        "automatedAccess": "Using robots, spiders, and/or any automated devices, or manually monitoring and collecting resources from this website for reuse purposes without our prior written permission.",
+        "interference": "Using devices, software, and/or processes that interfere or attempt to interfere with the operation of this website.",
+        "illegal": "Acts deemed illegal under applicable laws and/or any prohibited acts.",
+        "giantyRights": "Acts that infringe upon the legal rights and interests of GIANTY VN.",
+        "inappropriate": "Any acts that we deem inappropriate."
+      }
+    },
+    "disclaimer": {
+      "heading": "4. Disclaimer",
+      "acceptRisk": "By agreeing to use this website, you are deemed to have accepted the risks that may occur. Therefore:",
+      "accuracy": "We do not guarantee the accuracy, completeness, or suitability for the user's purpose, but we will do our best to meet those requests. When using the resources on this website, you shall accept the risks at your own responsibility. Resources are for reference information only.",
+      "viruses": "The server hosting this website may be infected with viruses or other components that could harm your computer or property when accessing and/or using this website and/or its resources. We are not responsible for any loss or damage caused by the use, access, or inability to use or access this website.",
+      "suspension": "This website may suspend and/or discontinue the services provided at any time without notice. GIANTY VN shall not be liable for any damage caused by the modification or change of content, or the inability to use this website, even if we have been notified in advance of the possibility of such damage.",
+      "products": "The products and services published on this website are not necessarily valid at all times and in all locations. The introduction of products or services on this website does not imply that those products or services are always valid in the user's specific location.",
+      "thirdPartyLinks": "The GIANTY VN website may contain links to third-party websites, but these links are provided solely to offer references to useful information sources for GIANTY VN website users. GIANTY VN assumes no responsibility for the content, products, or services of linked websites, including the accuracy, completeness, or reliability of information on third-party websites. In such cases, users are not bound by or subject to these Terms of Use. Therefore, users should carefully review the terms of use of those websites."
+    },
+    "giantyRights": {
+      "heading": "5. Rights and Responsibilities of GIANTY VN",
+      "modify": "GIANTY VN reserves the right to modify and/or terminate part or all of the content and functions of this website without prior notice to users.",
+      "securityMeasures": "GIANTY VN reserves the right to implement security measures to protect against and prevent unauthorized access, unauthorized alteration, leakage, or destruction of information.",
+      "securityMeasuresData": "GIANTY VN reserves the right to implement security measures to protect against and prevent unauthorized access, unauthorized alteration, leakage, or destruction of information on the website. When using the website, information is transmitted via means/equipment outside the control of GIANTY VN. Therefore, GIANTY VN assumes no responsibility for delays, failures, or interruptions in data or other information transmitted in connection with the use of the website.",
+      "rejectContent": "GIANTY VN reserves the right to reject certain information or materials provided by users without any obligation to state the reason."
+    },
+    "userRights": {
+      "heading": "6. Rights and Responsibilities of Users",
+      "compliance": "Users shall guarantee compliance with laws and regulations regarding the use of GIANTY VN's website. Specifically, this includes not interfering with or affecting other users' use of the website, and not obstructing the operation or management of GIANTY VN's website.",
+      "acknowledgement": "Users shall fully acknowledge and agree that GIANTY VN and/or its group companies, related departments, and employees assume no responsibility for any loss, damage, or expense arising from any decision made by the user regarding the use of information on this website, regardless of the reason.",
+      "disagree": "If you do not agree to any of the terms of use regarding the information on this website or the use of information on this website, the sole solution is to stop accessing the website or using the information."
+    },
+    "general": {
+      "heading": "7. General Provisions",
+      "governingLaw": "These Terms of Use shall be governed by the laws of Vietnam.",
+      "entireAgreement": "This notice and all Terms of Use constitute the entire agreement between GIANTY VN and you regarding the use of information on the website. GIANTY VN may change the content of this notice at any time by updating the website. We recommend that you visit the website regularly to review these binding provisions.",
+      "contact": "If you have any comments or requests, please contact us at the following email address: <a href=\"mailto:review365@gianty.com.vn\" style=\"color:#0d4640;text-decoration:underline;text-underline-offset:2px;\">review365@gianty.com.vn</a>"
+    }
+  },
+  "meta": {
+    "viewport": "width=device-width, initial-scale=1",
+    "title": "Review365 — Acquire new customers on Google Maps",
+    "description": "Review365 partners with your business to attract authentic customer reviews, optimize Google Maps visibility, and protect your store's reputation.",
+    "og:title": "Review365 — Acquire new customers on Google Maps",
+    "og:description": "Review365 partners with your business to attract authentic customer reviews, optimize Google Maps visibility, and protect your store's reputation.",
+    "og:type": "website",
+    "og:url": "https://review365.vn/",
+    "og:image": "https://review365.vn/thumb-op.jpg",
+    "og:locale": "vi_VN",
+    "twitter:card": "summary_large_image",
+    "twitter:image": "https://review365.vn/thumb-op.png",
+    "canonical": "https://review365.vn/en.html"
+  }
+}

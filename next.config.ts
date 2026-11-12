@@ -1,7 +1,26 @@
 import type { NextConfig } from "next";
+import { existsSync, readFileSync } from "node:fs";
+import { parseEnv } from "node:util";
+import createNextIntlPlugin from "next-intl/plugin";
+
+const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
+
+/*
+ * Environments (Next.js only loads .env.development/.production/.test by itself):
+ *  - staging:    `next dev` (default) or `APP_ENV=staging next build`  -> .env.staging (loaded here)
+ *  - production: `next build` / `next start`                           -> .env.production (loaded by Next)
+ * .env.local is loaded by Next and always wins: keys it defines are never overridden here.
+ */
+const appEnv = process.env.APP_ENV ?? (process.env.NODE_ENV === "production" ? "production" : "staging");
+if (appEnv === "staging") {
+  const read = (file: string) => (existsSync(file) ? parseEnv(readFileSync(file, "utf8")) : {});
+  const local = read(".env.local");
+  for (const [key, value] of Object.entries(read(".env.staging"))) {
+    if (!(key in local) && value !== undefined) process.env[key] = value;
+  }
+}
 
 const nextConfig: NextConfig = {
-  /* config options here */
   experimental: {
     agentFeedback: true,
   },
@@ -15,6 +34,14 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async redirects() {
+    // Legacy static pages -> new locale routes
+    return [
+      { source: "/index.html", destination: "/", permanent: true },
+      { source: "/en.html", destination: "/en", permanent: true },
+      { source: "/jp.html", destination: "/jp", permanent: true },
+    ];
+  },
 };
 
-export default nextConfig;
+export default withNextIntl(nextConfig);

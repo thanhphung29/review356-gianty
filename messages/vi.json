@@ -1,0 +1,483 @@
+{
+  "header": {
+    "nav": {
+      "howItWorks": "Cách hoạt động",
+      "successStories": "Câu chuyện thành công",
+      "plans": "Gói dịch vụ",
+      "partnership": "Hợp tác",
+      "faq": "Giải đáp"
+    },
+    "currentLanguage": "VI",
+    "cta": "Chẩn đoán miễn phí",
+    "menuOpen": "Mở menu",
+    "menuClose": "Đóng menu"
+  },
+  "hero": {
+    "eyebrow": "<span class=\"eb-flag\"><img src=\"/japan-flag.webp\" alt=\"\" width=\"15\" height=\"10\" class=\"lang-flag\"></span> <span class=\"eb-hl\">#1 Nhật Bản</span> <span class=\"eb-sep\">·</span> <span class=\"eb-hl\">10,000+</span> <span class=\"eb-dim\">cửa hàng</span> <span class=\"eb-sep\">·</span> <span class=\"eb-dim\">Tăng khách</span> <span class=\"eb-hl\">Google Maps</span>",
+    "title": "Thu hút khách mới <span>trên Google Maps</span>",
+    "lead": "Review365 đồng hành cùng bạn thu hút đánh giá thật từ khách hàng, tối ưu hiển thị Google Maps và bảo vệ uy tín của cửa hàng.",
+    "howItWorksLink": "Xem cách hoạt động <span>↓</span>",
+    "promise": {
+      "noFakeReviews": "<b>✓</b> Không review ảo",
+      "realCustomers": "<b>✓</b> Review từ khách thật"
+    },
+    "cta": "🚀 Chẩn đoán miễn phí ↗",
+    "ctaNote": "Không cần thẻ tín dụng · GIANTY phản hồi trong ngày",
+    "demoBadge": "<span class=\"demo-badge-dot\"></span>LIVE DEMO — Mẫu Báo Cáo Chẩn Đoán"
+  },
+  "trustStrip": {
+    "locations": {
+      "value": "10.000+",
+      "label": "Địa điểm tin dùng · Toàn cầu"
+    },
+    "reviews": {
+      "label": "Đánh giá AI thu thập"
+    },
+    "countries": {
+      "label": "Quốc gia triển khai"
+    },
+    "goLive": {
+      "value": "1–3 ngày",
+      "label": "Để bắt đầu vận hành"
+    }
+  },
+  "problem": {
+    "kicker": "MỖI NGÀY, KHÁCH VẪN ĐANG TÌM",
+    "title": "Cửa hàng mình làm tốt, nhưng làm sao để khách mới tìm thấy và tin tưởng?",
+    "phone": {
+      "searchQuery": "cửa hàng gần đây",
+      "featuredShop": "Cửa Hàng Góc Phố",
+      "yourShop": "Cửa hàng của bạn?"
+    },
+    "intro": "Khách không biết cửa hàng bạn tốt đến đâu — họ chỉ thấy <strong style=\"color:#17231f;\">số sao, lời khách cũ và tốc độ phản hồi.</strong> Quyết định xong trong vài giây.",
+    "checks": {
+      "visibility": {
+        "title": "Cửa hàng có xuất hiện không?",
+        "stat": "<span class=\"decision-stat\">–42%</span> lượt hiển thị khi hồ sơ không cập nhật 90 ngày"
+      },
+      "reviews": {
+        "title": "Review có đủ mới và đáng tin không?",
+        "stat": "<span class=\"decision-stat\">97%</span> khách hài lòng nhưng ra về im lặng — chỉ ~3% tự nhớ viết"
+      },
+      "replies": {
+        "title": "Chủ cửa hàng có chăm sóc khách không?",
+        "stat": "<span class=\"decision-stat\">67%</span> review bị bỏ sót &gt;72 giờ — Google ghi nhận sự im lặng"
+      }
+    },
+    "outcome": "Nếu hồ sơ yếu, khách chuyển sang cửa hàng khác mà bạn không hề biết.",
+    "warning": {
+      "label": "CẢNH BÁO RỦI RO",
+      "body": "Google xóa <strong>292 triệu review giả</strong> năm 2025. Nghị định 24/2025 của Việt Nam phạt hành vi mua review ảo, đồng thời có thể <strong style=\"color:#ba493b;\">xóa vĩnh viễn hồ sơ Maps</strong>.",
+      "badge": "Review365: 100% review từ khách thật — an toàn tuyệt đối"
+    }
+  },
+  "solutions": {
+    "kicker": "BA VIỆC REVIEW365 LÀM CÙNG BẠN",
+    "title": "Thu hút. Chăm sóc. Bảo vệ.",
+    "subtitle": "Mọi tính năng đều quay về một mục tiêu: giúp cửa hàng đáng tin hơn trong mắt khách mới.",
+    "attract": {
+      "surveyImageAlt": "Khảo sát QR — khách chọn trải nghiệm",
+      "reviewImageAlt": "AI soạn sẵn review để khách đăng lên Maps",
+      "label": "THU HÚT",
+      "title": "Thêm phản hồi thật, không cần nhắc từng khách.",
+      "flow": {
+        "scanQr": "Khách quét QR",
+        "answerSurvey": "Trả lời khảo sát",
+        "aiDraft": "AI soạn review theo chuẩn tối ưu Google Maps",
+        "postToMaps": "Khách copy để đăng lên Maps"
+      }
+    },
+    "nurture": {
+      "replyImageAlt": "Review365 soạn sẵn phản hồi, chủ cửa hàng chỉ việc gửi",
+      "label": "CHĂM SÓC",
+      "title": "Mọi review đều được phản hồi đúng lúc.",
+      "description": "Tất cả review cùng 1 nơi quản lý. AI soạn phản hồi theo ngôn ngữ bạn chọn — bạn duyệt và đăng trong một chạm."
+    },
+    "protect": {
+      "label": "BẢO VỆ",
+      "title": "Luôn chủ động giữ gìn uy tín của cửa hàng.",
+      "description": "Nhận cảnh báo sớm, phân loại và xử lý review tiêu cực đúng cách — không để tình huống lan rộng."
+    }
+  },
+  "results": {
+    "title": "Câu chuyện thành công",
+    "subtitle": "Từ Nhật Bản, Việt Nam, Đài Loan và toàn cầu",
+    "utage": {
+      "imageAlt": "Cửa hàng UTAGE Yokocho",
+      "location": "📍 TP. HCM, Việt Nam",
+      "category": "Nhà Hàng",
+      "reviewsLabel": "Review / 2 tháng",
+      "clickRateLabel": "Tỷ lệ click Maps",
+      "keyword": "\"Nhà hàng Nhật Bản\"",
+      "impressionsLabel": "Lượt hiển thị Maps",
+      "menuClicksLabel": "Menu clicks/2 tháng",
+      "directionsLabel": "Lượt tìm đường/2 tháng"
+    },
+    "eng": {
+      "location": "📍 TP. HCM, Việt Nam",
+      "category": "Hair & Beauty",
+      "reviewsLabel": "Review / 4 tháng",
+      "clickRateLabel": "Tỷ lệ click Maps",
+      "directionsLabel": "Lượt tìm đường/tháng"
+    },
+    "noRank": "Không có ",
+    "naruto": {
+      "name": "Halal Wagyu Yakiniku Naruto",
+      "location": "📍 Shibuya, Nhật Bản",
+      "category": "Nhà Hàng",
+      "reviewsLabel": "Review / 10 tháng",
+      "impressionsLabel": "Lượt hiển thị Maps",
+      "directionsLabel": "Lượt tìm đường/tháng"
+    },
+    "morimoto": {
+      "name": "Japanese Shokudo Morimoto",
+      "location": "📍 Đài Loan",
+      "category": "Nhà Hàng",
+      "reviewsLabel": "Review / 5 tháng",
+      "impressionsLabel": "Lượt hiển thị Maps",
+      "keyword": "\"hamburg\" tìm kiếm khu vực",
+      "menuClicksLabel": "Menu clicks/tháng"
+    }
+  },
+  "marquee": {
+    "industries": {
+      "food": "🍜 F&B & Ẩm thực",
+      "beauty": "💆 Sức khỏe & Làm đẹp",
+      "medical": "🏥 Y tế & Phòng khám",
+      "travel": "🏨 Lưu trú & Du lịch",
+      "retail": "🛍️ Bán lẻ & Dịch vụ",
+      "education": "🎓 Giáo dục & Đào tạo",
+      "repair": "🔧 Dịch vụ kỹ thuật & Sửa chữa"
+    }
+  },
+  "trusted": {
+    "kicker": "ĐƯỢC TIN DÙNG",
+    "title": "Khách hàng tiêu biểu — đa dạng ngành nghề",
+    "subtitle": "9,000+ cửa hàng tại Nhật Bản • Nhà hàng · Spa · Phòng khám · Khách sạn · Và nhiều hơn",
+    "food": {
+      "title": "F&B & Ẩm thực",
+      "tagline": "Thu hút thực khách mỗi ngày"
+    },
+    "beauty": {
+      "title": "Sức khỏe & Làm đẹp",
+      "tagline": "Xây dựng uy tín & lượng khách"
+    },
+    "medical": {
+      "title": "Y tế & Phòng khám",
+      "tagline": "Bệnh nhân tin tưởng lựa chọn"
+    },
+    "hospitality": {
+      "title": "Lưu trú & Dịch vụ",
+      "tagline": "Kín phòng, kín lịch quanh năm"
+    },
+    "closing": "Cùng hàng nghìn cửa hàng đang phát triển với Review365."
+  },
+  "plan": {
+    "planName": "GÓI DỊCH VỤ · VIỆT NAM",
+    "intro": {
+      "title": "Bắt đầu gọn nhẹ<br>Không cần đội marketing riêng",
+      "getStarted": "Bắt đầu ngay",
+      "description": "Để Review365 chạy cùng cửa hàng trong một mùa kinh doanh.",
+      "setupNote": "GIANTY hỗ trợ thiết lập trong 1–3 ngày làm việc và đồng hành bằng tiếng Việt.",
+      "badges": {
+        "noFakeReviews": "✓ Không review ảo",
+        "vatInvoice": "✓ HÓA ĐƠN VAT",
+        "vietnameseSupport": "✓ HỖ TRỢ TIẾNG VIỆT"
+      },
+      "operatedBy": "Vận hành bởi GIANTY Vietnam × Yello Japan"
+    },
+    "card": {
+      "badge": "Gói Đồng Hành",
+      "savingsNote": "Chi phí tiết kiệm hơn khi mua qua GIANTY Việt Nam",
+      "cta": "Tìm hiểu gói dịch vụ ↗",
+      "note": "Tư vấn trước, chưa cần cam kết ngay."
+    },
+    "features": {
+      "gbp": {
+        "title": "Kết nối Google Business Profile",
+        "detail": "Đồng bộ trực tiếp với hồ sơ Maps của bạn"
+      },
+      "qr": {
+        "title": "Tạo khảo sát & QR Code cho từng cửa hàng",
+        "detail": "Sẵn sàng đặt tại bàn hoặc quầy ngay trong ngày"
+      },
+      "keywords": {
+        "title": "Cài đặt từ khóa địa phương tối ưu",
+        "detail": "Từ khóa Google Maps — chuyên gia GIANTY cài, bạn không cần lo"
+      },
+      "autoPost": {
+        "title": "Đăng bài GBP tự động 2 lần / tuần",
+        "detail": "Hồ sơ luôn active — Google ưu tiên cửa hàng hoạt động đều"
+      },
+      "replyDrafts": {
+        "title": "Hỗ trợ soạn nội dung phản hồi — Tối đa 30 review/tuần",
+        "detail": "Tiết kiệm 3+ giờ/tuần — soạn xong, bạn chỉ nhấn đăng"
+      },
+      "dashboard": {
+        "title": "Dashboard theo dõi cơ bản",
+        "detail": "Rating, review và xu hướng — xem trên điện thoại mọi lúc"
+      },
+      "brandPrompt": {
+        "title": "Cài đặt câu lệnh (prompt) phản hồi chuẩn thương hiệu",
+        "detail": "Giữ văn phong chuyên nghiệp, đúng định hướng và nhận diện thương hiệu"
+      },
+      "support": {
+        "title": "Hỗ trợ kỹ thuật tiếng Việt",
+        "detail": "Đội ngũ GIANTY phản hồi trong ngày làm việc"
+      }
+    }
+  },
+  "reassure": {
+    "kicker": "ĐỐI TÁC PHÁT TRIỂN",
+    "headingAria": "Công nghệ Nhật – Giá & Đội ngũ vận hành Việt",
+    "headingLine1": "Công nghệ Nhật",
+    "headingLine2": "Giá & Đội ngũ vận hành Việt",
+    "yello": {
+      "company": "イエロ株式会社 · Shinagawa, Tokyo",
+      "locationsLabel": "Địa điểm",
+      "countriesLabel": "Quốc gia",
+      "knownAs": "Tên tại Nhật: <strong style=\"color:#17231f;\">Kuchikomi 365</strong>"
+    },
+    "gianty": {
+      "role": "Đại lý chính thức tại Việt Nam",
+      "benefits": {
+        "technical": "Triển khai kỹ thuật",
+        "support": "Hỗ trợ tiếng Việt",
+        "vatInvoice": "Xuất hóa đơn VAT",
+        "localPayment": "Thanh toán nội địa"
+      },
+      "footnote": "Đối tác kinh doanh & vận hành Review365 tại thị trường Việt Nam."
+    }
+  },
+  "contact": {
+    "kicker": "BẮT ĐẦU TỪ HỒ SƠ HIỆN TẠI CỦA BẠN",
+    "title": "Cửa hàng của bạn đang bỏ lỡ<br>khách mới ở đâu?",
+    "description": "Nhận một buổi chẩn đoán Google Maps ngắn, dễ hiểu và không dùng thuật ngữ kỹ thuật.",
+    "perks": {
+      "noCreditCard": "✓ Không cần thẻ tín dụng",
+      "sameDayReply": "✓ GIANTY phản hồi trong ngày"
+    },
+    "formA": {
+      "shopPlaceholder": "Tên cửa hàng của bạn",
+      "industryAria": "Ngành nghề",
+      "industryPlaceholder": "Ngành nghề",
+      "industries": {
+        "food": "F&B & Ẩm thực",
+        "beauty": "Sức khỏe & Làm đẹp",
+        "medical": "Y tế & Phòng khám",
+        "travel": "Lưu trú & Du lịch",
+        "retail": "Bán lẻ & Dịch vụ",
+        "education": "Giáo dục & Đào tạo",
+        "repair": "Dịch vụ kỹ thuật & Sửa chữa",
+        "other": "Khác"
+      },
+      "branchesAria": "Số chi nhánh",
+      "branchesPlaceholder": "Số chi nhánh",
+      "phonePlaceholder": "Số điện thoại / Zalo",
+      "emailPlaceholder": "Email",
+      "submit": "Chẩn đoán miễn phí ↗",
+      "note": "GIANTY Vietnam phản hồi trong ngày làm việc",
+      "sending": "Đang gửi…",
+      "sendError": "Gửi lỗi, vui lòng thử lại hoặc liên hệ qua Zalo.",
+      "errors": {
+        "required": "Vui lòng điền đầy đủ thông tin.",
+        "invalidEmail": "Email không hợp lệ.",
+        "invalidPhone": "Số điện thoại không hợp lệ.",
+        "captcha": "Vui lòng xác nhận bạn không phải robot."
+      }
+    },
+    "signupUrl": "https://meo-tools.com/users/sign_up?agency=1i16qi24&locale=en",
+    "formB": {
+      "phonePlaceholder": "Số điện thoại / Zalo",
+      "referralPlaceholder": "Mã giới thiệu (Tùy chọn)",
+      "submit": "Chẩn đoán miễn phí ↗",
+      "gmailNote": "Bạn cần dùng Gmail đang quản lý Google Maps của cửa hàng để hệ thống bắt đầu chẩn đoán.",
+      "guideUrl": "https://drive.google.com/file/d/1xyfvzY2cjSGpS7veM6hPeN69fctRixaL/view",
+      "guideLabel": "Hướng dẫn đăng ký",
+      "errors": {
+        "required": "Vui lòng nhập số điện thoại.",
+        "invalidPhone": "Số điện thoại không hợp lệ.",
+        "captcha": "Vui lòng xác nhận bạn không phải robot."
+      }
+    },
+    "successB": {
+      "title": "✓ Cám ơn bạn đã đăng ký!",
+      "redirectTitle": "Đang chuyển sang trang đăng ký tài khoản Review365 (meo-tools.com)",
+      "gmailNote": "Vui lòng hoàn tất đăng ký bằng Gmail đang quản lý Google Maps của cửa hàng bạn.",
+      "countdown": "Tự động chuyển hướng sau {n}s",
+      "redirectNow": "Chuyển hướng ngay",
+      "blocked": "Vui lòng nhấn nút bên dưới.",
+      "titleManual": "Hãy chuyển sang trang đăng ký tài khoản Review365 (meo-tools.com)"
+    },
+    "successA": {
+      "titleStyle": "font-size:22px;color:#E3A73C;font-weight:700;margin-bottom:6px;",
+      "title": "✓ Cảm ơn bạn đã gửi yêu cầu!",
+      "message": "Cảm ơn bạn đã quan tâm và gửi yêu cầu tới Review365.<br>Vui lòng kiểm tra email để nhận link đăng ký và thông tin hỗ trợ nhé."
+    }
+  },
+  "partner": {
+    "kicker": "Cơ hội hợp tác",
+    "title": "Cùng Review365 phát triển",
+    "subtitle": "Chọn cách đồng hành phù hợp với bạn",
+    "salesPartner": {
+      "title": "Sales Partner",
+      "tagline": "Hoa hồng hấp dẫn, tự do thời gian",
+      "copyLinkAria": "Copy link tới card Sales Partner",
+      "benefits": {
+        "commission": "Giới thiệu khách hàng và nhận hoa hồng",
+        "flexibleHours": "Tự do thời gian, không ràng buộc lịch làm việc",
+        "training": "Được hỗ trợ tài liệu và đào tạo đầy đủ",
+        "audience": "Phù hợp với freelancer, đại lý, môi giới"
+      },
+      "cta": "Đăng ký làm Partner"
+    },
+    "linkCopied": "Đã copy link!",
+    "intern": {
+      "title": "Sales Intern",
+      "tagline": "Thực chiến sales B2B từ ngày đầu",
+      "copyLinkAria": "Copy link tới card Sales Intern",
+      "benefits": {
+        "location": "Làm việc tại TP.HCM hoặc từ xa",
+        "learning": "Học quy trình bán hàng thực tế",
+        "commission": "Hoa hồng khi chốt được hợp đồng",
+        "fullTime": "Cơ hội trở thành nhân viên chính thức khi đạt hiệu quả tốt"
+      },
+      "cta": "Nộp đơn Intern"
+    }
+  },
+  "faq": {
+    "kicker": "FAQ",
+    "title": "Giải đáp<br>thắc mắc",
+    "contactNote": "Nếu câu hỏi của bạn chưa có ở đây, <br class=\"faq-contact-break\"><a href=\"https://zalo.me/3120150977239370107\" target=\"_blank\" rel=\"noopener\" style=\"color:rgb(14 70 64);font-weight:700;text-decoration:underline;text-underline-offset:3px;\">liên hệ chúng tôi ngay nhé.</a>",
+    "fakeReviews": {
+      "question": "Review365 có tạo review giả không?<span class=\"faq-plus\">+</span>",
+      "answer": "Không. Review365 hỗ trợ khách thật chia sẻ trải nghiệm thật. Khách tự chọn số sao, tự chỉnh nội dung và tự quyết định có đăng lên Google Maps hay không. Hoàn toàn tuân thủ chính sách Google."
+    },
+    "setup": {
+      "question": "Thiết lập mất bao lâu? Cần biết kỹ thuật không?<span class=\"faq-plus\">+</span>",
+      "answer": "Cài đặt đơn giản: chỉ cần đặt mã QR lên bàn hoặc tại quầy thanh toán, và bạn có thể bắt đầu thu thập đánh giá ngay lập tức."
+    },
+    "gianty": {
+      "question": "GIANTY là ai? Có xuất hóa đơn VAT không?<span class=\"faq-plus\">+</span>",
+      "answer": "GIANTY là đại lý chính thức Review365 tại Việt Nam. Ký hợp đồng tiếng Việt, xuất đầy đủ hóa đơn VAT, thanh toán nội địa."
+    },
+    "ranking": {
+      "question": "Có thể đảm bảo cửa hàng lên Top 3 không?<span class=\"faq-plus\">+</span>",
+      "answer": "Không dịch vụ nào có thể đảm bảo vị trí cố định. Thứ hạng phụ thuộc mức liên quan, khoảng cách và cạnh tranh. Review365 giúp bạn chủ động chăm sóc những yếu tố có thể cải thiện được."
+    },
+    "whyGianty": {
+      "question": "Vì sao cửa hàng/doanh nghiệp tại Việt Nam nên đăng ký mua Review365 qua GIANTY?<span class=\"faq-plus\">+</span>",
+      "intro": "GIANTY là đơn vị phân phối chính thức của Review365 dành riêng cho thị trường Việt Nam. Đăng ký qua GIANTY giúp bạn nhận trọn bộ đặc quyền hỗ trợ địa phương:",
+      "points": {
+        "language": "<strong>Hỗ trợ 100% tiếng Việt:</strong> Đội ngũ chuyên gia tư vấn, cài đặt và xử lý sự cố trực tiếp tại Việt Nam (thay vì giao tiếp bằng tiếng Nhật/Anh).",
+        "payment": "<strong>Thanh toán &amp; Pháp lý chuẩn chỉnh:</strong> Xuất hóa đơn VAT hợp pháp theo quy định Việt Nam, hỗ trợ thanh toán chuyển khoản nội địa nhanh chóng.",
+        "localMarket": "<strong>Tối ưu chuẩn thị trường Việt:</strong> Cấu hình tính năng và chiến lược đánh giá phù hợp chính xác với hành vi tìm kiếm của người dùng Google Maps tại Việt Nam."
+      }
+    }
+  },
+  "fab": {
+    "zaloAria": "Nhắn Zalo",
+    "supportAria": "Hỗ trợ",
+    "supportLabel": "HỖ TRỢ ONLINE",
+    "diagnosisAria": "Chẩn đoán miễn phí",
+    "diagnosisArcTop": "CHẨN ĐOÁN",
+    "diagnosisArcBottom": "MIỄN PHÍ",
+    "zaloWelcome": "Review365 rất vui khi được hỗ trợ bạn!",
+    "korivaLocale": "vi"
+  },
+  "footer": {
+    "tagline": "Giải pháp SaaS giúp tối ưu hiển thị và thu hút khách mới từ Google Maps",
+    "product": {
+      "heading": "SẢN PHẨM",
+      "howItWorks": "Cách hoạt động",
+      "results": "Kết quả thực tế",
+      "lightPlan": "Gói dịch vụ"
+    },
+    "contactHeading": "LIÊN HỆ",
+    "socialHeading": "Kênh",
+    "aboutHeading": "VỀ CHÚNG TÔI",
+    "terms": "Điều khoản sử dụng"
+  },
+  "termsModal": {
+    "closeAria": "Đóng",
+    "title": "Điều khoản sử dụng",
+    "intro": {
+      "owner": "Website này thuộc quyền sở hữu và quản lý của Công ty TNHH Gianty Việt Nam (“GIANTY VN”). Các thông tin hiển thị trên Website này nhằm mục đích cung cấp thông tin về Phần mềm dưới dạng Dịch vụ (SaaS) 365 Review.",
+      "changes": "Gianty VN có toàn quyền sửa đổi các Chính sách, Điều khoản và Điều kiện được nêu tại website vào bất kỳ thời điểm nào. Các sửa đổi đó sẽ có hiệu lực ngay tại thời điểm được đăng tải lên Website <a href=\"https://review365.vn/\" target=\"_blank\" rel=\"noopener\" style=\"color:#0d4640;text-decoration:underline;text-underline-offset:2px;\">https://review365.vn/</a>. Khách hàng có trách nhiệm thường xuyên cập nhật các thay đổi liên quan khi sử dụng website <a href=\"https://review365.vn\" target=\"_blank\" rel=\"noopener\" style=\"color:#0d4640;text-decoration:underline;text-underline-offset:2px;\">https://review365.vn</a>",
+      "readCarefully": "Để truy cập website này, bạn vui lòng đọc kỹ những Điều khoản sử dụng này một cách cẩn thận.",
+      "acceptance": "Thông qua việc truy cập hoặc sử dụng bất kì nội dung, hình ảnh nào của website của GIANTY VN, bạn (người sử dụng) công nhận rằng bạn đã đọc, hiểu và nhất trí với việc tuân thủ các quy định của những điều khoản này. Nếu bạn không nhất trí với những điều khoản này, xin vui lòng không sử dụng trang website này.",
+      "legality": "GIANTY VN chịu trách nhiệm đảm bảo tính hợp pháp của việc cung cấp nội dung trên website đến người sử dụng. Mọi thông tin, hình ảnh và toàn bộ nội dung được đăng tải trên website tuân thủ các quy định của pháp luật và phù hợp với thuần phong mỹ tục Việt Nam."
+    },
+    "definitions": {
+      "heading": "1. Khái niệm",
+      "domain": "Website với tên miền: <a href=\"https://review365.vn/\" target=\"_blank\" rel=\"noopener\" style=\"color:#0d4640;text-decoration:underline;text-underline-offset:2px;\">https://review365.vn/</a> là trang thông tin điện tử của Công ty Trách nhiệm hữu hạn GIANTY VIỆT NAM",
+      "terms": "Điều khoản sử dụng chính là tài liệu này, hoặc có thể gọi là Điều khoản.",
+      "resources": "Tài nguyên bao gồm nhưng không giới hạn các thông tin, hình ảnh, tệp âm thanh, ... hay bất cứ thông tin và/hoặc tư liệu nào trên website này.",
+      "user": "Người sử dụng là bất cứ ai có thể truy cập vào website này để sử dụng website và/hoặc tài nguyên trên website, trong Điều khoản có thể được gọi hay xưng hô là “Bạn”."
+    },
+    "ip": {
+      "heading": "2. Quyền sở hữu trí tuệ",
+      "ownership": "Tất cả các tài nguyên trong website này thuộc quyền sở hữu của GIANTY VN và/hoặc người đăng ký của nó và được bảo vệ bởi Luật Sở hữu trí tuệ bao gồm các vấn đề liên quan tới bản quyền, nhãn hiệu, thương hiệu và các đối tượng khác. Quyền sở hữu trí tuệ cũng được bảo hộ trên nhiều quốc gia khác dựa theo các điều ước quốc tế đa phương và song phương.",
+      "otherUse": "Bất kỳ việc sử dụng khác, bao gồm việc sao chép, sửa đổi, tái xuất bản một phần hay toàn bộ, truyền tải, phân phối, cấp phép, bán hay xuất bản bất cứ tài nguyên nào đều bị cấm nếu không được sự chấp thuận trước bằng văn bản của GIANTY VN."
+    },
+    "restrictions": {
+      "heading": "3. Hạn chế sử dụng",
+      "intro": "GIANTY VN không chấp nhận bất kỳ việc sử dụng website và/hoặc tài nguyên nào của website vào một trong những việc sau:",
+      "items": {
+        "againstState": "Chống phá nhà nước CHXHCN Việt Nam.",
+        "personalFreedom": "Xâm phạm quyền tự do cá nhân của người khác; và/hoặc làm nhục, phỉ báng, bôi nhọ người khác; và/hoặc gây phương hại hay gây bất lợi cho người khác.",
+        "publicOrder": "Gây rối trật tự công cộng; và/hoặc phạm pháp hình sự.",
+        "personalData": "Truyền bá và phân phối thông tin cá nhân của bên thứ ba mà không được sự chấp thuận của họ.",
+        "commercialUse": "Sử dụng vào mục đích kinh doanh và/hoặc thương mại mà không có sự chấp thuận trước bằng văn bản của chúng tôi, như là các cuộc thi, cá cược, đổi chác, quảng cáo hoặc kinh doanh đa cấp.",
+        "viruses": "Truyền đi những tập tin máy tính bị nhiễm virus gây hư hại hoạt động của các máy tính khác.",
+        "automatedAccess": "Sử dụng các loại robot, nhện máy (spiders) và/hoặc bất kỳ thiết bị tự động nào, và/hoặc tự tay theo dõi và thu thập tài nguyên của website cho bất kỳ mục đích tái sử dụng mà không được sự cho phép trước bằng văn bản của chúng tôi.",
+        "interference": "Sử dụng bất kỳ thiết bị, phần mềm và/hoặc tiến trình nào nhằm xâm phạm hoặc cố ý xâm phạm đến hoạt động của website.",
+        "illegal": "Bất kỳ hành động nào không hợp pháp và/hoặc bị cấm bởi các bộ luật tương ứng.",
+        "giantyRights": "Hành động xâm phạm đến quyền và lợi ích hợp pháp của GIANTY VN.",
+        "inappropriate": "Bất kỳ hành động nào mà chúng tôi cho rằng không thích hợp."
+      }
+    },
+    "disclaimer": {
+      "heading": "4. Loại trừ trách nhiệm",
+      "acceptRisk": "Khi bạn đồng ý sử dụng website này, bạn phải chấp nhận những rủi ro có thể xảy ra. Do vậy:",
+      "accuracy": "Chúng tôi không đảm bảo cho tính chính xác, đầy đủ hay phù hợp cho các mục đích của người sử dụng, tuy nhiên chúng tôi cố gắng hết sức để đáp ứng yêu cầu đó. Khi bạn sử dụng những tài nguyên từ website, bạn phải tự chấp nhận những rủi ro từ việc sử dụng đó. Các tài nguyên chỉ mang tính tham khảo.",
+      "viruses": "Máy chủ lưu trữ website này có thể bị nhiễm virus hay những thành phần khác có thể gây hại cho máy tính hay tài sản của bạn khi truy cập và/hoặc sử dụng website và/hoặc tài nguyên của website này. Chúng tôi sẽ không chịu trách nhiệm cho bất kỳ sự mất mát hay hư hỏng nảy sinh do sự sử dụng, sự truy cập hay không thể sử dụng, truy cập website này.",
+      "suspension": "Website có thể tạm hoãn và/hoặc dừng những dịch vụ được cung cấp bất cứ khi nào và không cần thông báo trước. GIANTY VN sẽ không chịu trách nhiệm cho bất kỳ hư hỏng nảy sinh do bất kỳ sự sửa đổi hay thay đổi nội dung hoặc không thể sử dụng website này, kể cả trong trường hợp đã báo trước cho chúng tôi.",
+      "products": "Sản phẩm và dịch vụ được trình bày trong website này không mặc nhiên có hiệu lực vào mọi thời điểm và tại mọi địa điểm. Sự giới thiệu sản phẩm hay dịch vụ trong website này không ám chỉ rằng sản phẩm hay dịch vụ này sẽ có giá trị bất cứ lúc nào ở địa điểm xác định của người sử dụng website.",
+      "thirdPartyLinks": "Website của GIANTY VN có thể kết nối tới các website của các hãng thứ ba, và các liên kết website này chỉ dành cho mục đích cung cấp đường dẫn đến các nguồn thông tin có thể hữu ích đối với người sử dụng website của GIANTY VN và GIANTY VN không chịu trách nhiệm đối với nội dung, sản phẩm, dịch vụ của các website kết nối bao gồm sự chính xác, hoàn chỉnh, độ tin cậy của các thông tin trên website của các bên thứ ba. Khi đó bạn không buộc phải tuân theo hay chịu sự điều chỉnh của Điều khoản này, bởi vậy bạn phải xem xét kỹ Điều khoản sử dụng của các website đó."
+    },
+    "giantyRights": {
+      "heading": "5. Quyền và trách nhiệm của GIANTY VN",
+      "modify": "GIANTY VN có quyền thay đổi và/hoặc chấm dứt các nội dung, tính năng của một phần hay toàn bộ website mà không cần thông báo trước với người sử dụng.",
+      "securityMeasures": "GIANTY VN có quyền thực hiện các biện pháp an ninh để bảo vệ và chống các truy cập trái phép hoặc sửa đổi trái phép, tiết lộ hoặc phá hủy thông tin.",
+      "securityMeasuresData": "GIANTY VN có quyền thực hiện các biện pháp an ninh để bảo vệ và chống lại các truy cập trái phép hoặc sửa đổi trái phép, tiết lộ hoặc phá hủy thông tin trên website. Khi sử dụng website, thông tin sẽ được truyền qua một phương tiện/thiết bị nằm ngoài sự kiểm soát của GIANTY VN. Theo đó, GIANTY VN không chịu trách nhiệm cho hoặc liên quan đến bất kỳ sự chậm trễ, thất bại, bị gián đoạn của bất kỳ dữ liệu hoặc các thông tin khác được truyền trong kết nối với việc sử dụng của website.",
+      "rejectContent": "GIANTY VN có quyền từ chối một số thông tin, tài liệu bạn gửi mà không bắt buộc phản hồi lý do."
+    },
+    "userRights": {
+      "heading": "6. Quyền và trách nhiệm của người sử dụng",
+      "compliance": "Bạn đảm bảo tuân theo pháp luật và các quy định liên quan đến việc sử dụng website của GIANTY VN: Không can thiệp, gây ảnh hưởng đến việc sử dụng website của những người sử dụng khác; Không can thiệp vào hoạt động và quản lý website của GIANTY VN.",
+      "acknowledgement": "Bạn nhận thức rõ và chấp nhận rằng GIANTY VN và/hoặc các công ty thành viên/đơn vị trực thuộc /nhân viên GIANTY VN không chịu trách nhiệm đối với bất kỳ tổn thất, thiệt hại, chi phí phát sinh từ bất kỳ quyết định nào của bạn khi sử dụng bất kỳ thông tin nào trên website với bất kỳ nguyên nhân gì.",
+      "disagree": "Nếu bạn không bằng lòng với bất kỳ thông tin nào trên Website hoặc với bất kỳ điều khoản và điều kiện sử dụng thông tin trên Website này thì phương thức duy nhất bạn nên thực hiện là chấm dứt truy cập/sử dụng thông tin trên website."
+    },
+    "general": {
+      "heading": "7. Điều khoản chung",
+      "governingLaw": "Điều khoản sử dụng được điều chỉnh bởi pháp luật Việt Nam.",
+      "entireAgreement": "Thông báo này và tất cả các điều khoản sử dụng tạo thành toàn bộ thỏa thuận giữa GIANTY VN và bạn liên quan đến việc sử dụng các thông tin trên website. GIANTY VN có thể điều chỉnh nội dung thông báo này bất cứ lúc nào bằng cách cập nhật lên website. Bạn nên thường xuyên truy cập website để theo dõi các quy định ràng buộc này khi sử dụng.",
+      "contact": "Mọi thông tin góp ý, bạn có thể liên hệ theo mail: <a href=\"mailto:review365@gianty.com.vn\" style=\"color:#0d4640;text-decoration:underline;text-underline-offset:2px;\">review365@gianty.com.vn</a>"
+    }
+  },
+  "meta": {
+    "viewport": "width=device-width, initial-scale=1",
+    "title": "Review365 — Thu hút khách mới trên Google Maps",
+    "description": "Review365 đồng hành cùng bạn thu hút đánh giá thật từ khách hàng, tối ưu hiển thị Google Maps và bảo vệ uy tín của cửa hàng.",
+    "og:title": "Review365 — Thu hút khách mới trên Google Maps",
+    "og:description": "Review365 đồng hành cùng bạn thu hút đánh giá thật từ khách hàng, tối ưu hiển thị Google Maps và bảo vệ uy tín của cửa hàng.",
+    "og:type": "website",
+    "og:url": "https://review365.vn/",
+    "og:image": "https://review365.vn/thumb-op.jpg",
+    "og:locale": "vi_VN",
+    "twitter:card": "summary_large_image",
+    "twitter:image": "https://review365.vn/thumb-op.png",
+    "canonical": "https://review365.vn/"
+  }
+}

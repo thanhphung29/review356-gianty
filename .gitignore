@@ -30,8 +30,11 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# env files: staging/prod public keys are committed; local overrides are not
 .env*
+.env.staging
+.env.production
+.env*.local
 
 # vercel
 .vercel

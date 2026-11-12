@@ -1,0 +1,483 @@
+{
+  "header": {
+    "nav": {
+      "howItWorks": "仕組み",
+      "successStories": "成功事例",
+      "plans": "プラン",
+      "partnership": "協業",
+      "faq": "よくある質問"
+    },
+    "currentLanguage": "JP",
+    "cta": "無料診断",
+    "menuOpen": "メニューを開く",
+    "menuClose": "メニューを閉じる"
+  },
+  "hero": {
+    "eyebrow": "<span class=\"eb-hl\">10,000</span><span class=\"eb-dim\">店舗導入日本発、</span><span class=\"eb-hl\">No.1</span><span class=\"eb-dim\">のMEOツールで、</span><span class=\"eb-hl\">Google Map</span><span class=\"eb-dim\">からの集客力アップ！</span>",
+    "title": "Googleマップで<span>新規顧客を獲得</span>",
+    "lead": "Review365は、本物のレビューを集め、Googleマップでの表示を最適化し、店舗の評判を守るお手伝いをいたします。",
+    "howItWorksLink": "仕組みを見る <span>↓</span>",
+    "promise": {
+      "noFakeReviews": "<b>✓</b> 偽レビューなし",
+      "realCustomers": "<b>✓</b> 実際のお客様のレビュー"
+    },
+    "cta": "🚀 無料診断 ↗",
+    "ctaNote": "クレジットカード不要 · GIANTYが当日中に返信",
+    "demoBadge": "<span class=\"demo-badge-dot\"></span>LIVE DEMO — 診断レポートサンプル"
+  },
+  "trustStrip": {
+    "locations": {
+      "value": "10,000+",
+      "label": "導入拠点 · 全世界"
+    },
+    "reviews": {
+      "label": "AIで収集したレビュー数"
+    },
+    "countries": {
+      "label": "導入国数"
+    },
+    "goLive": {
+      "value": "1〜3日",
+      "label": "運用開始まで"
+    }
+  },
+  "problem": {
+    "kicker": "毎日、お客様はあなたを探しています",
+    "title": "素敵なお店なのに、どうすれば新しいお客様に見つけてもらい、信頼してもらえるでしょうか？",
+    "phone": {
+      "searchQuery": "quán ăn ngon gần đây",
+      "featuredShop": "Quán Góc Phố",
+      "yourShop": "Tiệm của bạn?"
+    },
+    "intro": "お客様はあなたのお店の良さを知らない — 見えるのは<strong style=\"color:#17231f;\">星の数、過去のレビュー、そして返信の速さだけ。</strong>決断はわずか数秒で下されます。",
+    "checks": {
+      "visibility": {
+        "title": "お店は表示されていますか？",
+        "stat": "プロフィールを90日間更新しないと表示回数が最大42%減少"
+      },
+      "reviews": {
+        "title": "レビューは新鮮で信頼できますか？",
+        "stat": "満足したお客様の97%は黙って帰る — 自発的にレビューを書くのは約3%のみ"
+      },
+      "replies": {
+        "title": "オーナーはお客様に返信していますか？",
+        "stat": "レビューの67%が72時間以上放置 — Googleはその沈黙を記録しています"
+      }
+    },
+    "outcome": "プロフィールが弱ければ、お客様は他店を選ぶ— あなたはそれを全然気づかない。",
+    "warning": {
+      "label": "リスク警告",
+      "body": "Googleは2025年に<strong>2億9,200万件の偽レビュー</strong>を削除しました。偽レビューの購入はGoogleのポリシーに違反し、<strong style=\"color:#ba493b;\">Googleマップからの永久削除</strong>につながる可能性があります。",
+      "badge": "Review365：100％が実際の顧客によるレビュー ・リスクなし"
+    }
+  },
+  "solutions": {
+    "kicker": "REVIEW365があなたと共に行う3つのこと",
+    "title": "集客。育成。保護。",
+    "subtitle": "すべての機能は一つの目標に向かっています：新規顧客の目に映る店舗の信頼性を高めること。",
+    "attract": {
+      "surveyImageAlt": "QRアンケート — お客様が体験を選択",
+      "reviewImageAlt": "AIが下書きしたレビュー",
+      "label": "集客",
+      "title": "一人ひとりに声がけしなくても、本物のレビューが増えます。",
+      "flow": {
+        "scanQr": "お客様がQRをスキャン",
+        "answerSurvey": "アンケートに回答",
+        "aiDraft": "AIがGoogle Maps最適化レビューを作成",
+        "postToMaps": "お客様がコピーしてMapsに投稿"
+      }
+    },
+    "nurture": {
+      "replyImageAlt": "Review365が返信を下書き — オーナーは送信するだけ",
+      "label": "育成",
+      "title": "すべてのレビューに、タイムリーな返信を。",
+      "description": "すべてのレビューを1か所で管理。AIが選んだ言語で返信文を作成 — タップ一つで承認・投稿。"
+    },
+    "protect": {
+      "label": "保護",
+      "title": "お店の信用を常に先回りで守ります。",
+      "description": "早期アラートを受信し、問題が拡大する前にネガティブレビューを適切に分類・対処"
+    }
+  },
+  "results": {
+    "title": "成功事例",
+    "subtitle": "日本、ベトナム、台湾、そして世界から",
+    "utage": {
+      "imageAlt": "UTAGE Yokocho 店舗",
+      "location": "📍 ホーチミン市、ベトナム",
+      "category": "レストラン",
+      "reviewsLabel": "レビュー / 2ヶ月",
+      "clickRateLabel": "Mapsクリック率",
+      "keyword": "\"日本食レストラン\"",
+      "impressionsLabel": "Maps表示回数",
+      "menuClicksLabel": "メニュークリック/2ヶ月",
+      "directionsLabel": "ルート検索/2ヶ月"
+    },
+    "eng": {
+      "location": "📍 ホーチミン市、ベトナム",
+      "category": "ヘア＆ビューティー",
+      "reviewsLabel": "レビュー / 4ヶ月",
+      "clickRateLabel": "Mapsクリック率",
+      "directionsLabel": "ルート検索/月"
+    },
+    "noRank": "なし ",
+    "naruto": {
+      "name": "ハラール和牛焼肉なると",
+      "location": "📍 渋谷、日本",
+      "category": "レストラン",
+      "reviewsLabel": "レビュー / 10ヶ月",
+      "impressionsLabel": "Maps表示回数",
+      "directionsLabel": "ルート検索/月"
+    },
+    "morimoto": {
+      "name": "森本食堂",
+      "location": "📍 台湾",
+      "category": "レストラン",
+      "reviewsLabel": "レビュー / 5ヶ月",
+      "impressionsLabel": "Maps表示回数",
+      "keyword": "\"hamburg\" エリア検索",
+      "menuClicksLabel": "メニュークリック/月"
+    }
+  },
+  "marquee": {
+    "industries": {
+      "food": "🍜 飲食・F&B",
+      "beauty": "💆 健康・美容",
+      "medical": "🏥 医療・クリニック",
+      "travel": "🏨 宿泊・旅行",
+      "retail": "🛍️ 小売・サービス",
+      "education": "🎓 教育・研修",
+      "repair": "🔧 技術・修理サービス"
+    }
+  },
+  "trusted": {
+    "kicker": "信頼の実績",
+    "title": "導入事例 — あらゆる業種で",
+    "subtitle": "日本国内9,000店舗以上 • 飲食店 · サロン · クリニック · ホテル · その他多数",
+    "food": {
+      "title": "飲食・F&B",
+      "tagline": "毎日新しいお客様を集客"
+    },
+    "beauty": {
+      "title": "健康・美容",
+      "tagline": "評判と来店数を構築"
+    },
+    "medical": {
+      "title": "医療・クリニック",
+      "tagline": "患者様に安心して選ばれる"
+    },
+    "hospitality": {
+      "title": "宿泊・サービス",
+      "tagline": "年間を通して満室・満席"
+    },
+    "closing": "Review365と共に成長する数千の店舗もある。"
+  },
+  "plan": {
+    "planName": "サービスプラン · VIETNAM",
+    "intro": {
+      "title": "シンプルに始める<br>専任マーケティングチーム不要",
+      "getStarted": "今すぐ始める",
+      "description": "Review365と共に、一つのビジネスシーズンを乗り越えましょう。",
+      "setupNote": "GIANTYが1〜3営業日でセットアップを完了し、ベトナム語でサポートします。",
+      "badges": {
+        "noFakeReviews": "✓ 偽レビューなし",
+        "vatInvoice": "✓ VAT領収書",
+        "vietnameseSupport": "✓ ベトナムサポート"
+      },
+      "operatedBy": "運営：GIANTY Vietnam × Yello Japan"
+    },
+    "card": {
+      "badge": "伴走サポートプラン",
+      "savingsNote": "GIANTYベトナム経由でのご購入で、コストをより抑えられます。",
+      "cta": "料金・プランを見る ↗",
+      "note": "まずはご相談 — 今すぐコミットメントは不要です。"
+    },
+    "features": {
+      "gbp": {
+        "title": "Google ビジネスプロフィールを連携",
+        "detail": "あなたのMapsプロフィールと直接同期"
+      },
+      "qr": {
+        "title": "店舗ごとのアンケート & QRコード作成",
+        "detail": "テーブルやレジ横に当日中に設置可能"
+      },
+      "keywords": {
+        "title": "最適なローカルキーワードの設定",
+        "detail": "Google Mapsキーワード — GIANTYの専門家が設定、お任せください"
+      },
+      "autoPost": {
+        "title": "GBPへ週2回自動投稿",
+        "detail": "プロフィールを常にアクティブに — Googleは活動が続く店舗を優先"
+      },
+      "replyDrafts": {
+        "title": "返信内容の作成サポート（週最大30件まで）",
+        "detail": "週3時間以上を節約 — 下書きは完成、投稿を押すだけ"
+      },
+      "dashboard": {
+        "title": "基本モニタリングダッシュボード",
+        "detail": "評価・レビュー・トレンド — スマホでいつでも確認"
+      },
+      "brandPrompt": {
+        "title": "ブランドに合わせた返信プロンプト設定",
+        "detail": "ブランドアイデンティティに沿ったプロフェッショナルなトーン＆マナーを維持"
+      },
+      "support": {
+        "title": "ベトナム語技術サポート",
+        "detail": "GIANTYチームが営業日内に返信"
+      }
+    }
+  },
+  "reassure": {
+    "kicker": "開発パートナー",
+    "headingAria": "日本の技術 – VIETNAM 価格 & ローカルチーム",
+    "headingLine1": "日本の技術",
+    "headingLine2": "VIETNAM 価格 & ローカルチーム",
+    "yello": {
+      "company": "イエロ株式会社 · 品川区、東京",
+      "locationsLabel": "拠点数",
+      "countriesLabel": "導入国",
+      "knownAs": "日本での名称： <strong style=\"color:#17231f;\">口コミ365</strong>"
+    },
+    "gianty": {
+      "role": "ベトナムにおける正規パートナー",
+      "benefits": {
+        "technical": "技術導入",
+        "support": "ベトナム語サポート",
+        "vatInvoice": "VAT領収書",
+        "localPayment": "国内決済"
+      },
+      "footnote": "ベトナム市場における Review365 の事業・運営パートナー"
+    }
+  },
+  "contact": {
+    "kicker": "今のプロフィールから始める",
+    "title": "あなたのお店はどこで<br>新規顧客を逃していますか？",
+    "description": "専門用語なし、わかりやすいGoogle Maps診断を受けてみましょう。",
+    "perks": {
+      "noCreditCard": "✓ クレジットカード不要",
+      "sameDayReply": "✓ 当日中にGIANTYが返信"
+    },
+    "formA": {
+      "shopPlaceholder": "店舗名",
+      "industryAria": "業種",
+      "industryPlaceholder": "業種",
+      "industries": {
+        "food": "飲食・F&B",
+        "beauty": "健康・美容",
+        "medical": "医療・クリニック",
+        "travel": "宿泊・旅行",
+        "retail": "小売・サービス",
+        "education": "教育・研修",
+        "repair": "技術・修理サービス",
+        "other": "その他"
+      },
+      "branchesAria": "支店数",
+      "branchesPlaceholder": "支店数",
+      "phonePlaceholder": "電話番号 / Zalo",
+      "emailPlaceholder": "メールアドレス",
+      "submit": "無料診断 ↗",
+      "note": "GIANTY Vietnamは営業時間内にご返信いたします",
+      "sending": "送信中…",
+      "sendError": "送信に失敗しました。もう一度お試しください。",
+      "errors": {
+        "required": "すべての項目を入力してください。",
+        "invalidEmail": "メールアドレスが正しくありません。",
+        "invalidPhone": "電話番号が正しくありません。",
+        "captcha": "ロボットでないことを確認してください。"
+      }
+    },
+    "signupUrl": "https://meo-tools.com/users/sign_up?agency=1i16qi24",
+    "formB": {
+      "phonePlaceholder": "電話番号 / Zalo",
+      "referralPlaceholder": "紹介コード / Referral Code（任意）",
+      "submit": "無料診断 ↗",
+      "gmailNote": "店舗のGoogleマップを管理しているGmailアカウントをご利用ください。システムが診断を開始します。",
+      "guideUrl": "https://drive.google.com/file/d/1qDB62U9KucB8OTic7_c6D85brJVkowPr/view",
+      "guideLabel": "登録ガイド",
+      "errors": {
+        "required": "電話番号を入力してください。",
+        "invalidPhone": "電話番号が正しくありません。",
+        "captcha": "ロボットでないことを確認してください。"
+      }
+    },
+    "successB": {
+      "title": "✓ ご登録ありがとうございます！",
+      "redirectTitle": "Review365アカウント登録ページ（meo-tools.com）へ移動します",
+      "gmailNote": "店舗のGoogleマップを管理しているGmailで登録を完了してください。",
+      "countdown": "{n}秒後に自動的に移動します",
+      "redirectNow": "今すぐ移動",
+      "blocked": "下のボタンを押してください。",
+      "titleManual": "Review365アカウント登録ページ（meo-tools.com）へお進みください"
+    },
+    "successA": {
+      "titleStyle": "font-size:18px;color:#E3A73C;font-weight:700;margin-bottom:6px;",
+      "title": "✓ お申し込みありがとうございます！",
+      "message": "Review365にお問い合わせいただき、誠にありがとうございます。<br>登録リンクとサポート詳細をメールにてお送りしましたので、受信トレイをご確認ください。"
+    }
+  },
+  "partner": {
+    "kicker": "協業のチャンス",
+    "title": "Review365と共に成長する",
+    "subtitle": "あなたに合った関わり方を選んでください",
+    "salesPartner": {
+      "title": "セールスパートナー",
+      "tagline": "魅力的な報酬、自由な働き方",
+      "copyLinkAria": "セールスパートナーのリンクをコピー",
+      "benefits": {
+        "commission": "顧客を紹介して紹介手数料を獲得",
+        "flexibleHours": "時間は自由、勤務スケジュールの縛りなし",
+        "training": "資料・研修を充実サポート",
+        "audience": "フリーランス・代理店・仲介業者向け"
+      },
+      "cta": "パートナー登録"
+    },
+    "linkCopied": "リンクをコピーしました",
+    "intern": {
+      "title": "セールスインターン",
+      "tagline": "初日からB2B営業を実践",
+      "copyLinkAria": "セールスインターンのリンクをコピー",
+      "benefits": {
+        "location": "ホーチミン市またはリモート勤務",
+        "learning": "実践的な営業プロセスを学ぶ",
+        "commission": "契約成立時にコミッション支給",
+        "fullTime": "成果次第で正社員登用のチャンス"
+      },
+      "cta": "インターン応募"
+    }
+  },
+  "faq": {
+    "kicker": "よくある質問",
+    "title": "よくある<br>ご質問",
+    "contactNote": "ご質問がこちらにない場合は、 <br class=\"faq-contact-break\"><a href=\"https://zalo.me/3120150977239370107\" target=\"_blank\" rel=\"noopener\" style=\"color:rgb(14 70 64);font-weight:700;text-decoration:underline;text-underline-offset:3px;\">お気軽にお問い合わせください。</a>",
+    "fakeReviews": {
+      "question": "Review365は偽レビューを作成しますか？<span class=\"faq-plus\">+</span>",
+      "answer": "いいえ。Review365は実際のお客様が本物の体験を共有できるようサポートします。お客様自身が星の数を選び、内容を編集し、Google Mapsに投稿するかどうかを決めます。Googleのポリシーに完全準拠しています。"
+    },
+    "setup": {
+      "question": "セットアップにはどれくらい時間がかかりますか？技術的な知識は必要ですか？<span class=\"faq-plus\">+</span>",
+      "answer": "設置するのは、お客様のテーブルやレジカウンターに、QRコードを置くだけで、すぐにレビュー収集を開始できます。"
+    },
+    "gianty": {
+      "question": "GIANTYとは何ですか？VAT領収書は発行されますか？<span class=\"faq-plus\">+</span>",
+      "answer": "GIANTYは、Review365のベトナムにおける公式販売パートナーです。ベトナム語での契約締結、VAT（付加価値税）領収書の発行、および現地での決済方法に対応しております。"
+    },
+    "ranking": {
+      "question": "トップ3のランキングは保証されますか？<span class=\"faq-plus\">+</span>",
+      "answer": "固定的な順位を保証できるサービスはありません。ランキングは関連性、距離、競合状況に依存します。Review365は、改善できる要素を積極的に管理するお手伝いをします。"
+    },
+    "whyGianty": {
+      "question": "ベトナムの店舗・企業がGIANTY経由でReview365を契約すべき理由は何ですか？<span class=\"faq-plus\">+</span>",
+      "intro": "GIANTYは、ベトナム市場に向けたReview365の<strong>公式販売パートナー（代理店）</strong>です。GIANTY経由でご契約いただくことで、ローカルに特化した手厚いサポート特典をフルにご活用いただけます。",
+      "points": {
+        "language": "<strong>100%ベトナム語サポート:</strong> 日本語や英語でのやり取りは不要。ベトナム現地にて、専門スタッフが導入支援から運用・トラブル対応まで直接サポートします。",
+        "payment": "<strong>安心の決済・コンプライアンス:</strong> ベトナムの法令に準拠したVAT（付加価値税）領収書の発行および現地銀行振込に対応しています。",
+        "localMarket": "<strong>ベトナム市場への最適化:</strong> ベトナム国内のGoogle Mapsユーザーの検索行動に合わせた機能設定・口コミ獲得戦略を提供します。"
+      }
+    }
+  },
+  "fab": {
+    "zaloAria": "Zaloで相談",
+    "supportAria": "サポート",
+    "supportLabel": "オンラインサポート",
+    "diagnosisAria": "無料診断",
+    "diagnosisArcTop": "診断",
+    "diagnosisArcBottom": "無料",
+    "zaloWelcome": "お気軽にお問い合わせください！",
+    "korivaLocale": "ja"
+  },
+  "footer": {
+    "tagline": "Googleマップでの表示を最適化し、新規顧客の獲得につなげるSaaSソリューション",
+    "product": {
+      "heading": "製品",
+      "howItWorks": "仕組み",
+      "results": "導入実績",
+      "lightPlan": "ライトプラン"
+    },
+    "contactHeading": "お問い合わせ",
+    "socialHeading": "ソーシャル",
+    "aboutHeading": "会社概要",
+    "terms": "利用規約"
+  },
+  "termsModal": {
+    "closeAria": "閉じる",
+    "title": "利用規約",
+    "intro": {
+      "owner": "本ウェブサイトは、GIANTY VIETNAM Co., Ltd.（以下、「GIANTY VN」）が所有・管理しています。本ウェブサイトに掲載されている情報は、Software as a Service (SaaS) である 365 Review に関する情報の提供を目的としています。",
+      "changes": "GIANTY VNは、本ウェブサイトに記載されているポリシーおよび利用規約をいつでも修正する権利を有します。これらの修正は、本ウェブサイト<a href=\"https://review365.vn/\" target=\"_blank\" rel=\"noopener\" style=\"color:#0d4640;text-decoration:underline;text-underline-offset:2px;\">https://review365.vn/</a> に掲載された時点で直ちに効力を生じます。お客様は、本ウェブサイト<a href=\"https://review365.vn\" target=\"_blank\" rel=\"noopener\" style=\"color:#0d4640;text-decoration:underline;text-underline-offset:2px;\">https://review365.vn</a> を利用する際、関連する変更を定期的に確認する責任を負います。",
+      "readCarefully": "本ウェブサイトにアクセスするには、この利用規約を注意深くお読みください。",
+      "acceptance": "GIANTY VNのウェブサイトのコンテンツや画像にアクセスまたは使用することにより、利用者（以下、「お客様」）は、本規約の規定を読み、理解し、遵守することに同意したものとみなされます。本規約に同意されない場合は、本ウェブサイトを使用しないでください。",
+      "legality": "GIANTY VNは、利用者に提供するウェブサイト上のコンテンツの合法性を保証する責任を負います。ウェブサイトに掲載されているすべての情報、画像、および全コンテンツは、法規定を遵守し、ベトナムの良俗に反しないものとします。"
+    },
+    "definitions": {
+      "heading": "1. 定義",
+      "domain": "ドメイン名：<a href=\"https://review365.vn/\" target=\"_blank\" rel=\"noopener\" style=\"color:#0d4640;text-decoration:underline;text-underline-offset:2px;\">https://review365.vn/</a> は、GIANTY VIETNAM Co., Ltd.の電子情報サイトです。",
+      "terms": "利用規約とは、本ドキュメントのことを指し、「本規約」とも呼ばれます。",
+      "resources": "リソースには、本ウェブサイト上の情報、画像、音声ファイル、その他の情報および資料が含まれますが、これらに限定されません。",
+      "user": "利用者とは、本ウェブサイトおよび本ウェブサイト上のリソースを使用するために本ウェブサイトにアクセスできるすべての人を指し、本規約内では「お客様」と呼ばれることがあります。"
+    },
+    "ip": {
+      "heading": "2. 知的財産権",
+      "ownership": "本ウェブサイト内のすべてのリソースは、GIANTY VNおよび／またはそのライセンサーに帰属し、著作権、商標、ブランド、その他の対象に関する事項を含む知的財産法によって保護されています。知的財産権は、多国間および二国間の国際条約に基づき、他の多くの国でも保護されています。",
+      "otherUse": "GIANTY VNからの事前の書面による承諾なしに、リソースの一部または全部の複製、改変、再出版、送信、配布、ライセンス供与、販売、出版を含むその他の使用は禁止されています。"
+    },
+    "restrictions": {
+      "heading": "3. 利用制限",
+      "intro": "GIANTY VNは、本ウェブサイトおよび／または本ウェブサイトのリソースのいかなる使用についても、以下のいずれかの行為を認めません。",
+      "items": {
+        "againstState": "ベトナム社会主義共和国に反対する行為。",
+        "personalFreedom": "他者の個人の自由を侵害する行為、および／または他者を侮辱、誹謗、中傷する行為、および／または他者に損害や不利益を与える行為。",
+        "publicOrder": "公序良俗を乱す行為、および／または刑事罰に該当する行為。",
+        "personalData": "本人の同意なく、第三者の個人情報を流布、配布する行為。",
+        "commercialUse": "当社の事前の書面による承諾なく、コンテスト、賭博、物々交換、広告、またはマルチ商法などの営業目的および／または商業目的で使用する行為。",
+        "viruses": "他のコンピュータの動作に損害を与えるウイルスに感染したコンピュータファイルを送信する行為。",
+        "automatedAccess": "当社の事前の書面による許可なく、再利用を目的として、ロボット、スパイダー、および／またはあらゆる自動デバイスを使用し、あるいは手動で本ウェブサイトのリソースを監視および収集する行為。",
+        "interference": "本ウェブサイトの動作を妨害し、または妨害しようとするデバイス、ソフトウェア、および／またはプロセスを使用する行為。",
+        "illegal": "適用法により違法とされる行為、および／または禁止されているあらゆる行為。",
+        "giantyRights": "GIANTY VNの法的権利および利益を侵害する行為。",
+        "inappropriate": "当社が不適切と判断するあらゆる行為。"
+      }
+    },
+    "disclaimer": {
+      "heading": "4. 免責事項",
+      "acceptRisk": "本ウェブサイトの利用に同意された場合、発生し得るリスクを承諾したものとみなされます。したがって：",
+      "accuracy": "当社は、利用者の目的に対する正確性、完全性、または適合性を保証するものではありませんが、その要求に応えるよう最善を尽くします。本ウェブサイトのリソースを利用する際は、利用者自身の責任においてリスクを承諾するものとします。リソースはあくまで参考情報です。",
+      "viruses": "本ウェブサイトをホストしているサーバーは、本ウェブサイトおよび／または本ウェブサイトのリソースへのアクセスおよび／または利用時に、お客様のコンピュータや財産に害を及ぼす可能性のあるウイルスやその他の構成要素に感染している可能性があります。当社は、本ウェブサイトの利用、アクセス、または利用・アクセスの不能によって生じたいかなる損失や損害についても責任を負いません。",
+      "suspension": "本ウェブサイトは、提供されるサービスをいつでも予告なしに一時停止および／または中止することがあります。GIANTY VNは、内容の修正や変更、または本ウェブサイトの利用不能によって生じたいかなる損害についても、たとえ当社が事前に通知を受けていた場合であっても、一切の責任を負いません。",
+      "products": "本ウェブサイトに掲載されている製品およびサービスは、すべての時期および場所において当然に有効であるとは限りません。本ウェブサイトにおける製品またはサービスの紹介は、それらの製品またはサービスが利用者の特定の場所において常に有効であることを示唆するものではありません。",
+      "thirdPartyLinks": "GIANTY VNのウェブサイトは第三者のウェブサイトに接続している場合がありますが、これらのリンクはGIANTY VNのウェブサイト利用者にとって有益な情報源への参照を提供することのみを目的としています。GIANTY VNは、第三者のウェブサイトにおける情報の正確性、完全性、信頼性を含め、リンク先ウェブサイトの内容、製品、サービスについて一切の責任を負いません。その際、利用者は本規約に従う義務や本規約の適用を受けることはありません。したがって、当該ウェブサイトの利用規約を注意深く確認する必要があります。"
+    },
+    "giantyRights": {
+      "heading": "5. GIANTY VNの権利と責任",
+      "modify": "GIANTY VNは、利用者に事前に通知することなく、本ウェブサイトの一部または全部の内容および機能を変更および／または終了する権利を有します。",
+      "securityMeasures": "GIANTY VNは、情報の不正アクセス、不正な改ざん、漏洩、または破壊から保護し、これらを防止するためのセキュリティ対策を講じる権利を有します。",
+      "securityMeasuresData": "GIANTY VNは、ウェブサイト上の情報の不正アクセス、不正な改ざん、漏洩、または破壊から保護し、これらを防止するためのセキュリティ対策を講じる権利を有します。ウェブサイトを利用する際、情報はGIANTY VNの管理外にある手段／機器を介して送信されます。したがって、GIANTY VNは、ウェブサイトの利用に関連して送信されるデータまたはその他の情報の遅延、失敗、中断について、一切の責任を負いません。",
+      "rejectContent": "GIANTY VNは、利用者が提供した一部の情報や資料を、理由を回答する義務を負うことなく拒否する権利を有します。"
+    },
+    "userRights": {
+      "heading": "6. 利用者の権利と責任",
+      "compliance": "利用者は、GIANTY VNのウェブサイトの利用に関する法令および規制を遵守することを保証するものとします。具体的には、他の利用者のウェブサイト利用を妨害したり影響を与えたりしないこと、およびGIANTY VNのウェブサイトの運営や管理を妨害しないことを含みます。",
+      "acknowledgement": "利用者は、理由の如何を問わず、本ウェブサイト上の情報の利用に関する利用者のいかなる決定から生じる損失、損害、費用について、GIANTY VNおよび／またはそのグループ会社、関連部署、従業員が一切の責任を負わないことを十分に認識し、承諾するものとします。",
+      "disagree": "本ウェブサイト上の情報、または本ウェブサイト上の情報の利用に関するいかなる利用規約にも同意いただけない場合、唯一の解決策は、本ウェブサイトへのアクセスまたは情報の利用を中止することです。"
+    },
+    "general": {
+      "heading": "7. 一般条項",
+      "governingLaw": "本利用規約はベトナム法に準拠します。",
+      "entireAgreement": "本通知およびすべての利用規約は、ウェブサイト上の情報の利用に関するGIANTY VNとお客様との間の完全な合意を構成します。GIANTY VNは、ウェブサイトを更新することにより、いつでも本通知の内容を変更することができます。ご利用にあたっては、これらの拘束力のある規定を確認するため、定期的にウェブサイトにアクセスすることをお勧めします。",
+      "contact": "ご意見やご要望がございましたら、以下のメールアドレスまでご連絡ください：<a href=\"mailto:review365@gianty.com.vn\" style=\"color:#0d4640;text-decoration:underline;text-underline-offset:2px;\">review365@gianty.com.vn</a>"
+    }
+  },
+  "meta": {
+    "viewport": "width=device-width, initial-scale=1",
+    "title": "Review365 — Googleマップで新規顧客を獲得",
+    "description": "Review365は、本物のレビューを集め、Googleマップでの表示を最適化し、店舗の評判を守るお手伝いをいたします。",
+    "og:title": "Review365 — Googleマップで新規顧客を獲得",
+    "og:description": "Review365は、本物のレビューを集め、Googleマップでの表示を最適化し、店舗の評判を守るお手伝いをいたします。",
+    "og:type": "website",
+    "og:url": "https://review365.vn/",
+    "og:image": "https://review365.vn/thumb-op.jpg",
+    "og:locale": "vi_VN",
+    "twitter:card": "summary_large_image",
+    "twitter:image": "https://review365.vn/thumb-op.png",
+    "canonical": "https://review365.vn/jp.html"
+  }
+}

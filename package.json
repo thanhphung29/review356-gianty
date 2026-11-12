@@ -5,11 +5,15 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:staging": "APP_ENV=staging next build",
     "start": "next start",
     "lint": "eslint"
   },
   "dependencies": {
+    "@marsidev/react-turnstile": "1.6.3",
+    "@next/third-parties": "^16.4.6",
     "next": "16.4.6",
+    "next-intl": "^4.15.0",
     "react": "19.3.0",
     "react-dom": "19.3.0"
   },
