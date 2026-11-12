@@ -5,6 +5,7 @@ import Script from 'next/script';
 import { useTranslations } from 'next-intl';
 import { useChatWidgets } from '@/components/fab/useChatWidgets';
 import { track } from '@/lib/analytics';
+import HomeLink from '@/components/ui/HomeLink';
 import { useHydrated } from '@/lib/use-client';
 import { restoreHtmlClasses, setHtmlClass } from '@/lib/html-classes';
 
@@ -125,7 +126,7 @@ export default function Fab() {
             </span>
           </button>
         </div>{' '}
-        <a className="r365-diag" href="#contact" data-trial-btn="" aria-label={t('diagnosisAria')} onClick={() => track('cta_click', { cta_location: 'floating' })}>
+        <HomeLink className="r365-diag" hash="contact" data-trial-btn="" aria-label={t('diagnosisAria')} onClick={() => track('cta_click', { cta_location: 'floating' })}>
           <span className="pulse" />
           <span className="pulse d2" />{' '}
           <svg className="ring" viewBox="0 0 100 100" width="60" height="60" aria-hidden="true">
@@ -146,7 +147,7 @@ export default function Fab() {
             </svg>{' '}
             <span className="free">{t('diagnosisArcBottom')}</span>
           </span>
-        </a>
+        </HomeLink>
       </div>
 
       {ready && (

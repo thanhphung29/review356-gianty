@@ -68,6 +68,29 @@ lib/analytics.ts             track(event, params) -> sendGAEvent (@next/third-pa
 i18n/*, proxy.ts             next-intl
 ```
 
+### Trang "Công cụ" (`/tools`)
+
+Hướng dẫn và công cụ Google Maps miễn phí cho chủ cửa hàng, đủ 3 ngôn ngữ (`/tools`, `/en/tools`, `/jp/tools`).
+
+| Đường dẫn | Loại | Nội dung |
+| --- | --- | --- |
+| `/tools` | — | Danh sách 9 mục |
+| `/tools/create-business-profile` | Hướng dẫn | Tạo tài khoản Google Business Profile |
+| `/tools/google-policies` | Hướng dẫn | Chính sách Google & cập nhật |
+| `/tools/review-calculator` | Công cụ | Tính số đánh giá cần để đạt điểm mục tiêu |
+| `/tools/change-address` | Hướng dẫn | Đổi địa chỉ |
+| `/tools/tracking-link` | Công cụ | Link UTM đo khách + link mời viết đánh giá (Place ID) |
+| `/tools/local-business-schema` | Công cụ | Sinh JSON-LD LocalBusiness |
+| `/tools/map-embed` | Công cụ | Sinh mã iframe Google Maps + xem trước |
+| `/tools/appeal` | Hướng dẫn | Kháng nghị hồ sơ bị tạm ngưng / đánh giá vi phạm |
+| `/tools/get-owner-access` | Hướng dẫn | Lấy quyền chủ sở hữu |
+
+- Danh sách mục, icon (Font Awesome, `@fortawesome/free-solid-svg-icons`), loại và link tài liệu Google: `lib/tools.ts` (link Google đã kiểm tra 11/2026, tự thêm `?hl=vi|en|ja`).
+- Nội dung (tiêu đề, các bước, lưu ý): `messages/*.json` → `tools.items.<slug>`. Thêm mục mới = thêm vào `lib/tools.ts` + 3 file messages.
+- Trang: `app/[locale]/tools/` (layout dùng chung Header/Footer/FAB), công cụ tương tác: `components/tools/`.
+- Trang con dùng Tailwind với prefix `tw:`; link `#…` trong Header/Footer/FAB tự trỏ về trang chủ (`components/ui/HomeLink.tsx`).
+- GA: nút CTA cuối mỗi trang công cụ gửi `cta_click` với `cta_location: "tools"`.
+
 ### Tương tác (React)
 
 Mọi tương tác viết bằng React: state, event handler (`onClick`, `onSubmit`…) và effect có cleanup.

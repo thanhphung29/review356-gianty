@@ -7,6 +7,7 @@ import { notFound } from 'next/navigation';
 import { routing, htmlLang, ogLocale, type Locale } from '@/i18n/routing';
 import { env } from '@/lib/env';
 import { fontFamilyStyle, fontVariables } from '../fonts';
+import '@/lib/fontawesome';
 import '../globals.css';
 
 export function generateStaticParams() {

@@ -2599,3 +2599,34 @@
     /* IBM Plex Mono */
     
 
+
+/* ---- Additions for the Next.js pages (not part of the legacy CSS; kept at the end of the file) ---- */
+/* .cta-wave: the header "Chẩn đoán miễn phí" button effect (.nav-shell .button-small above), reusable on
+   any .button — coral button, on hover a teal wave rises from the bottom, text white, lifts 2px. */
+.cta-wave {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: color .28s ease, border-color .28s ease, transform .2s ease, box-shadow .2s ease !important;
+}
+.cta-wave::before {
+  content: "";
+  position: absolute;
+  inset: auto -8% -48% -8%;
+  z-index: -1;
+  height: 155%;
+  border-radius: 50% 50% 0 0 / 24% 24% 0 0;
+  background: #0d4640;
+  transform: translateY(72%);
+  transition: transform .48s cubic-bezier(.22, .8, .24, 1), border-radius .48s ease;
+}
+.cta-wave:hover::before,
+.cta-wave:focus-visible::before {
+  border-radius: 28% 28% 0 0 / 10% 10% 0 0;
+  transform: translateY(0);
+}
+.cta-wave:hover,
+.cta-wave:focus-visible { color: #fff !important; }
+@media (prefers-reduced-motion: reduce) {
+  .cta-wave::before { transition-duration: .01ms; }
+}

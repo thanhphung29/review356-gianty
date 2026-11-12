@@ -3,6 +3,8 @@
 import { useTranslations } from 'next-intl';
 import { useTerms } from '@/components/terms/TermsContext';
 import { track } from '@/lib/analytics';
+import { Link } from '@/i18n/navigation';
+import HomeLink from '@/components/ui/HomeLink';
 
 export default function Footer() {
   const t = useTranslations("footer");
@@ -23,11 +25,12 @@ export default function Footer() {
           <div>
             <div style={{ fontSize: "11px", fontWeight: "700", color: "rgba(250,248,245,.5)", letterSpacing: ".06em", textTransform: "uppercase", marginBottom: "12px" }}>{t("product.heading")}</div>
             <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-              <a href="#solutions" style={{ fontSize: "13px", color: "rgba(250,248,245,.35)" }} onMouseOver={(e) => { e.currentTarget.style.color='#E3A73C' }} onMouseOut={(e) => { e.currentTarget.style.color='rgba(250,248,245,.35)' }}>{t("product.howItWorks")}</a>
+              <HomeLink hash="solutions" style={{ fontSize: "13px", color: "rgba(250,248,245,.35)" }} onMouseOver={(e) => { e.currentTarget.style.color='#E3A73C' }} onMouseOut={(e) => { e.currentTarget.style.color='rgba(250,248,245,.35)' }}>{t("product.howItWorks")}</HomeLink>
               {" "}
-              <a href="#results" style={{ fontSize: "13px", color: "rgba(250,248,245,.35)" }} onMouseOver={(e) => { e.currentTarget.style.color='#E3A73C' }} onMouseOut={(e) => { e.currentTarget.style.color='rgba(250,248,245,.35)' }}>{t("product.results")}</a>
+              <HomeLink hash="results" style={{ fontSize: "13px", color: "rgba(250,248,245,.35)" }} onMouseOver={(e) => { e.currentTarget.style.color='#E3A73C' }} onMouseOut={(e) => { e.currentTarget.style.color='rgba(250,248,245,.35)' }}>{t("product.results")}</HomeLink>
               {" "}
-              <a href="#plan" style={{ fontSize: "13px", color: "rgba(250,248,245,.35)" }} onMouseOver={(e) => { e.currentTarget.style.color='#E3A73C' }} onMouseOut={(e) => { e.currentTarget.style.color='rgba(250,248,245,.35)' }}>{t("product.lightPlan")}</a>
+              <HomeLink hash="plan" style={{ fontSize: "13px", color: "rgba(250,248,245,.35)" }} onMouseOver={(e) => { e.currentTarget.style.color='#E3A73C' }} onMouseOut={(e) => { e.currentTarget.style.color='rgba(250,248,245,.35)' }}>{t("product.lightPlan")}</HomeLink>
+              <Link href="/tools" style={{ fontSize: "13px", color: "rgba(250,248,245,.35)" }} onMouseOver={(e) => { e.currentTarget.style.color='#E3A73C' }} onMouseOut={(e) => { e.currentTarget.style.color='rgba(250,248,245,.35)' }}>{t("product.tools")}</Link>
             </div>
           </div>
           <div>

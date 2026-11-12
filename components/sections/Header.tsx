@@ -2,7 +2,8 @@
 
 import { Fragment, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { usePathname, useRouter } from '@/i18n/navigation';
+import { Link, usePathname, useRouter } from '@/i18n/navigation';
+import HomeLink from '@/components/ui/HomeLink';
 import type { Locale } from '@/i18n/routing';
 import { track } from '@/lib/analytics';
 
@@ -109,22 +110,29 @@ export default function Header() {
     textAlign: 'left',
   });
 
-  const navLinks = (withActive: boolean) =>
-    NAV.map((n, i) => (
-      <Fragment key={n.href}>
-        {i > 0 && ' '}
-        <a href={n.href} className={withActive && activeSection === n.href.slice(1) ? 'active' : undefined}>
-          {t(n.key)}
-        </a>
-      </Fragment>
-    ));
+  const onTools = pathname.startsWith('/tools');
+  const navLinks = (withActive: boolean) => (
+    <>
+      {NAV.map((n, i) => (
+        <Fragment key={n.href}>
+          {i > 0 && ' '}
+          <HomeLink hash={n.href.slice(1)} className={withActive && activeSection === n.href.slice(1) ? 'active' : undefined}>
+            {t(n.key)}
+          </HomeLink>
+        </Fragment>
+      ))}{' '}
+      <Link href="/tools" className={withActive && onTools ? 'active' : undefined}>
+        {t('nav.tools')}
+      </Link>
+    </>
+  );
 
   return (
     <header ref={headerRef} className={menuOpen ? 'site-header is-open' : 'site-header'} data-nav="">
       <div className="nav-shell">
-        <a className="brand" href="#top">
+        <HomeLink className="brand" hash="top">
           <img src="/review-365-logo.png" width="150" height="32" alt="Review365" />
-        </a>{' '}
+        </HomeLink>{' '}
         <nav className="desktop-nav">{navLinks(true)}</nav>
         <div style={{ position: 'relative' }} data-lang-wrap="">
           <button
@@ -172,9 +180,9 @@ export default function Header() {
             })}
           </div>
         </div>{' '}
-        <a className="button button-small" href="#contact" onClick={() => track('cta_click', { cta_location: 'header' })}>
+        <HomeLink className="button button-small" hash="contact" onClick={() => track('cta_click', { cta_location: 'header' })}>
           {t('cta')}
-        </a>{' '}
+        </HomeLink>{' '}
         <button
           ref={toggleRef}
           type="button"
@@ -202,9 +210,9 @@ export default function Header() {
           {navLinks(false)}
         </nav>
         <div className="mobile-cta">
-          <a className="button" href="#contact" data-mobile-cta="" onClick={() => track('cta_click', { cta_location: 'header' })}>
+          <HomeLink className="button" hash="contact" data-mobile-cta="" onClick={() => track('cta_click', { cta_location: 'header' })}>
             {t('cta')}
-          </a>
+          </HomeLink>
         </div>
       </div>
     </header>
