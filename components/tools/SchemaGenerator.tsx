@@ -51,8 +51,9 @@ export default function SchemaGenerator() {
   const text = (k: keyof Form, type = 'text') => <TextInput type={type} value={f[k]} onChange={set(k)} />;
 
   return (
-    <div className="tw:grid tw:gap-8 tw:lg:grid-cols-2 tw:*:min-w-0">
-      <div className="tw:grid tw:grid-cols-1 tw:gap-4 tw:sm:grid-cols-2 tw:*:min-w-0">
+    // One column: the form on top (full width, 4 field columns on desktop), the JSON-LD code below it.
+    <div className="tw:flex tw:flex-col tw:gap-8 tw:*:min-w-0">
+      <div className="tw:grid tw:grid-cols-1 tw:gap-4 tw:sm:grid-cols-2 tw:lg:grid-cols-4 tw:*:min-w-0">
         <div className="tw:sm:col-span-2">
           <Field label={t('type')}>
             <select className={inputClass} value={f.type} onChange={set('type')}>
@@ -76,22 +77,32 @@ export default function SchemaGenerator() {
         <div className="tw:sm:col-span-2"><Field label={t('mapsUrl')}>{text('mapsUrl', 'url')}</Field></div>
         <Field label={t('opens')}>{text('opens', 'time')}</Field>
         <Field label={t('closes')}>{text('closes', 'time')}</Field>
-        <fieldset className="tw:min-w-0 tw:sm:col-span-2 tw:m-0 tw:flex tw:flex-wrap tw:gap-2 tw:border-0 tw:p-0">
-          <legend className="tw:mb-1.5 tw:text-[13px] tw:font-semibold tw:text-[#52615c]">{t('days')}</legend>
-          {DAYS.map(([d]) => {
-            const on = days.includes(d);
-            return (
-              <button
-                key={d}
-                type="button"
-                aria-pressed={on}
-                onClick={() => setDays((s) => (on ? s.filter((x) => x !== d) : [...s, d]))}
-                className={`tw:cursor-pointer tw:rounded-lg tw:border tw:px-3 tw:py-1.5 tw:text-[13px] tw:font-semibold ${on ? 'tw:border-[#0d4640] tw:bg-[#0d4640] tw:text-white' : 'tw:border-[#0d464033] tw:bg-white tw:text-[#52615c]'}`}
-              >
-                {t(`dayNames.${d}`)}
-              </button>
-            );
-          })}
+        {/* Opening days: 7 round toggles, selected = the site's gold (--gold #e3a73c, teal text like .button-gold).
+            The row is as tall as the time inputs beside it (45px) with the circles centred in it. */}
+        <fieldset className="tw:m-0 tw:min-w-0 tw:border-0 tw:p-0 tw:sm:col-span-2">
+          <legend className="tw:mb-1.5 tw:p-0 tw:text-[13px] tw:font-semibold tw:text-[#52615c]">{t('days')}</legend>
+          <div className="tw:flex tw:min-h-[45px] tw:flex-wrap tw:items-center tw:gap-1.5 tw:sm:gap-2">
+            {DAYS.map(([d]) => {
+              const on = days.includes(d);
+              return (
+                <button
+                  key={d}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => setDays((s) => (on ? s.filter((x) => x !== d) : [...s, d]))}
+                  // font inline: the legacy unlayered rule button{font:inherit} beats Tailwind's font utilities
+                  style={{ fontFamily: 'var(--font-be-vietnam-pro), sans-serif', fontSize: 13, fontWeight: 700 }}
+                  className={`tw:inline-flex tw:size-9 tw:shrink-0 tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-full tw:border tw:border-solid tw:p-0 tw:transition-colors tw:duration-200 tw:focus-visible:outline-2 tw:focus-visible:outline-offset-2 tw:focus-visible:outline-[#c68b22] tw:sm:size-[42px] ${
+                    on
+                      ? 'tw:border-[#e3a73c] tw:bg-[#e3a73c] tw:text-[#0d4640] tw:shadow-[0_6px_14px_rgba(227,167,60,.32)] tw:hover:border-[#f0b84f] tw:hover:bg-[#f0b84f]'
+                      : 'tw:border-[#0d464033] tw:bg-white tw:text-[#8a9691] tw:hover:border-[#e3a73c] tw:hover:text-[#c68b22]'
+                  }`}
+                >
+                  {t(`dayNames.${d}`)}
+                </button>
+              );
+            })}
+          </div>
         </fieldset>
       </div>
       <Output label={t('result')} value={buildSchema(f, days)} code />

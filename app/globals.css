@@ -2639,3 +2639,18 @@
 }
 .cta-wave:disabled::before { transform: translateY(72%); }
 .cta-wave:disabled:hover { color: #fff !important; background: var(--coral); }
+
+/* .code-scroll: scrollbars of the dark code blocks (tools Output): vertical and horizontal bars both 8px,
+   light thumb on the dark background, transparent track and corner. Chrome/Safari use ::-webkit-scrollbar;
+   Firefox (ignores ::-webkit-scrollbar; matched by -moz-appearance) gets the standard thin scrollbar in the same colours. */
+.code-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+.code-scroll::-webkit-scrollbar-track { background: transparent; }
+.code-scroll::-webkit-scrollbar-corner { background: transparent; }
+.code-scroll::-webkit-scrollbar-thumb {
+  background: rgba(229, 240, 236, .28);
+  border-radius: 8px;
+}
+.code-scroll::-webkit-scrollbar-thumb:hover { background: rgba(229, 240, 236, .48); }
+@supports (-moz-appearance: none) {
+  .code-scroll { scrollbar-width: thin; scrollbar-color: rgba(229, 240, 236, .35) transparent; }
+}

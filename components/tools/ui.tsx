@@ -67,7 +67,7 @@ export function Output({ label, value, code = false }: { label: string; value: s
         <CopyButton text={value} />
       </div>
       {code ? (
-        <pre className="tw:m-0 tw:max-h-[360px] tw:overflow-auto tw:rounded-xl tw:bg-[#0f2a27] tw:p-4 tw:text-[12.5px] tw:leading-relaxed tw:text-[#e5f0ec]">
+        <pre className="code-scroll tw:m-0 tw:max-h-[360px] tw:overflow-auto tw:rounded-xl tw:bg-[#0f2a27] tw:p-4 tw:text-[12.5px] tw:leading-relaxed tw:text-[#e5f0ec]">
           <code style={{ fontFamily: 'var(--font-ibm-plex-mono), monospace' }}>{value}</code>
         </pre>
       ) : (
