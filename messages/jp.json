@@ -829,7 +829,24 @@
       "placeId": "プレイスID",
       "placeIdHint": "例：ChIJN1t_tDeuEmsRUsoyG83frY4",
       "reviewResult": "口コミ投稿リンク",
-      "invalidUrl": "有効なURL（https:// で始まる）を入力してください。"
+      "invalidUrl": "有効なURL（https:// で始まる）を入力してください。",
+      "picker": {
+        "open": "Place IDを調べる",
+        "title": "Google マップで Place ID を調べる",
+        "help": "地図の検索欄に店舗名を入力し、該当する場所を選択します。表示された Place ID をコピーして下の欄に貼り付け、「この Place ID を使う」を押してください。",
+        "paste": "Place ID をここに貼り付け",
+        "use": "この Place ID を使う",
+        "close": "閉じる",
+        "loading": "地図を読み込み中…"
+      },
+      "websiteCard": {
+        "title": "Google プロフィール用の計測リンク",
+        "desc": "プロフィールの「ウェブサイト」ボタンに設定すると、Google マップからの訪問を Google アナリティクスで計測できます。"
+      },
+      "reviewCard": {
+        "title": "口コミ依頼リンク",
+        "desc": "メッセージや QR コードでお客様に送ると、タップするだけで口コミ投稿画面が開きます。"
+      }
     },
     "schema": {
       "type": "業種",

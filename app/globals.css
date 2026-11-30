@@ -2630,3 +2630,12 @@
 @media (prefers-reduced-motion: reduce) {
   .cta-wave::before { transition-duration: .01ms; }
 }
+/* disabled CTA (e.g. "Use this Place ID" before an ID is entered): faded, no wave, no lift */
+.cta-wave:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+.cta-wave:disabled::before { transform: translateY(72%); }
+.cta-wave:disabled:hover { color: #fff !important; background: var(--coral); }

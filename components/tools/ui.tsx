@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState, type InputHTMLAttributes, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faCheck, faCopy } from '@fortawesome/free-solid-svg-icons';
 
 export const inputClass =
   'tw:w-full tw:min-w-0 tw:rounded-xl tw:border tw:border-[#0d464033] tw:bg-white tw:px-3.5 tw:py-2.5 tw:text-[15px] tw:text-[#17231f] tw:outline-none tw:transition tw:focus:border-[#0d4640] tw:focus:ring-2 tw:focus:ring-[#0d46401f]';
@@ -40,8 +42,17 @@ export function CopyButton({ text }: { text: string }) {
         clearTimeout(timer.current);
         timer.current = setTimeout(() => setCopied(false), 1800);
       }}
-      className="tw:shrink-0 tw:cursor-pointer tw:rounded-lg tw:border-0 tw:bg-[#0d4640] tw:px-3.5 tw:py-2 tw:text-[13px] tw:font-bold tw:text-white tw:transition tw:hover:bg-[#145b53] tw:disabled:cursor-not-allowed tw:disabled:opacity-40"
+      aria-live="polite"
+      // Same type as the header "Free diagnosis" CTA (.button-small: Be Vietnam Pro 13px/700). Inline because the
+      // legacy unlayered rule button{font:inherit} beats Tailwind's font utilities.
+      style={{ fontFamily: 'var(--font-be-vietnam-pro), sans-serif', fontSize: 13, fontWeight: 700 }}
+      className={`tw:inline-flex tw:shrink-0 tw:cursor-pointer tw:items-center tw:gap-1.5 tw:rounded-full tw:border tw:border-solid tw:px-3.5 tw:py-1.5 tw:transition-colors tw:duration-200 tw:focus-visible:outline-2 tw:focus-visible:outline-offset-2 tw:focus-visible:outline-[#0d4640] tw:disabled:cursor-not-allowed tw:disabled:opacity-40 ${
+        copied
+          ? 'tw:border-[#0d464033] tw:bg-[#e5f0ec] tw:text-[#0d4640]'
+          : 'tw:border-[#0d464033] tw:bg-white tw:text-[#0d4640] tw:enabled:hover:border-[#0d4640] tw:enabled:hover:bg-[#0d4640] tw:enabled:hover:text-white'
+      }`}
     >
+      <FontAwesomeIcon icon={copied ? faCheck : faCopy} className="tw:text-[12px]" aria-hidden="true" />
       {copied ? t('copied') : t('copy')}
     </button>
   );
@@ -60,7 +71,7 @@ export function Output({ label, value, code = false }: { label: string; value: s
           <code style={{ fontFamily: 'var(--font-ibm-plex-mono), monospace' }}>{value}</code>
         </pre>
       ) : (
-        <div className="tw:break-all tw:rounded-xl tw:border tw:border-dashed tw:border-[#0d464040] tw:bg-[#f7f4ed] tw:px-3.5 tw:py-3 tw:text-[14px] tw:text-[#0d4640]" style={{ fontFamily: 'var(--font-ibm-plex-mono), monospace' }}>
+        <div className="tw:break-all tw:rounded-xl tw:border tw:border-dashed tw:border-[#0d464040] tw:bg-white tw:px-3.5 tw:py-3 tw:text-[14px] tw:text-[#0d4640]" style={{ fontFamily: 'var(--font-ibm-plex-mono), monospace' }}>
           {value || '—'}
         </div>
       )}

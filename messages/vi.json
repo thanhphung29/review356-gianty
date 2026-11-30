@@ -829,7 +829,24 @@
       "placeId": "Place ID",
       "placeIdHint": "Ví dụ: ChIJN1t_tDeuEmsRUsoyG83frY4",
       "reviewResult": "Link mời viết đánh giá",
-      "invalidUrl": "Nhập địa chỉ website hợp lệ (bắt đầu bằng https://)."
+      "invalidUrl": "Nhập địa chỉ website hợp lệ (bắt đầu bằng https://).",
+      "picker": {
+        "open": "Lấy Place ID",
+        "title": "Lấy Place ID từ Google Maps",
+        "help": "Gõ tên cửa hàng vào ô tìm kiếm trên bản đồ và chọn đúng địa điểm. Sao chép Place ID hiện ra, dán vào ô bên dưới rồi bấm “Dùng Place ID này”.",
+        "paste": "Dán Place ID vào đây",
+        "use": "Dùng Place ID này",
+        "close": "Đóng",
+        "loading": "Đang tải bản đồ…"
+      },
+      "websiteCard": {
+        "title": "Link đo khách từ hồ sơ Google",
+        "desc": "Gắn vào nút “Trang web” trên hồ sơ để Google Analytics biết khách nào đến từ Google Maps."
+      },
+      "reviewCard": {
+        "title": "Link mời khách viết đánh giá",
+        "desc": "Gửi cho khách qua Zalo, tin nhắn hoặc mã QR: bấm vào là mở thẳng khung viết đánh giá."
+      }
     },
     "schema": {
       "type": "Loại hình",

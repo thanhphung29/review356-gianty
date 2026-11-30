@@ -829,7 +829,24 @@
       "placeId": "Place ID",
       "placeIdHint": "e.g. ChIJN1t_tDeuEmsRUsoyG83frY4",
       "reviewResult": "Write-a-review link",
-      "invalidUrl": "Enter a valid website URL (starting with https://)."
+      "invalidUrl": "Enter a valid website URL (starting with https://).",
+      "picker": {
+        "open": "Find Place ID",
+        "title": "Find a Place ID on Google Maps",
+        "help": "Type the business name into the map's search box and pick the right place. Copy the Place ID shown, paste it below and click “Use this Place ID”.",
+        "paste": "Paste the Place ID here",
+        "use": "Use this Place ID",
+        "close": "Close",
+        "loading": "Loading map…"
+      },
+      "websiteCard": {
+        "title": "Tracking link for your Google profile",
+        "desc": "Put it on the profile’s “Website” button so Google Analytics shows which visitors came from Google Maps."
+      },
+      "reviewCard": {
+        "title": "Review invitation link",
+        "desc": "Send it to customers by message or QR code: one tap opens the review form directly."
+      }
     },
     "schema": {
       "type": "Business type",
