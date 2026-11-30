@@ -888,12 +888,13 @@
     },
     "embed": {
       "query": "Store name + address",
-      "queryHint": "e.g. Review365, 123 Le Loi, District 1, Ho Chi Minh City",
+      "queryHint": "e.g. Review365, 48 B1 Street, An Khanh Ward, Ho Chi Minh City",
       "width": "Width (px or %)",
       "height": "Height (px)",
       "zoom": "Zoom level",
       "result": "Embed code",
-      "preview": "Preview"
+      "preview": "Preview",
+      "placeholderQuery": "[business-name-and-address]"
     }
   }
 }

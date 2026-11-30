@@ -1,6 +1,6 @@
 'use client';
 
-import { useDeferredValue, useState } from 'react';
+import { useDeferredValue, useState, type CSSProperties } from 'react';
 import { useTranslations } from 'next-intl';
 import { Field, Output, TextInput } from './ui';
 
@@ -16,10 +16,12 @@ export default function MapEmbedGenerator() {
   const [zoom, setZoom] = useState(16);
   const previewQuery = useDeferredValue(query.trim());
 
-  const src = embedSrc(query, zoom);
-  const code = query.trim()
-    ? `<iframe src="${src}" width="${width.trim() || '100%'}" height="${height.trim() || '400'}" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`
-    : '';
+  // Same template for the real code and the dimmed placeholder (query slot shown as a readable token), so the
+  // code block looks and measures the same before and after a business is entered.
+  const iframeCode = (src: string) =>
+    `<iframe src="${src}" width="${width.trim() || '100%'}" height="${height.trim() || '400'}" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+  const code = query.trim() ? iframeCode(embedSrc(query, zoom)) : '';
+  const placeholder = iframeCode(`https://www.google.com/maps?q=${t('placeholderQuery')}&z=${zoom}&output=embed`);
 
   return (
     <div className="tw:flex tw:flex-col tw:gap-6">
@@ -36,10 +38,19 @@ export default function MapEmbedGenerator() {
           <TextInput inputMode="numeric" value={height} onChange={(e) => setHeight(e.target.value)} />
         </Field>
         <Field label={`${t('zoom')}: ${zoom}`}>
-          <input type="range" min={10} max={20} value={zoom} onChange={(e) => setZoom(Number(e.target.value))} className="tw:mx-0 tw:mt-3 tw:mb-0 tw:w-full tw:min-w-0 tw:accent-[#0d4640]" />
+          <input
+            type="range"
+            min={10}
+            max={20}
+            value={zoom}
+            onChange={(e) => setZoom(Number(e.target.value))}
+            // white track + gold fill up to the thumb (.range-gold in globals.css)
+            style={{ '--fill': `${((zoom - 10) / 10) * 100}%` } as CSSProperties}
+            className="range-gold tw:mx-0 tw:mt-2.5 tw:mb-0 tw:w-full tw:min-w-0"
+          />
         </Field>
       </div>
-      <Output label={t('result')} value={code} code />
+      <Output label={t('result')} value={code} code placeholder={placeholder} />
       {previewQuery && (
         <div className="tw:flex tw:flex-col tw:gap-1.5">
           <span className="tw:text-[13px] tw:font-semibold tw:text-[#52615c]">{t('preview')}</span>

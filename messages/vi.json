@@ -888,12 +888,13 @@
     },
     "embed": {
       "query": "Tên + địa chỉ cửa hàng",
-      "queryHint": "Ví dụ: Review365, 123 Lê Lợi, Quận 1, TP. Hồ Chí Minh",
+      "queryHint": "Ví dụ: Review365, 48 đường B1, Phường An Khánh, Tp. Hồ Chí Minh",
       "width": "Chiều rộng (px hoặc %)",
       "height": "Chiều cao (px)",
       "zoom": "Mức thu phóng",
       "result": "Mã nhúng",
-      "preview": "Xem trước"
+      "preview": "Xem trước",
+      "placeholderQuery": "[tên-và-địa-chỉ-cửa-hàng]"
     }
   }
 }

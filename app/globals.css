@@ -2654,3 +2654,53 @@
 @supports (-moz-appearance: none) {
   .code-scroll { scrollbar-width: thin; scrollbar-color: rgba(229, 240, 236, .35) transparent; }
 }
+
+/* .range-gold: range slider (tools: "Zoom level") — white track with a thin border, gold fill up to the thumb
+   (--fill, set inline from the value), gold round thumb with a white ring. */
+.range-gold {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 22px;
+  background: transparent;
+  cursor: pointer;
+}
+.range-gold::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(13, 70, 64, .2);
+  background: linear-gradient(to right, #e3a73c 0 var(--fill, 50%), #fff var(--fill, 50%) 100%);
+}
+.range-gold::-moz-range-track {
+  height: 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(13, 70, 64, .2);
+  background: #fff;
+}
+.range-gold::-moz-range-progress {
+  height: 8px;
+  border-radius: 999px;
+  background: #e3a73c;
+}
+.range-gold::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -7px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  background: #e3a73c;
+  box-shadow: 0 2px 6px rgba(13, 70, 64, .3);
+  transition: transform .15s ease;
+}
+.range-gold::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  background: #e3a73c;
+  box-shadow: 0 2px 6px rgba(13, 70, 64, .3);
+}
+.range-gold:hover::-webkit-slider-thumb,
+.range-gold:focus-visible::-webkit-slider-thumb { transform: scale(1.12); }
+.range-gold:focus-visible { outline: 2px solid #c68b22; outline-offset: 4px; border-radius: 999px; }
