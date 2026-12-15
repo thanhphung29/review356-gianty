@@ -884,6 +884,17 @@
         "Fr": "T6",
         "Sa": "T7",
         "Su": "CN"
+      },
+      "examples": {
+        "name": "Mộc Lam Coffee & Bakery",
+        "phone": "028 0000 0000",
+        "url": "https://tencuahang.vn",
+        "street": "Số 12 Đường Minh Họa",
+        "city": "Phường Mẫu, TP.HCM",
+        "postal": "700000",
+        "priceRange": "₫₫",
+        "image": "https://tencuahang.vn/anh-cua-hang.jpg",
+        "mapsUrl": "https://maps.app.goo.gl/…"
       }
     },
     "embed": {
@@ -895,6 +906,541 @@
       "result": "Mã nhúng",
       "preview": "Xem trước",
       "placeholderQuery": "[tên-và-địa-chỉ-cửa-hàng]"
+    },
+    "guide": {
+      "ai": {
+        "title": "Trợ lý AI của Review365",
+        "label": "Câu hỏi của Anh/Chị",
+        "submit": "Hỏi AI",
+        "disclaimer": "Trợ lý AI hướng dẫn theo tài liệu chính thức của Google. Review365 không cam kết thứ hạng hiển thị.",
+        "copied": "Đã mở trợ lý AI và sao chép câu hỏi. Dán vào khung chat để gửi.",
+        "opened": "Đã mở trợ lý AI ở góc dưới bên phải.",
+        "unavailable": "Trợ lý AI chưa sẵn sàng, vui lòng thử lại sau giây lát."
+      },
+      "steps": {
+        "ask": "Hỏi AI về bước này",
+        "next": "Bước tiếp theo",
+        "restart": "Xem lại từ đầu",
+        "do": "Nên làm",
+        "avoid": "Tránh"
+      },
+      "mistakes": {
+        "badge": "Lỗi thường gặp"
+      },
+      "appendix": {
+        "title": "Phụ lục: Tài liệu chính thức của Google",
+        "tag": "Tham khảo",
+        "note": "Các liên kết mở trang hỗ trợ của Google trong thẻ mới. Nội dung có thể được Google cập nhật.",
+        "newTab": "(mở trong thẻ mới)"
+      },
+      "cta": {
+        "title": "Muốn Review365 làm giúp?",
+        "text": "Đội ngũ Review365 chẩn đoán miễn phí hồ sơ Google Maps của cửa hàng và gợi ý việc cần làm tiếp theo."
+      },
+      "next": {
+        "open": "Mở công cụ"
+      },
+      "journey": {
+        "title": "Tất cả công cụ theo hành trình hồ sơ",
+        "stages": {
+          "start": "Bắt đầu",
+          "optimize": "Tối ưu",
+          "reviews": "Tăng đánh giá",
+          "troubleshoot": "Xử lý sự cố"
+        },
+        "current": "Đang xem",
+        "ask": "Không thấy công cụ cần tìm? Hỏi AI"
+      }
+    },
+    "gbp": {
+      "title": "Tạo hồ sơ Google Business Profile cho cửa hàng",
+      "intro": "Chọn cách phù hợp với Anh/Chị: hỏi trợ lý AI bằng lời thường, hoặc tự xem 7 bước kèm hình minh họa.",
+      "ai": {
+        "placeholder": "Anh/Chị cần hỗ trợ gì với hồ sơ Google của cửa hàng?",
+        "chips": [
+          "Tôi chưa có hồ sơ, bắt đầu từ đâu?",
+          "Google báo đã có hồ sơ thì làm sao?",
+          "Xác minh mất bao lâu?",
+          "Có nên ghi khuyến mãi vào tên không?"
+        ]
+      },
+      "toSteps": "Hoặc tự xem 7 bước kèm hình minh họa",
+      "steps": {
+        "title": "Tự xem từng bước",
+        "text": "Chọn một bước bên trái, phần tương ứng trên hồ sơ mẫu bên phải sẽ sáng lên.",
+        "progress": "Bước {cur}/{total}",
+        "askQuestion": "Hướng dẫn tôi chi tiết bước {n}: {title}",
+        "items": [
+          {
+            "title": "Chuẩn bị thông tin",
+            "hint": "Gmail, tên, địa chỉ, ảnh",
+            "points": [
+              "Gmail chung của cửa hàng (không dùng Gmail cá nhân của nhân viên).",
+              "Tên đúng như biển hiệu.",
+              "Địa chỉ, số điện thoại, giờ mở cửa và ảnh thật của quán."
+            ],
+            "ok": "Mộc Lam Coffee & Bakery",
+            "bad": "Mộc Lam Coffee Quận 1 Giảm 20%"
+          },
+          {
+            "title": "Bắt đầu tạo hồ sơ",
+            "hint": "business.google.com/add",
+            "points": [
+              "Truy cập business.google.com/add và nhập tên cửa hàng.",
+              "Nếu Google gợi ý hồ sơ có sẵn, chọn hồ sơ đó để xác nhận quyền sở hữu."
+            ],
+            "ok": "Chọn hồ sơ Google gợi ý và xác nhận quyền sở hữu",
+            "bad": "Tạo thêm hồ sơ mới cho cùng một địa điểm"
+          },
+          {
+            "title": "Chọn danh mục chính",
+            "hint": "Cụ thể nhất có thể",
+            "points": [
+              "Chọn danh mục mô tả đúng và cụ thể nhất việc kinh doanh chính.",
+              "Có thể thêm danh mục phụ sau khi hoàn tất."
+            ],
+            "ok": "Quán cà phê",
+            "bad": "Cửa hàng, Dịch vụ (quá chung chung)"
+          },
+          {
+            "title": "Nhập địa chỉ và ghim vị trí",
+            "hint": "Ghim đúng cửa ra vào",
+            "points": [
+              "Nhập địa chỉ đầy đủ, ghim đúng vị trí cửa ra vào.",
+              "Kinh doanh tận nơi: khai báo khu vực phục vụ và ẩn địa chỉ."
+            ],
+            "ok": "Ghim đúng cửa ra vào của quán",
+            "bad": "Ghim giữa tòa nhà hoặc sai đường"
+          },
+          {
+            "title": "Thêm cách liên hệ",
+            "hint": "Số điện thoại, website",
+            "points": [
+              "Số điện thoại và website của chính cửa hàng."
+            ],
+            "ok": "Số hotline của quán",
+            "bad": "Số cá nhân của nhân viên"
+          },
+          {
+            "title": "Xác minh hồ sơ",
+            "hint": "Tối đa 5 ngày làm việc",
+            "points": [
+              "Hình thức xác minh: điện thoại hoặc SMS, email, video trực tiếp hoặc thư bưu thiếp.",
+              "Google có thể mất đến 5 ngày làm việc để xét duyệt."
+            ],
+            "note": "Hình thức xác minh do Google chỉ định cho từng hồ sơ. Sau khi xác minh, hồ sơ hiển thị dấu Đã xác minh."
+          },
+          {
+            "title": "Hoàn thiện hồ sơ",
+            "hint": "Giờ, ảnh, mô tả, menu",
+            "points": [
+              "Bổ sung giờ mở cửa, ảnh, mô tả và dịch vụ hoặc menu."
+            ],
+            "ok": "Ảnh thật chụp tại quán",
+            "bad": "Ảnh lấy trên mạng, ảnh mẫu"
+          }
+        ]
+      },
+      "preview": {
+        "label": "Xem trước hồ sơ trên Google Maps (minh họa)",
+        "photos": [
+          "Ảnh mặt tiền",
+          "Không gian",
+          "Món"
+        ],
+        "name": "Mộc Lam Coffee & Bakery",
+        "verified": "Đã xác minh",
+        "category": "Quán cà phê",
+        "actions": [
+          "Chỉ đường",
+          "Gọi",
+          "Trang web",
+          "Lưu"
+        ],
+        "address": "Số 12 Đường Minh Họa, Phường Mẫu, TP.HCM",
+        "open": "Đang mở cửa",
+        "closes": "Đóng cửa lúc 22:00",
+        "phone": "028 0000 0000",
+        "website": "tencuahang.vn",
+        "desc": "Quán cà phê và bánh nướng trong ngày, có chỗ ngồi làm việc và phòng riêng cho nhóm nhỏ."
+      },
+      "mistakes": {
+        "title": "3 lỗi khiến hồ sơ dễ bị tạm ngưng",
+        "text": "Kiểm tra nhanh trước khi gửi hồ sơ cho Google. Mỗi lỗi kèm ví dụ sai và cách sửa.",
+        "items": [
+          {
+            "title": "Chèn từ khóa vào tên",
+            "bad": "Mộc Lam Coffee Quận 1 Giảm 20%",
+            "ok": "Mộc Lam Coffee & Bakery",
+            "text": "Tên phải đúng như biển hiệu. Không thêm từ khóa, khuyến mãi hay địa chỉ."
+          },
+          {
+            "title": "Tạo hồ sơ trùng",
+            "bad": "2 hồ sơ, 1 địa điểm",
+            "ok": "1 hồ sơ duy nhất",
+            "text": "Google gợi ý hồ sơ có sẵn thì xác nhận quyền sở hữu, không tạo thêm hồ sơ mới."
+          },
+          {
+            "title": "Dùng Gmail cá nhân",
+            "bad": "nhanvien.a@gmail.com",
+            "ok": "tencuahang@gmail.com",
+            "text": "Dùng Gmail chung của cửa hàng làm chủ sở hữu để không mất quyền khi nhân viên nghỉ việc."
+          }
+        ],
+        "ask": "Hỏi AI: tên cửa hàng của tôi có hợp lệ không?",
+        "askQuestion": "Tên cửa hàng của tôi có hợp lệ trên Google Business Profile không? Tên là: "
+      },
+      "appendix": {
+        "refs": {
+          "add": "Bước 2",
+          "verify": "Bước 6",
+          "guidelines": "Lỗi 01, 02"
+        }
+      },
+      "next": {
+        "kicker": "ĐÃ CÓ HỒ SƠ?",
+        "title": "Nên làm tiếp",
+        "items": {
+          "get-owner-access": {
+            "title": "Lấy quyền chủ sở hữu",
+            "text": "Dùng khi hồ sơ đã có trên Google nhưng cửa hàng chưa quản lý được."
+          },
+          "tracking-link": {
+            "title": "Link đo khách",
+            "text": "Dùng khi muốn biết có bao nhiêu lượt khách bấm vào từ hồ sơ Google."
+          },
+          "review-calculator": {
+            "title": "Tính số đánh giá để tăng điểm",
+            "text": "Dùng khi muốn ước tính cần thêm bao nhiêu đánh giá để đạt điểm mong muốn."
+          }
+        }
+      }
+    },
+    "owner": {
+      "title": "Lấy lại quyền chủ sở hữu hồ sơ",
+      "intro": "Khi hồ sơ đang do nhân viên cũ, agency hoặc người khác giữ quyền quản lý.",
+      "ai": {
+        "placeholder": "Ai đang giữ quyền hồ sơ của cửa hàng?",
+        "chips": [
+          "Nhân viên cũ giữ hồ sơ thì lấy lại thế nào?",
+          "Agency không trả quyền thì sao?",
+          "Thêm người quản lý hồ sơ ở đâu?",
+          "Hồ sơ chưa ai xác minh thì làm gì?"
+        ]
+      },
+      "toSteps": "Hoặc tự chọn tình huống của cửa hàng",
+      "steps": {
+        "title": "Chọn tình huống của cửa hàng",
+        "text": "Mỗi tình huống là một cách làm. Phần liên quan trên màn hình mẫu sẽ sáng lên.",
+        "progress": "Bước {cur}/{total}",
+        "askQuestion": "Hướng dẫn tôi chi tiết tình huống: {title}",
+        "items": [
+          {
+            "title": "Hồ sơ chưa ai xác minh",
+            "hint": "Xác nhận quyền sở hữu",
+            "points": [
+              "Tìm cửa hàng trên Google Maps, chọn Xác nhận quyền sở hữu doanh nghiệp này.",
+              "Xác minh như khi tạo hồ sơ mới."
+            ],
+            "note": "Cách xác minh giống trang Tạo tài khoản GBP, Bước 6."
+          },
+          {
+            "title": "Biết người đang giữ quyền",
+            "hint": "Nhờ họ thêm Gmail",
+            "points": [
+              "Nhờ người đang giữ quyền mở hồ sơ › Cài đặt hồ sơ › Người và quyền truy cập.",
+              "Thêm Gmail của cửa hàng với vai trò Chủ sở hữu."
+            ],
+            "ok": "Thêm Gmail chung của cửa hàng làm Chủ sở hữu",
+            "bad": "Để nhân viên giữ quyền bằng Gmail cá nhân"
+          },
+          {
+            "title": "Không liên lạc được người giữ quyền",
+            "hint": "Gửi yêu cầu quyền",
+            "points": [
+              "Gửi Yêu cầu quyền sở hữu từ hồ sơ trên Google.",
+              "Người đang giữ quyền nhận email và có 3 ngày để phản hồi."
+            ],
+            "note": "Theo dõi email của Gmail đã gửi yêu cầu để nhận kết quả."
+          },
+          {
+            "title": "Khi không được phản hồi",
+            "hint": "Làm theo email Google",
+            "points": [
+              "Nếu không có phản hồi, Google có thể cho Anh/Chị tự xác nhận quyền sở hữu.",
+              "Làm theo hướng dẫn trong email của Google."
+            ],
+            "note": "Các bước cụ thể do Google gửi qua email, có thể khác nhau theo từng hồ sơ."
+          },
+          {
+            "title": "Chuyển chủ sở hữu chính",
+            "hint": "Về Gmail cửa hàng",
+            "points": [
+              "Khi đã là chủ sở hữu đủ lâu, chuyển vai trò Chủ sở hữu chính về Gmail của cửa hàng."
+            ],
+            "ok": "Chủ sở hữu chính là Gmail của cửa hàng",
+            "bad": "Chủ sở hữu chính là Gmail của agency"
+          }
+        ]
+      },
+      "preview": {
+        "label": "Màn hình quản lý quyền (minh họa)",
+        "name": "Mộc Lam Coffee & Bakery",
+        "onMaps": "Trên Google Maps",
+        "claim": "Xác nhận quyền sở hữu doanh nghiệp này",
+        "path": "Cài đặt hồ sơ › Người và quyền truy cập",
+        "people": [
+          [
+            "tencuahang@gmail.com",
+            "Chủ sở hữu chính"
+          ],
+          [
+            "quanly.cuahang@gmail.com",
+            "Chủ sở hữu"
+          ],
+          [
+            "agency@tenagency.vn",
+            "Quản lý"
+          ]
+        ],
+        "add": "+ Thêm người",
+        "requestTitle": "Yêu cầu quyền sở hữu đã gửi",
+        "requestText": "Người đang giữ quyền nhận email và có 3 ngày để phản hồi.",
+        "confirmTitle": "Không có phản hồi?",
+        "confirmText": "Google có thể cho Anh/Chị tự xác nhận quyền sở hữu qua email hướng dẫn."
+      },
+      "mistakes": {
+        "title": "3 lỗi khiến cửa hàng mất quyền hồ sơ",
+        "text": "Giữ quyền đúng cách giúp không phải đi xin lại quyền khi có thay đổi nhân sự.",
+        "items": [
+          {
+            "title": "Chỉ một người giữ quyền",
+            "bad": "Chỉ 1 Gmail làm chủ sở hữu",
+            "ok": "Ít nhất 2 Gmail của cửa hàng làm chủ sở hữu",
+            "text": "Luôn có ít nhất hai Gmail của cửa hàng là chủ sở hữu."
+          },
+          {
+            "title": "Cho agency quyền chủ sở hữu",
+            "bad": "Agency là Chủ sở hữu",
+            "ok": "Agency chỉ có quyền Quản lý",
+            "text": "Agency chỉ nên có quyền Quản lý."
+          },
+          {
+            "title": "Quên gỡ quyền nhân viên nghỉ",
+            "bad": "Nhân viên đã nghỉ vẫn còn quyền",
+            "ok": "Gỡ quyền ngay khi nhân viên nghỉ",
+            "text": "Khi nhân viên nghỉ việc, gỡ quyền của họ khỏi hồ sơ ngay."
+          }
+        ],
+        "ask": "Hỏi AI: trường hợp của tôi nên làm cách nào?",
+        "askQuestion": "Tôi cần lấy lại quyền chủ sở hữu hồ sơ Google của cửa hàng. Trường hợp của tôi: "
+      },
+      "appendix": {
+        "refs": {
+          "request": "Tình huống 3, 4",
+          "add": "Tình huống 1"
+        }
+      },
+      "next": {
+        "kicker": "ĐÃ CÓ QUYỀN?",
+        "title": "Nên làm tiếp",
+        "items": {
+          "tracking-link": {
+            "title": "Link đo khách",
+            "text": "Dùng khi muốn đo khách từ Google Maps và tạo link mời đánh giá."
+          },
+          "google-policies": {
+            "title": "Chính sách Google & cập nhật",
+            "text": "Dùng khi muốn kiểm tra hồ sơ và cách mời đánh giá có đúng quy định."
+          },
+          "review-calculator": {
+            "title": "Tính số đánh giá để tăng điểm",
+            "text": "Dùng khi muốn ước tính cần thêm bao nhiêu đánh giá để đạt điểm mục tiêu."
+          }
+        }
+      }
+    },
+    "schemaGuide": {
+      "title": "Tạo mã Schema LocalBusiness cho website",
+      "intro": "Tạo đoạn mã dữ liệu có cấu trúc (JSON-LD) để Google hiểu đúng tên, địa chỉ, giờ mở cửa trên website.",
+      "ai": {
+        "placeholder": "Anh/Chị cần hỗ trợ gì về Schema?",
+        "chips": [
+          "Schema là gì, quán tôi có cần không?",
+          "Dán mã vào website WordPress thế nào?",
+          "Nhiều chi nhánh thì làm sao?",
+          "Kiểm tra mã đúng chưa bằng cách nào?"
+        ]
+      },
+      "toSteps": "Hoặc tự tạo mã ngay bên dưới",
+      "steps": {
+        "title": "Tự tạo mã",
+        "text": "Mỗi bước nhập bên trái, bên phải hiển thị minh họa tương ứng.",
+        "progress": "Bước {cur}/{total}",
+        "askQuestion": "Hướng dẫn tôi chi tiết bước {n} khi tạo Schema LocalBusiness: {title}",
+        "items": [
+          {
+            "title": "Điền thông tin",
+            "hint": "Giống hệt hồ sơ Google",
+            "text": "Chọn loại hình và điền thông tin giống hệt trên hồ sơ Google."
+          },
+          {
+            "title": "Sao chép mã",
+            "hint": "Nút Sao chép",
+            "text": "Bấm Sao chép để lấy toàn bộ thẻ script JSON-LD."
+          },
+          {
+            "title": "Dán vào website",
+            "hint": "Phần head",
+            "text": "Dán vào phần head của trang chủ hoặc trang liên hệ. Với WordPress có thể dùng plugin chèn mã header."
+          },
+          {
+            "title": "Kiểm tra",
+            "hint": "Rich Results Test",
+            "text": "Dùng công cụ Kiểm tra kết quả nhiều định dạng (Rich Results Test) của Google để chắc chắn mã hợp lệ."
+          }
+        ]
+      },
+      "preview": {
+        "label": "Mã JSON-LD cập nhật theo thông tin"
+      },
+      "testLink": "Kiểm tra bằng Rich Results Test",
+      "mistakes": {
+        "title": "3 lỗi khi gắn Schema",
+        "text": "Schema sai hoặc không khớp hồ sơ Google sẽ không giúp Google hiểu đúng cửa hàng.",
+        "items": [
+          {
+            "title": "Thông tin không khớp hồ sơ",
+            "bad": "Schema ghi mở cửa 07:00, Google ghi 08:00",
+            "ok": "Tên, địa chỉ, số điện thoại, giờ giống hệt hồ sơ Google",
+            "text": "Thông tin trong Schema phải khớp với hồ sơ Google và nội dung trên trang."
+          },
+          {
+            "title": "Một Schema cho nhiều chi nhánh",
+            "bad": "Một đoạn mã chung cho 3 chi nhánh",
+            "ok": "Mỗi chi nhánh một trang, một Schema",
+            "text": "Mỗi chi nhánh nên có trang riêng với Schema riêng."
+          },
+          {
+            "title": "Không kiểm tra mã",
+            "bad": "Dán mã rồi để đó",
+            "ok": "Kiểm tra bằng Rich Results Test",
+            "text": "Dùng công cụ kiểm tra của Google để chắc chắn mã hợp lệ."
+          }
+        ],
+        "ask": "Hỏi AI: website của tôi dán mã vào đâu?",
+        "askQuestion": "Website của tôi nên dán mã Schema LocalBusiness vào đâu? Website làm bằng: "
+      },
+      "appendix": {
+        "refs": {
+          "docs": "Bước 1 đến 4"
+        }
+      },
+      "next": {
+        "kicker": "ĐÃ CÓ SCHEMA?",
+        "title": "Nên làm tiếp",
+        "items": {
+          "map-embed": {
+            "title": "Mã nhúng bản đồ cho website",
+            "text": "Dùng khi muốn gắn bản đồ của cửa hàng lên website."
+          },
+          "tracking-link": {
+            "title": "Link đo khách",
+            "text": "Dùng khi muốn đo khách từ Google Maps và tạo link mời đánh giá."
+          },
+          "google-policies": {
+            "title": "Chính sách Google & cập nhật",
+            "text": "Dùng khi muốn kiểm tra hồ sơ và cách mời đánh giá có đúng quy định."
+          }
+        }
+      }
+    },
+    "mapGuide": {
+      "title": "Gắn bản đồ cửa hàng lên website",
+      "intro": "Tạo mã nhúng Google Maps, xem trước ngay rồi sao chép dán vào website.",
+      "ai": {
+        "placeholder": "Anh/Chị muốn gắn bản đồ vào đâu?",
+        "chips": [
+          "Gắn bản đồ vào website thế nào?",
+          "Mã nhúng dán vào đâu?",
+          "Muốn có chỉ đường thì sao?",
+          "Bản đồ hiện sai vị trí thì làm gì?"
+        ]
+      },
+      "toSteps": "Hoặc tự tạo mã ngay bên dưới",
+      "steps": {
+        "title": "Tự tạo mã nhúng",
+        "text": "Mỗi bước nhập bên trái, bên phải hiển thị minh họa tương ứng.",
+        "progress": "Bước {cur}/{total}",
+        "askQuestion": "Hướng dẫn tôi chi tiết bước {n} khi nhúng bản đồ Google Maps vào website: {title}",
+        "items": [
+          {
+            "title": "Nhập tên và địa chỉ",
+            "hint": "Như trên Google Maps",
+            "text": "Nhập đúng tên và địa chỉ như trên Google Maps để bản đồ chỉ đúng vị trí."
+          },
+          {
+            "title": "Chọn kích thước và mức thu phóng",
+            "hint": "Xem trước bên phải",
+            "text": "Bản xem trước hiển thị ngay bên phải, chỉnh đến khi vừa ý."
+          },
+          {
+            "title": "Sao chép và dán",
+            "hint": "Trang liên hệ, chân trang",
+            "text": [
+              "Dán vào trang liên hệ hoặc chân trang website. Với WordPress, dùng khối HTML tùy chỉnh.",
+              "Cách chính thức khác: mở Google Maps › Chia sẻ › Nhúng bản đồ › Sao chép HTML."
+            ]
+          }
+        ]
+      },
+      "preview": {
+        "label": "Xem trước bản đồ",
+        "sample": "Mộc Lam Coffee & Bakery"
+      },
+      "mistakes": {
+        "title": "2 lỗi thường gặp khi nhúng bản đồ",
+        "text": "Bản đồ chỉ sai vị trí sẽ làm khách đi nhầm đường.",
+        "items": [
+          {
+            "title": "Tên, địa chỉ khác Google Maps",
+            "bad": "Mộc Lam, Q1",
+            "ok": "Mộc Lam Coffee & Bakery, Số 12 Đường Minh Họa, TP.HCM",
+            "text": "Nhập đúng như trên Google Maps để bản đồ chỉ đúng vị trí."
+          },
+          {
+            "title": "Dùng mã cơ bản cho tính năng nâng cao",
+            "bad": "Cần chỉ đường, Street View nhưng dùng mã nhúng cơ bản",
+            "ok": "Dùng Maps Embed API cho tính năng nâng cao",
+            "text": "Muốn chỉ đường hoặc Street View, dùng Maps Embed API của Google."
+          }
+        ],
+        "ask": "Hỏi AI: bản đồ trên website của tôi hiện sai chỗ?",
+        "askQuestion": "Bản đồ Google Maps nhúng trên website của tôi hiện sai vị trí. Tên và địa chỉ tôi đã nhập: "
+      },
+      "appendix": {
+        "refs": {
+          "embedApi": "Lỗi 02"
+        }
+      },
+      "next": {
+        "kicker": "ĐÃ GẮN BẢN ĐỒ?",
+        "title": "Nên làm tiếp",
+        "items": {
+          "local-business-schema": {
+            "title": "Schema LocalBusiness",
+            "text": "Dùng khi muốn Google hiểu đúng thông tin cửa hàng trên website."
+          },
+          "tracking-link": {
+            "title": "Link đo khách",
+            "text": "Dùng khi muốn đo khách từ Google Maps và tạo link mời đánh giá."
+          },
+          "review-calculator": {
+            "title": "Tính số đánh giá để tăng điểm",
+            "text": "Dùng khi muốn ước tính cần thêm bao nhiêu đánh giá để đạt điểm mục tiêu."
+          }
+        }
+      }
     }
   }
 }
