@@ -884,6 +884,17 @@
         "Fr": "Fri",
         "Sa": "Sat",
         "Su": "Sun"
+      },
+      "examples": {
+        "name": "Moc Lam Coffee & Bakery",
+        "phone": "028 0000 0000",
+        "url": "https://yourshop.vn",
+        "street": "12 Sample Street",
+        "city": "Example Ward, Ho Chi Minh City",
+        "postal": "700000",
+        "priceRange": "₫₫",
+        "image": "https://yourshop.vn/shop-photo.jpg",
+        "mapsUrl": "https://maps.app.goo.gl/…"
       }
     },
     "embed": {
@@ -895,6 +906,541 @@
       "result": "Embed code",
       "preview": "Preview",
       "placeholderQuery": "[business-name-and-address]"
+    },
+    "guide": {
+      "ai": {
+        "title": "Review365 AI assistant",
+        "label": "Your question",
+        "submit": "Ask AI",
+        "disclaimer": "The AI assistant follows Google's official documentation. Review365 does not guarantee search rankings.",
+        "copied": "AI assistant opened and your question copied. Paste it into the chat to send.",
+        "opened": "The AI assistant is open in the bottom-right corner.",
+        "unavailable": "The AI assistant isn't ready yet. Please try again in a moment."
+      },
+      "steps": {
+        "ask": "Ask AI about this step",
+        "next": "Next step",
+        "restart": "Start over",
+        "do": "Do",
+        "avoid": "Avoid"
+      },
+      "mistakes": {
+        "badge": "Common mistakes"
+      },
+      "appendix": {
+        "title": "Appendix: Google's official documentation",
+        "tag": "Reference",
+        "note": "Links open Google's help pages in a new tab. Google may update their content.",
+        "newTab": "(opens in a new tab)"
+      },
+      "cta": {
+        "title": "Want Review365 to do it for you?",
+        "text": "The Review365 team diagnoses your Google Maps profile for free and suggests what to do next."
+      },
+      "next": {
+        "open": "Open tool"
+      },
+      "journey": {
+        "title": "All tools along the profile journey",
+        "stages": {
+          "start": "Get started",
+          "optimize": "Optimize",
+          "reviews": "Grow reviews",
+          "troubleshoot": "Troubleshoot"
+        },
+        "current": "Viewing",
+        "ask": "Can't find the tool you need? Ask AI"
+      }
+    },
+    "gbp": {
+      "title": "Create a Google Business Profile for your shop",
+      "intro": "Pick what suits you: ask the AI assistant in plain words, or follow the 7 illustrated steps yourself.",
+      "ai": {
+        "placeholder": "What do you need help with on your Google profile?",
+        "chips": [
+          "I don't have a profile yet. Where do I start?",
+          "Google says a profile already exists. What now?",
+          "How long does verification take?",
+          "Can I put a promotion in the name?"
+        ]
+      },
+      "toSteps": "Or follow the 7 illustrated steps yourself",
+      "steps": {
+        "title": "Step by step",
+        "text": "Pick a step on the left; the matching part of the sample profile on the right lights up.",
+        "progress": "Step {cur}/{total}",
+        "askQuestion": "Walk me through step {n} in detail: {title}",
+        "items": [
+          {
+            "title": "Prepare your details",
+            "hint": "Gmail, name, address, photos",
+            "points": [
+              "A shared Gmail account for the business (not an employee's personal Gmail).",
+              "The name exactly as on your signboard.",
+              "Address, phone number, opening hours and real photos of the shop."
+            ],
+            "ok": "Moc Lam Coffee & Bakery",
+            "bad": "Moc Lam Coffee District 1 20% Off"
+          },
+          {
+            "title": "Start the profile",
+            "hint": "business.google.com/add",
+            "points": [
+              "Go to business.google.com/add and enter the business name.",
+              "If Google suggests an existing profile, pick it to claim ownership."
+            ],
+            "ok": "Pick the suggested profile and claim it",
+            "bad": "Create another profile for the same location"
+          },
+          {
+            "title": "Choose the primary category",
+            "hint": "As specific as possible",
+            "points": [
+              "Choose the category that describes your main business most accurately and specifically.",
+              "You can add secondary categories once you're done."
+            ],
+            "ok": "Coffee shop",
+            "bad": "Store, Service (too generic)"
+          },
+          {
+            "title": "Enter the address and pin",
+            "hint": "Pin the entrance",
+            "points": [
+              "Enter the full address and pin the exact entrance.",
+              "Service-area businesses: set a service area and hide the address."
+            ],
+            "ok": "Pin placed on the shop's entrance",
+            "bad": "Pin in the middle of the building or on the wrong street"
+          },
+          {
+            "title": "Add contact details",
+            "hint": "Phone, website",
+            "points": [
+              "The business's own phone number and website."
+            ],
+            "ok": "The shop's hotline",
+            "bad": "An employee's personal number"
+          },
+          {
+            "title": "Verify the profile",
+            "hint": "Up to 5 business days",
+            "points": [
+              "Verification methods: phone or SMS, email, live video or postcard.",
+              "Google may take up to 5 business days to review."
+            ],
+            "note": "Google decides the verification method for each profile. Once verified, the profile shows a Verified badge."
+          },
+          {
+            "title": "Complete the profile",
+            "hint": "Hours, photos, description, menu",
+            "points": [
+              "Add opening hours, photos, a description and services or a menu."
+            ],
+            "ok": "Real photos taken at the shop",
+            "bad": "Stock or downloaded photos"
+          }
+        ]
+      },
+      "preview": {
+        "label": "Profile preview on Google Maps (illustration)",
+        "photos": [
+          "Storefront",
+          "Interior",
+          "Food"
+        ],
+        "name": "Moc Lam Coffee & Bakery",
+        "verified": "Verified",
+        "category": "Coffee shop",
+        "actions": [
+          "Directions",
+          "Call",
+          "Website",
+          "Save"
+        ],
+        "address": "12 Sample Street, Example Ward, Ho Chi Minh City",
+        "open": "Open",
+        "closes": "Closes 10 PM",
+        "phone": "028 0000 0000",
+        "website": "yourshop.vn",
+        "desc": "Coffee and freshly baked pastries, with work-friendly seating and private rooms for small groups."
+      },
+      "mistakes": {
+        "title": "3 mistakes that get profiles suspended",
+        "text": "A quick check before you submit your profile to Google. Each mistake comes with a wrong example and the fix.",
+        "items": [
+          {
+            "title": "Keywords in the name",
+            "bad": "Moc Lam Coffee District 1 20% Off",
+            "ok": "Moc Lam Coffee & Bakery",
+            "text": "Use the name exactly as on your signboard. No keywords, promotions or addresses."
+          },
+          {
+            "title": "Duplicate profiles",
+            "bad": "2 profiles, 1 location",
+            "ok": "1 single profile",
+            "text": "If Google suggests an existing profile, claim it instead of creating a new one."
+          },
+          {
+            "title": "Personal Gmail",
+            "bad": "staff.a@gmail.com",
+            "ok": "yourshop@gmail.com",
+            "text": "Use a shared business Gmail as the owner so you don't lose access when staff leave."
+          }
+        ],
+        "ask": "Ask AI: is my business name valid?",
+        "askQuestion": "Is my business name valid on Google Business Profile? The name is: "
+      },
+      "appendix": {
+        "refs": {
+          "add": "Step 2",
+          "verify": "Step 6",
+          "guidelines": "Mistakes 01, 02"
+        }
+      },
+      "next": {
+        "kicker": "ALREADY HAVE A PROFILE?",
+        "title": "What to do next",
+        "items": {
+          "get-owner-access": {
+            "title": "Get owner access",
+            "text": "For when the profile is on Google but the shop can't manage it yet."
+          },
+          "tracking-link": {
+            "title": "Tracking links",
+            "text": "For when you want to know how many customers click through from your Google profile."
+          },
+          "review-calculator": {
+            "title": "Review calculator",
+            "text": "For estimating how many more reviews you need to reach your target rating."
+          }
+        }
+      }
+    },
+    "owner": {
+      "title": "Get back owner access to your profile",
+      "intro": "For when a former employee, an agency or someone else controls your profile.",
+      "ai": {
+        "placeholder": "Who currently controls your shop's profile?",
+        "chips": [
+          "A former employee has the profile. How do I get it back?",
+          "The agency won't hand over access. What now?",
+          "Where do I add a profile manager?",
+          "Nobody has verified the profile. What do I do?"
+        ]
+      },
+      "toSteps": "Or pick your shop's situation yourself",
+      "steps": {
+        "title": "Pick your shop's situation",
+        "text": "Each situation has its own fix. The related part of the sample screen lights up.",
+        "progress": "Step {cur}/{total}",
+        "askQuestion": "Walk me through this situation in detail: {title}",
+        "items": [
+          {
+            "title": "Nobody has verified the profile",
+            "hint": "Claim it",
+            "points": [
+              "Find the shop on Google Maps and choose Own this business?",
+              "Verify it the same way as a new profile."
+            ],
+            "note": "Verification works as in Create a Google Business Profile, step 6."
+          },
+          {
+            "title": "You know who has access",
+            "hint": "Ask them to add your Gmail",
+            "points": [
+              "Ask the current owner to open the profile › Business Profile settings › People and access.",
+              "Add the shop's Gmail with the Owner role."
+            ],
+            "ok": "Add the shop's shared Gmail as an Owner",
+            "bad": "Let staff hold access with personal Gmail accounts"
+          },
+          {
+            "title": "You can't reach the current owner",
+            "hint": "Request access",
+            "points": [
+              "Send an ownership request from the profile on Google.",
+              "The current owner gets an email and has 3 days to respond."
+            ],
+            "note": "Watch the inbox of the Gmail that sent the request for the result."
+          },
+          {
+            "title": "No response",
+            "hint": "Follow Google's email",
+            "points": [
+              "If there is no response, Google may let you claim the profile yourself.",
+              "Follow the instructions in Google's email."
+            ],
+            "note": "Google sends the exact steps by email; they can differ between profiles."
+          },
+          {
+            "title": "Transfer primary ownership",
+            "hint": "To the shop's Gmail",
+            "points": [
+              "Once you've been an owner long enough, transfer the Primary owner role to the shop's Gmail."
+            ],
+            "ok": "The primary owner is the shop's Gmail",
+            "bad": "The primary owner is the agency's Gmail"
+          }
+        ]
+      },
+      "preview": {
+        "label": "Access management screen (illustration)",
+        "name": "Moc Lam Coffee & Bakery",
+        "onMaps": "On Google Maps",
+        "claim": "Own this business?",
+        "path": "Business Profile settings › People and access",
+        "people": [
+          [
+            "yourshop@gmail.com",
+            "Primary owner"
+          ],
+          [
+            "manager.shop@gmail.com",
+            "Owner"
+          ],
+          [
+            "agency@youragency.com",
+            "Manager"
+          ]
+        ],
+        "add": "+ Add people",
+        "requestTitle": "Ownership request sent",
+        "requestText": "The current owner gets an email and has 3 days to respond.",
+        "confirmTitle": "No response?",
+        "confirmText": "Google may let you claim ownership yourself through an instruction email."
+      },
+      "mistakes": {
+        "title": "3 mistakes that lose shops their profile",
+        "text": "Managing access properly means you never have to ask for it back when staff change.",
+        "items": [
+          {
+            "title": "Only one person has access",
+            "bad": "Only 1 Gmail is an owner",
+            "ok": "At least 2 shop Gmail accounts are owners",
+            "text": "Always keep at least two of the shop's Gmail accounts as owners."
+          },
+          {
+            "title": "Making the agency an owner",
+            "bad": "The agency is an Owner",
+            "ok": "The agency is only a Manager",
+            "text": "Agencies should only have the Manager role."
+          },
+          {
+            "title": "Forgetting to remove former staff",
+            "bad": "Staff who left still have access",
+            "ok": "Remove access as soon as staff leave",
+            "text": "When an employee leaves, remove their access to the profile right away."
+          }
+        ],
+        "ask": "Ask AI: which fix fits my case?",
+        "askQuestion": "I need to get back owner access to my shop's Google profile. My situation: "
+      },
+      "appendix": {
+        "refs": {
+          "request": "Situations 3, 4",
+          "add": "Situation 1"
+        }
+      },
+      "next": {
+        "kicker": "HAVE ACCESS?",
+        "title": "What to do next",
+        "items": {
+          "tracking-link": {
+            "title": "Tracking links",
+            "text": "For measuring visitors from Google Maps and creating review invite links."
+          },
+          "google-policies": {
+            "title": "Google policies & updates",
+            "text": "For checking that your profile and review invites follow the rules."
+          },
+          "review-calculator": {
+            "title": "Review calculator",
+            "text": "For estimating how many more reviews you need to reach your target rating."
+          }
+        }
+      }
+    },
+    "schemaGuide": {
+      "title": "Create LocalBusiness schema code for your website",
+      "intro": "Generate structured data (JSON-LD) so Google reads your name, address and opening hours correctly on your website.",
+      "ai": {
+        "placeholder": "What do you need help with on schema?",
+        "chips": [
+          "What is schema, does my shop need it?",
+          "How do I paste the code into WordPress?",
+          "What about multiple branches?",
+          "How do I check the code is correct?"
+        ]
+      },
+      "toSteps": "Or create the code yourself below",
+      "steps": {
+        "title": "Create the code",
+        "text": "Fill in each step on the left; the right side shows the matching illustration.",
+        "progress": "Step {cur}/{total}",
+        "askQuestion": "Walk me through step {n} of creating LocalBusiness schema: {title}",
+        "items": [
+          {
+            "title": "Fill in your details",
+            "hint": "Same as your Google profile",
+            "text": "Pick the business type and enter details exactly as on your Google profile."
+          },
+          {
+            "title": "Copy the code",
+            "hint": "Copy button",
+            "text": "Click Copy to get the whole JSON-LD script tag."
+          },
+          {
+            "title": "Paste it into your website",
+            "hint": "The head section",
+            "text": "Paste it into the head of your home page or contact page. On WordPress you can use a header code plugin."
+          },
+          {
+            "title": "Test it",
+            "hint": "Rich Results Test",
+            "text": "Use Google's Rich Results Test to make sure the code is valid."
+          }
+        ]
+      },
+      "preview": {
+        "label": "JSON-LD code, updated as you type"
+      },
+      "testLink": "Test with Rich Results Test",
+      "mistakes": {
+        "title": "3 mistakes when adding schema",
+        "text": "Schema that is wrong or doesn't match your Google profile won't help Google understand your shop.",
+        "items": [
+          {
+            "title": "Details don't match the profile",
+            "bad": "Schema says opens 07:00, Google says 08:00",
+            "ok": "Name, address, phone and hours identical to your Google profile",
+            "text": "Schema details must match your Google profile and the content on the page."
+          },
+          {
+            "title": "One schema for several branches",
+            "bad": "One code block shared by 3 branches",
+            "ok": "One page and one schema per branch",
+            "text": "Each branch should have its own page with its own schema."
+          },
+          {
+            "title": "Not testing the code",
+            "bad": "Paste the code and forget it",
+            "ok": "Test with Rich Results Test",
+            "text": "Use Google's testing tool to make sure the code is valid."
+          }
+        ],
+        "ask": "Ask AI: where do I paste the code on my website?",
+        "askQuestion": "Where should I paste LocalBusiness schema code on my website? My website is built with: "
+      },
+      "appendix": {
+        "refs": {
+          "docs": "Steps 1 to 4"
+        }
+      },
+      "next": {
+        "kicker": "HAVE SCHEMA?",
+        "title": "What to do next",
+        "items": {
+          "map-embed": {
+            "title": "Map embed code",
+            "text": "For adding your shop's map to your website."
+          },
+          "tracking-link": {
+            "title": "Tracking links",
+            "text": "For measuring visitors from Google Maps and creating review invite links."
+          },
+          "google-policies": {
+            "title": "Google policies & updates",
+            "text": "For checking that your profile and review invites follow the rules."
+          }
+        }
+      }
+    },
+    "mapGuide": {
+      "title": "Add your shop's map to your website",
+      "intro": "Create a Google Maps embed code, preview it instantly, then copy and paste it into your website.",
+      "ai": {
+        "placeholder": "Where do you want to add the map?",
+        "chips": [
+          "How do I add a map to my website?",
+          "Where do I paste the embed code?",
+          "What if I want directions?",
+          "The map shows the wrong place. What now?"
+        ]
+      },
+      "toSteps": "Or create the code yourself below",
+      "steps": {
+        "title": "Create the embed code",
+        "text": "Fill in each step on the left; the right side shows the matching illustration.",
+        "progress": "Step {cur}/{total}",
+        "askQuestion": "Walk me through step {n} of embedding a Google map on my website: {title}",
+        "items": [
+          {
+            "title": "Enter the name and address",
+            "hint": "As on Google Maps",
+            "text": "Enter the name and address exactly as on Google Maps so the map points to the right place."
+          },
+          {
+            "title": "Choose size and zoom",
+            "hint": "Preview on the right",
+            "text": "The preview updates on the right; adjust until it looks right."
+          },
+          {
+            "title": "Copy and paste",
+            "hint": "Contact page, footer",
+            "text": [
+              "Paste it into your contact page or website footer. On WordPress, use a Custom HTML block.",
+              "Official alternative: open Google Maps › Share › Embed a map › Copy HTML."
+            ]
+          }
+        ]
+      },
+      "preview": {
+        "label": "Map preview",
+        "sample": "Moc Lam Coffee & Bakery"
+      },
+      "mistakes": {
+        "title": "2 common mistakes when embedding a map",
+        "text": "A map pointing to the wrong place sends customers the wrong way.",
+        "items": [
+          {
+            "title": "Name or address differs from Google Maps",
+            "bad": "Moc Lam, D1",
+            "ok": "Moc Lam Coffee & Bakery, 12 Sample Street, Ho Chi Minh City",
+            "text": "Enter it exactly as on Google Maps so the map points to the right place."
+          },
+          {
+            "title": "Basic code for advanced features",
+            "bad": "Need directions or Street View but use the basic embed code",
+            "ok": "Use the Maps Embed API for advanced features",
+            "text": "For directions or Street View, use Google's Maps Embed API."
+          }
+        ],
+        "ask": "Ask AI: the map on my website shows the wrong place?",
+        "askQuestion": "The Google map embedded on my website shows the wrong place. The name and address I entered: "
+      },
+      "appendix": {
+        "refs": {
+          "embedApi": "Mistake 02"
+        }
+      },
+      "next": {
+        "kicker": "MAP ADDED?",
+        "title": "What to do next",
+        "items": {
+          "local-business-schema": {
+            "title": "LocalBusiness schema",
+            "text": "For helping Google understand your shop's details on your website."
+          },
+          "tracking-link": {
+            "title": "Tracking links",
+            "text": "For measuring visitors from Google Maps and creating review invite links."
+          },
+          "review-calculator": {
+            "title": "Review calculator",
+            "text": "For estimating how many more reviews you need to reach your target rating."
+          }
+        }
+      }
     }
   }
 }
