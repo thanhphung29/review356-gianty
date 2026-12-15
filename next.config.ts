@@ -21,6 +21,8 @@ if (appEnv === "staging") {
 }
 
 const nextConfig: NextConfig = {
+  // Dev only: lets a phone on the same wifi load the dev server by this machine's LAN IP (update if the IP changes).
+  allowedDevOrigins: ["192.168.11.102"],
   experimental: {
     agentFeedback: true,
   },

@@ -15,8 +15,7 @@ import { PAGE_TITLE } from '@/components/tools/styles';
 import ToolsCta from '@/components/tools/ToolsCta';
 import ReviewCalculator from '@/components/tools/ReviewCalculator';
 import TrackingLinkBuilder from '@/components/tools/TrackingLinkBuilder';
-import SchemaGenerator from '@/components/tools/SchemaGenerator';
-import MapEmbedGenerator from '@/components/tools/MapEmbedGenerator';
+import GuidePage, { GUIDES } from '@/components/tools/guide/GuidePage';
 
 type Props = PageProps<'/[locale]/tools/[slug]'>;
 type Step = { title: string; text: string };
@@ -24,8 +23,6 @@ type Step = { title: string; text: string };
 const WIDGETS: Partial<Record<ToolSlug, () => React.ReactNode>> = {
   'review-calculator': () => <ReviewCalculator />,
   'tracking-link': () => <TrackingLinkBuilder />,
-  'local-business-schema': () => <SchemaGenerator />,
-  'map-embed': () => <MapEmbedGenerator />,
 };
 
 export function generateStaticParams() {
@@ -73,6 +70,8 @@ async function ToolDetail({ params }: { params: Props['params'] }) {
   const tool = getTool(slug);
   if (!tool) notFound();
   setRequestLocale(locale);
+  // Guide layout (designs "Tao tai khoan GBP", "Lay quyen chu so huu"): AI assistant, interactive steps, common mistakes…
+  if (GUIDES[tool.slug]) return <GuidePage slug={tool.slug} hl={htmlLang[locale as Locale]} />;
   const t = await getTranslations('tools');
   const item = `items.${tool.slug}` as const;
   const steps = t.raw(`${item}.steps`) as Step[];
