@@ -60,7 +60,7 @@ export function CopyButton({ text }: { text: string }) {
 
 /**
  * Read-only output (link or code) with a copy button.
- * `placeholder` (code only): shown dimmed while `value` is empty, e.g. a sample of the code with the same shape,
+ * `placeholder`: shown dimmed while `value` is empty, e.g. a sample of the code with the same shape,
  * so the block keeps its height before and after data is entered. Copy stays disabled until there is a value.
  */
 export function Output({ label, value, code = false, placeholder }: { label: string; value: string; code?: boolean; placeholder?: string }) {
@@ -82,7 +82,7 @@ export function Output({ label, value, code = false, placeholder }: { label: str
         </pre>
       ) : (
         <div className="tw:break-all tw:rounded-xl tw:border tw:border-dashed tw:border-[#0d464040] tw:bg-white tw:px-3.5 tw:py-3 tw:text-[14px] tw:text-[#0d4640]" style={{ fontFamily: 'var(--font-ibm-plex-mono), monospace' }}>
-          {value || '—'}
+          {value || (placeholder ? <span className="tw:text-[#0d464080] tw:select-none">{placeholder}</span> : '—')}
         </div>
       )}
     </div>

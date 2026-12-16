@@ -1,166 +1,337 @@
 'use client';
 
-import { Children, Fragment, useState, type ReactNode } from 'react';
+import { Fragment, useId, useState, type CSSProperties, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowTrendUp, faCircleCheck, faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
-import { Field, TextInput } from './ui';
+import { mixSum, reviewPlan } from '@/lib/review-plan';
+import { inputClass } from './ui';
 import StarText, { Star } from './StarText';
 
-const num = (v: string) => Number(v.replace(',', '.'));
+const STARS = [5, 4, 3, 2, 1];
+const COLORS = ['#e3a73c', '#8fc7b5', '#cfe3dc', '#f7b4a8', '#e55942'];
+/** Stars in the colour of the text around them (gold elsewhere on the site). */
+const STAR = 'tw:text-current!';
+const FONT = 'var(--font-be-vietnam-pro), sans-serif';
+// Inline: the legacy unlayered rule button,input{font:inherit} beats Tailwind's font utilities.
+const BIG_INPUT: CSSProperties = { fontSize: 20, fontWeight: 600 };
+const SMALL_BTN: CSSProperties = { fontFamily: FONT, fontSize: 13, fontWeight: 600 };
+const smallBtn =
+  'tw:min-h-9 tw:shrink-0 tw:cursor-pointer tw:rounded-full tw:border tw:border-solid tw:border-[#b5d3c9] tw:bg-white tw:px-3.5 tw:py-1.5 tw:text-[#0d4640] tw:transition-colors tw:hover:bg-[#f2f8f5]';
 
-/** Result card colours: teal for an answer, coral for input/impossible errors. */
-const TONES = {
-  ok: {
-    card: 'tw:border-[#0d464024] tw:bg-[linear-gradient(150deg,#e5f0ec_0%,#f3f8f6_55%,#ffffff_100%)] tw:shadow-[0_16px_40px_rgba(13,70,64,.08)]',
-    blob: 'tw:bg-[#0d46400f]',
-    badge: 'tw:bg-[#0d4640]',
-    label: 'tw:text-[#0d4640]',
-    text: 'tw:text-[#0d4640]',
-  },
-  error: {
-    card: 'tw:border-[#cf493430] tw:bg-[linear-gradient(150deg,#fbeeeb_0%,#fdf6f4_55%,#ffffff_100%)] tw:shadow-[0_16px_40px_rgba(207,73,52,.08)]',
-    blob: 'tw:bg-[#cf493412]',
-    badge: 'tw:bg-[#cf4934]',
-    label: 'tw:text-[#ba493b]',
-    text: 'tw:text-[#ba493b]',
-  },
-} as const;
+/** Rating typed by hand: "4,25" → "4.2", at most 5. */
+function cleanRating(raw: string) {
+  const [int, dec] = raw
+    .replace(',', '.')
+    .replace(/[^0-9.]/g, '')
+    .split('.');
+  const v = int.slice(0, 1) + (dec === undefined ? '' : `.${dec.slice(0, 1)}`);
+  return parseFloat(v) > 5 ? '5' : v;
+}
+const cleanInt = (raw: string, max: number) => {
+  const v = raw.replace(/\D/g, '').slice(0, 6);
+  return v && Number(v) > max ? String(max) : v;
+};
+const toNumber = (v: string) => (v === '' ? NaN : Number(v));
 
-/** Swap "★" for the Font Awesome star in the plain-text parts of a (rich) message; elements pass through. */
-const stars_ = (node: ReactNode) =>
-  Children.map(node, (c, i) => (typeof c === 'string' ? <Fragment key={i}><StarText text={c} /></Fragment> : c));
-
-/** How many new reviews of `stars` stars are needed to lift the average from `current` to `target`. */
-export function reviewsNeeded(current: number, count: number, target: number, stars: number) {
-  if (current >= target) return 0;
-  if (stars <= target) return Infinity;
-  return Math.ceil((target * count - current * count) / (stars - target) - 1e-9);
+function NumberField({
+  label,
+  hint,
+  hintColor = '#475467',
+  ...input
+}: {
+  label: string;
+  hint: string;
+  hintColor?: string;
+  value: string;
+  inputMode: 'decimal' | 'numeric';
+  onChange: (v: string) => void;
+  onBlur?: () => void;
+}) {
+  const id = useId();
+  return (
+    <div className="tw:flex tw:min-w-0 tw:flex-col tw:gap-1.5">
+      <label htmlFor={id} className="tw:text-[13px] tw:font-semibold tw:text-[#344054]">
+        {label}
+      </label>
+      <input
+        {...input}
+        id={id}
+        aria-describedby={`${id}-hint`}
+        autoComplete="off"
+        onChange={(e) => input.onChange(e.target.value)}
+        className={inputClass}
+        style={BIG_INPUT}
+      />
+      <span id={`${id}-hint`} className={`tw:text-[12px] tw:leading-snug ${hintColor === '#475467' ? '' : 'tw:font-semibold'}`} style={{ color: hintColor }}>
+        {hint}
+      </span>
+    </div>
+  );
 }
 
+function GroupTitle({ color, children }: { color: string; children: ReactNode }) {
+  return (
+    <h3 className="tw:m-0 tw:flex tw:items-center tw:gap-2 tw:text-[15px] tw:font-bold tw:text-[#101828]">
+      <span aria-hidden="true" className="tw:size-2 tw:rounded-full" style={{ background: color }} />
+      {children}
+    </h3>
+  );
+}
+
+const Divider = () => <div className="tw:h-0" style={{ borderTop: '1px dashed #d9dee5' }} />;
+
+/** How many new reviews, with which star mix, lift the rating to the target (live; maths in lib/review-plan.ts). */
 export default function ReviewCalculator() {
   const t = useTranslations('tools.calculator');
   const [current, setCurrent] = useState('4.2');
   const [count, setCount] = useState('120');
   const [target, setTarget] = useState('4.5');
-  const [stars, setStars] = useState(5);
-  const [displayed, setDisplayed] = useState(true);
+  /** null = filled in automatically with the minimum */
+  const [targetCount, setTargetCount] = useState<string | null>('300');
+  /** null = suggested mix */
+  const [customMix, setCustomMix] = useState<string[] | null>(null);
+  const [editing, setEditing] = useState(false);
 
-  const cur = num(current);
-  const n = Math.round(num(count));
-  const tgt = num(target);
-  const valid = cur >= 1 && cur <= 5 && tgt >= 1 && tgt <= 5 && n > 0;
-  // Google shows the average rounded to 1 decimal: 4.45 already displays as 4.5.
-  const needed = displayed ? Math.round((tgt - 0.05) * 1000) / 1000 : tgt;
-  const result = valid ? reviewsNeeded(cur, n, needed, stars) : NaN;
-  const avgAfter = Number.isFinite(result) ? (cur * n + stars * result) / (n + result) : NaN;
+  const tgt = toNumber(target);
+  const plan = reviewPlan({
+    current: toNumber(current),
+    count: toNumber(count),
+    target: tgt,
+    targetCount: targetCount ? Number(targetCount) : null,
+    mix: customMix && customMix.map(Number),
+  });
+  const mix = plan.status === 'invalid' ? null : plan.mix;
+  const minTotal = plan.status === 'invalid' ? null : plan.minTotal;
+  const ok = plan.status === 'plan' || plan.status === 'done';
+  const belowMin = minTotal !== null && !!targetCount && Number(targetCount) < minTotal;
+  const custom = customMix !== null;
 
-  let message: ReactNode;
-  let tone: keyof typeof TONES = 'ok';
-  let icon = faArrowTrendUp;
-  if (!valid) {
-    message = <StarText text={t('invalid')} />;
-    tone = 'error';
-    icon = faTriangleExclamation;
-  } else if (result === 0) {
-    message = <StarText text={t('already')} />;
-    icon = faCircleCheck;
-  } else if (!Number.isFinite(result)) {
-    message = <StarText text={t('impossible', { target, stars })} />;
-    tone = 'error';
-    icon = faTriangleExclamation;
-  } else
-    // <hl> = the "55 reviews 5★" phrase (gold highlighter stroke), <num> = the count itself (larger, coral).
-    message = t.rich('result', {
-      n: result,
-      stars,
-      hl: (chunks) => (
-        <strong className="tw:box-decoration-clone tw:bg-[linear-gradient(transparent_60%,#f6d58a_60%,#f6d58a_92%,transparent_92%)] tw:px-[.12em] tw:font-extrabold">
-          {stars_(chunks)}
-        </strong>
-      ),
-      num: (chunks) => <span className="tw:text-[1.55em] tw:leading-none tw:tabular-nums tw:text-[#cf4934]">{chunks}</span>,
-    });
+  // The minimum depends on these three: go back to filling it in automatically.
+  const change = (set: (v: string) => void) => (v: string) => {
+    set(v);
+    setTargetCount(null);
+  };
+
+  let minHint = t('min.empty');
+  let minColor = '#475467';
+  if (minTotal !== null) {
+    minHint = t(belowMin ? 'min.below' : 'min.ok', { min: minTotal, target: tgt.toFixed(1) });
+    minColor = belowMin ? '#b42318' : '#067647';
+  } else if (plan.status === 'unreachable' || plan.status === 'badSum') {
+    minHint = t(`min.${plan.status}`);
+    minColor = '#b42318';
+  }
+
+  let badge = t('badge.invalid');
+  let badgeBg = '#d0d5dd';
+  let explain = t('explain.invalid');
+  if (plan.status === 'badSum') {
+    badge = t('badge.badSum');
+    badgeBg = '#f7b4a8';
+    explain = t('explain.badSum', { sum: mixSum(plan.mix) });
+  } else if (plan.status === 'unreachable' || plan.status === 'drops') {
+    badge = t('badge.unreachable');
+    badgeBg = '#f7b4a8';
+    explain =
+      plan.status === 'drops'
+        ? t('explain.drops', { n: plan.added, avg: plan.mixAverage.toFixed(2), target: tgt.toFixed(1) })
+        : tgt >= 5
+          ? t('explain.five')
+          : t('explain.unreachable', { avg: plan.mixAverage.toFixed(2), needed: plan.needed.toFixed(2), target: tgt.toFixed(1) });
+  } else if (plan.status === 'done') {
+    badge = t('badge.done');
+    badgeBg = '#abefc6';
+    explain = t('explain.done');
+  } else if (plan.status === 'plan') {
+    badge = t(custom ? 'badge.custom' : plan.hard ? 'badge.hard' : 'badge.easy');
+    badgeBg = plan.hard ? '#f7b4a8' : '#e3a73c';
+    explain = t(custom ? 'explain.custom' : plan.extra ? 'explain.extra' : 'explain.easy');
+    if (plan.hard) explain += ` ${t('explain.hard')}`;
+  }
+
+  const mixValues = customMix ?? (mix ? mix.map(String) : STARS.map(() => ''));
+  const sum = mixSum(mixValues.map(Number));
+  const parts = STARS.map((stars, i) => ({ stars, pct: Number(mixValues[i]), color: COLORS[i] })).filter((p) => p.pct > 0);
 
   return (
-    <div className="tw:grid tw:gap-6 tw:md:grid-cols-2 tw:*:min-w-0">
-      {/*
-        Container query, not a viewport breakpoint: 2 columns only when this column itself is ≥ 28rem (each field
-        ≥ ~216px, room for the 3 star buttons and a one-line label). On phones and in the narrow left half on
-        tablets the fields stack, so "Điểm mục tiêu" and "Số sao của đánh giá mới" each get a full row.
-      */}
-      <div className="tw:@container">
-      <div className="tw:grid tw:grid-cols-1 tw:gap-4 tw:@md:grid-cols-2 tw:*:min-w-0">
-        <Field label={t('current')}>
-          <TextInput inputMode="decimal" value={current} onChange={(e) => setCurrent(e.target.value)} />
-        </Field>
-        <Field label={t('count')}>
-          <TextInput inputMode="numeric" value={count} onChange={(e) => setCount(e.target.value)} />
-        </Field>
-        <Field label={t('target')}>
-          <TextInput inputMode="decimal" value={target} onChange={(e) => setTarget(e.target.value)} />
-        </Field>
-        <div className="tw:flex tw:min-w-0 tw:flex-col tw:gap-1.5">
-          <span className="tw:text-[13px] tw:font-semibold tw:text-[#52615c]" id="new-stars-label">
-            {t('newStars')}
-          </span>
-          <div role="radiogroup" aria-labelledby="new-stars-label" className="tw:flex tw:gap-1.5">
-            {[5, 4, 3].map((s) => (
-              <button
-                key={s}
-                type="button"
-                role="radio"
-                aria-checked={stars === s}
-                onClick={() => setStars(s)}
-                className={`tw:flex tw:min-w-0 tw:flex-1 tw:cursor-pointer tw:items-center tw:justify-center tw:gap-0.5 tw:rounded-xl tw:border tw:px-1 tw:py-2.5 tw:text-[14px] tw:font-bold ${
-                  stars === s ? 'tw:border-[#0d4640] tw:bg-[#0d4640] tw:text-white' : 'tw:border-[#0d464033] tw:bg-white tw:text-[#17231f]'
-                }`}
-              >
-                {s}
-                <Star />
-              </button>
-            ))}
+    <div className="tw:grid tw:items-start tw:gap-8 tw:lg:grid-cols-2 tw:*:min-w-0">
+      {/* Inputs */}
+      <div className="tw:flex tw:flex-col tw:gap-[22px] tw:rounded-[18px] tw:border tw:border-solid tw:border-[#eaecf0] tw:bg-white tw:p-5 tw:sm:p-6">
+        <div role="group" aria-label={t('now')} className="tw:flex tw:flex-col tw:gap-2.5">
+          <GroupTitle color="#98a2b3">{t('now')}</GroupTitle>
+          <div className="tw:grid tw:grid-cols-2 tw:gap-3">
+            <NumberField label={t('rating')} hint={t('ratingHint')} inputMode="decimal" value={current} onChange={(v) => change(setCurrent)(cleanRating(v))} />
+            <NumberField label={t('count')} hint={t('countHint')} inputMode="numeric" value={count} onChange={(v) => change(setCount)(cleanInt(v, 999999))} />
           </div>
         </div>
-        {/* Toggle switch: a real (visually hidden) checkbox drives the track/knob via peer-* variants. */}
-        <label className="tw:flex tw:cursor-pointer tw:select-none tw:items-center tw:gap-3 tw:rounded-xl tw:border tw:border-[#0d46401a] tw:bg-[#f7f4ed] tw:px-3.5 tw:py-3 tw:text-[13px] tw:font-medium tw:leading-snug tw:text-[#17231f] tw:transition-colors tw:hover:border-[#0d464040] tw:@md:col-span-2">
-          <input type="checkbox" className="tw:peer tw:sr-only" checked={displayed} onChange={(e) => setDisplayed(e.target.checked)} />
-          <span
-            aria-hidden="true"
-            className="tw:relative tw:h-6 tw:w-11 tw:shrink-0 tw:rounded-full tw:bg-[#0d464029] tw:transition-colors tw:duration-200 tw:after:absolute tw:after:top-0.5 tw:after:left-0.5 tw:after:h-5 tw:after:w-5 tw:after:rounded-full tw:after:bg-white tw:after:shadow-[0_1px_3px_rgba(13,70,64,.3)] tw:after:transition-transform tw:after:duration-200 tw:peer-checked:bg-[#0d4640] tw:peer-checked:after:translate-x-5 tw:peer-focus-visible:ring-2 tw:peer-focus-visible:ring-[#0d4640] tw:peer-focus-visible:ring-offset-2"
-          />
-          {t('displayed')}
-        </label>
-      </div>
-      </div>
-      {/* Result card: soft gradient + decorative circles (same language as the tools CTA box), an eyebrow with a
-          state icon, the message, and the "after" figures as a footer strip. aria-live announces recalculations. */}
-      <div
-        aria-live="polite"
-        className={`tw:relative tw:isolate tw:flex tw:min-h-[220px] tw:flex-col tw:gap-5 tw:overflow-hidden tw:rounded-2xl tw:border tw:p-6 tw:transition-colors tw:duration-300 tw:sm:p-7 ${TONES[tone].card}`}
-      >
-        <span aria-hidden="true" className={`tw:absolute tw:-top-20 tw:-right-16 tw:-z-10 tw:h-56 tw:w-56 tw:rounded-full ${TONES[tone].blob}`} />
-        <span aria-hidden="true" className={`tw:absolute tw:-right-6 tw:-bottom-10 tw:-z-10 tw:h-28 tw:w-28 tw:rounded-full tw:opacity-60 ${TONES[tone].blob}`} />
-
-        <div className="tw:flex tw:items-center tw:gap-2.5">
-          <span aria-hidden="true" className={`tw:inline-flex tw:h-8 tw:w-8 tw:items-center tw:justify-center tw:rounded-full tw:text-[14px] tw:text-white ${TONES[tone].badge}`}>
-            <FontAwesomeIcon icon={icon} />
-          </span>
-          <span className={`tw:text-[12px] tw:font-bold tw:uppercase tw:tracking-[.12em] ${TONES[tone].label}`}>{t('resultLabel')}</span>
+        <Divider />
+        <div role="group" aria-label={t('goal')} className="tw:flex tw:flex-col tw:gap-2.5">
+          <GroupTitle color="#e3a73c">{t('goal')}</GroupTitle>
+          <div className="tw:grid tw:grid-cols-2 tw:gap-3">
+            <NumberField label={t('rating')} hint={t('ratingHint')} inputMode="decimal" value={target} onChange={(v) => change(setTarget)(cleanRating(v))} />
+            <NumberField
+              label={t('count')}
+              hint={minHint}
+              hintColor={minColor}
+              inputMode="numeric"
+              value={targetCount ?? (minTotal === null ? '' : String(minTotal))}
+              onChange={(v) => setTargetCount(cleanInt(v, 999999))}
+              onBlur={() => (!targetCount || belowMin) && setTargetCount(null)}
+            />
+          </div>
         </div>
-
-        {/* message + the plain "after" line underneath it (as originally), centred together in the card */}
-        <div className="tw:flex tw:flex-1 tw:flex-col tw:justify-center tw:gap-2">
-          <p
-            className={`tw:m-0 tw:text-[22px] tw:font-extrabold tw:leading-snug tw:sm:text-[24px] ${TONES[tone].text}`}
-            style={{ fontFamily: 'var(--font-be-vietnam-pro), sans-serif' }}
-          >
-            {stars_(message)}
-          </p>
-          {Number.isFinite(avgAfter) && result > 0 && (
-            <p className="tw:m-0 tw:text-sm tw:text-[#0d4640] tw:opacity-80">{t('after', { total: n + result, avg: avgAfter.toFixed(2) })}</p>
+        <Divider />
+        <div className="tw:flex tw:flex-col tw:gap-2.5">
+          <div className="tw:flex tw:items-center tw:justify-between tw:gap-2.5">
+            <div className="tw:flex tw:min-w-0 tw:flex-col tw:gap-0.5">
+              <GroupTitle color="#0d4640">{t('mix.title')}</GroupTitle>
+              <span className="tw:text-[13px] tw:text-[#475467]">
+                {parts.length > 0 && (
+                  <>
+                    {t(custom ? 'mix.custom' : 'mix.suggested')}{' '}
+                    {parts.map((p, i) => (
+                      <Fragment key={p.stars}>
+                        {i > 0 && ' · '}
+                        <span className="tw:whitespace-nowrap">
+                          {p.pct}% {p.stars}
+                          <Star className={STAR} />
+                        </span>
+                      </Fragment>
+                    ))}
+                  </>
+                )}
+              </span>
+            </div>
+            <button
+              type="button"
+              aria-expanded={editing}
+              aria-controls="mix-editor"
+              onClick={() => setEditing(!editing)}
+              className={smallBtn}
+              style={SMALL_BTN}
+            >
+              {t(editing ? 'mix.collapse' : 'mix.edit')}
+            </button>
+          </div>
+          {editing && (
+            <div id="mix-editor" className="tw:flex tw:flex-col tw:gap-2.5 tw:rounded-xl tw:bg-[#f5f7fb] tw:p-3">
+              <p className="tw:m-0 tw:text-[13px] tw:leading-normal tw:text-[#344054]">{t('mix.help')}</p>
+              <div className="tw:grid tw:grid-cols-5 tw:gap-1.5 tw:sm:gap-2">
+                {STARS.map((stars, i) => (
+                  <label key={stars} className="tw:flex tw:min-w-0 tw:flex-col tw:gap-1">
+                    <span className="tw:text-center tw:text-[13px] tw:font-bold tw:text-[#344054]" aria-hidden="true">
+                      {stars}
+                      <Star className={STAR} />
+                    </span>
+                    <span className="tw:flex tw:items-center tw:rounded-[10px] tw:border tw:border-solid tw:border-[#d0d5dd] tw:bg-white tw:px-1.5 tw:focus-within:border-[#0d4640] tw:focus-within:ring-2 tw:focus-within:ring-[#0d46401f]">
+                      <input
+                        inputMode="numeric"
+                        autoComplete="off"
+                        aria-label={t('mix.aria', { stars })}
+                        value={mixValues[i]}
+                        onChange={(e) => setCustomMix(mixValues.map((v, j) => (j === i ? cleanInt(e.target.value, 100) : v)))}
+                        className="tw:w-full tw:min-w-0 tw:border-0 tw:bg-transparent tw:px-0 tw:py-2 tw:text-center tw:text-[#101828] tw:outline-none"
+                        style={{ fontSize: 16, fontWeight: 600 }}
+                      />
+                      <span aria-hidden="true" className="tw:text-[12px] tw:text-[#475467]">
+                        %
+                      </span>
+                    </span>
+                  </label>
+                ))}
+              </div>
+              <div className="tw:flex tw:flex-wrap tw:items-center tw:justify-between tw:gap-2">
+                <span className="tw:text-[13px] tw:font-semibold" style={{ color: sum === 100 ? '#067647' : '#b42318' }}>
+                  {t('mix.sum', { sum })}
+                </span>
+                <button
+                  type="button"
+                  disabled={!custom}
+                  onClick={() => setCustomMix(null)}
+                  className={`${smallBtn} tw:disabled:cursor-default tw:disabled:opacity-40`}
+                  style={SMALL_BTN}
+                >
+                  {t('mix.reset')}
+                </button>
+              </div>
+              <p className="tw:m-0 tw:text-[12px] tw:leading-normal tw:text-[#475467]">{t('mix.note')}</p>
+            </div>
           )}
         </div>
+        <p className="tw:m-0 tw:rounded-[10px] tw:bg-[#f5f7fb] tw:px-3 tw:py-2.5 tw:text-[13px] tw:leading-[1.55] tw:text-[#475467]">{t('autoNote')}</p>
+      </div>
+
+      {/* Result */}
+      <div className="tw:flex tw:flex-col tw:gap-3.5 tw:lg:sticky tw:lg:top-28">
+        <div aria-live="polite" className="tw:flex tw:flex-col tw:gap-[18px] tw:rounded-[18px] tw:bg-[#0d4640] tw:p-5 tw:text-white tw:sm:p-[26px]">
+          <div className="tw:flex tw:flex-wrap tw:items-center tw:justify-between tw:gap-2.5">
+            <span className="tw:text-[13px] tw:font-bold tw:tracking-[0.6px] tw:text-[#cfe3dc] tw:uppercase">{t('result.label')}</span>
+            <span className="tw:rounded-full tw:px-2.5 tw:py-1 tw:text-[12px] tw:font-bold tw:text-[#101828]" style={{ background: badgeBg }}>
+              {badge}
+            </span>
+          </div>
+
+          {ok && (
+            <>
+              <div className="tw:flex tw:flex-wrap tw:items-baseline tw:gap-x-3 tw:gap-y-1">
+                {t.rich('result.need', {
+                  n: plan.added,
+                  pre: (c) => <span className="tw:text-[17px] tw:text-[#cfe3dc]">{c}</span>,
+                  num: (c) => <span className="tw:text-[48px] tw:leading-none tw:font-bold tw:text-[#e3a73c] tw:tabular-nums tw:sm:text-[60px]">{c}</span>,
+                  post: (c) => <span className="tw:text-[19px] tw:font-semibold">{c}</span>,
+                })}
+              </div>
+
+              {plan.added > 0 && (
+                <div className="tw:flex tw:flex-col tw:gap-2.5 tw:rounded-[14px] tw:bg-white/6 tw:p-3.5">
+                  <span className="tw:text-[14px] tw:font-semibold">{t(custom ? 'result.mixCustom' : 'result.mixSuggested')}</span>
+                  <div className="tw:flex tw:h-3.5 tw:overflow-hidden tw:rounded-full tw:bg-white/10" aria-hidden="true">
+                    {parts.map((p) => (
+                      <div key={p.stars} className="tw:transition-[width] tw:duration-300" style={{ width: `${p.pct}%`, background: p.color }} />
+                    ))}
+                  </div>
+                  <ul className="tw:m-0 tw:flex tw:list-none tw:flex-wrap tw:gap-x-3.5 tw:gap-y-1.5 tw:p-0 tw:text-[13px]">
+                    {parts.map((p) => (
+                      <li key={p.stars} className="tw:inline-flex tw:items-center tw:gap-1.5">
+                        <span aria-hidden="true" className="tw:size-2.5 tw:rounded-[3px]" style={{ background: p.color }} />
+                        <span>
+                          {p.stars}
+                          <Star className={STAR} /> {p.pct}% (~{Math.round((plan.added * p.pct) / 100)})
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              <div className="tw:grid tw:grid-cols-2 tw:gap-3 tw:*:min-w-0">
+                <div className="tw:flex tw:flex-col tw:gap-1 tw:rounded-xl tw:bg-white/8 tw:p-3.5">
+                  <span className="tw:text-[13px] tw:text-[#cfe3dc]">{t('result.before')}</span>
+                  <span className="tw:text-[22px] tw:font-bold">
+                    {Number(current).toFixed(1)} <Star className={STAR} />
+                  </span>
+                  <span className="tw:text-[13px] tw:text-[#cfe3dc]">{t('result.reviews', { n: Number(count) })}</span>
+                </div>
+                <div className="tw:flex tw:flex-col tw:gap-1 tw:rounded-xl tw:border tw:border-solid tw:border-[#e3a73c] tw:bg-white/8 tw:p-3.5">
+                  <span className="tw:text-[13px] tw:text-[#cfe3dc]">{t('result.after')}</span>
+                  <span className="tw:text-[22px] tw:font-bold">
+                    {plan.shown.toFixed(1)} <Star className={STAR} />
+                  </span>
+                  <span className="tw:text-[13px] tw:text-[#cfe3dc]">{t('result.afterText', { n: plan.total, avg: plan.average.toFixed(2) })}</span>
+                </div>
+              </div>
+            </>
+          )}
+
+          <p className="tw:m-0 tw:text-[14px] tw:leading-[1.6] tw:text-[#cfe3dc]">
+            {/* "5★" / "★5" stay on one line */}
+            {explain.split(/(\d★|★\d)/).map((part, i) => (
+              <span key={i} className={i % 2 ? 'tw:whitespace-nowrap' : undefined}>
+                <StarText text={part} starClassName={STAR} />
+              </span>
+            ))}
+          </p>
+        </div>
+        <p className="tw:m-0 tw:text-[12px] tw:leading-[1.55] tw:text-[#475467]">{t('method')}</p>
       </div>
     </div>
   );
