@@ -497,7 +497,6 @@
     "open": "View details",
     "breadcrumb": "Tools",
     "back": "All tools",
-    "toolTitle": "Use the tool",
     "stepsTitle": "Steps",
     "tipsTitle": "Good to know",
     "linksTitle": "Official Google documentation",
@@ -618,7 +617,9 @@
           "Reviews must come from real customers. Fake reviews can be removed and get the profile penalised."
         ],
         "links": {
-          "ugc": "Maps user-contributed content policy"
+          "ugc": "Maps user-contributed content policy",
+          "score": "Understand review scores for local places & businesses",
+          "ranking": "How Google determines local ranking"
         }
       },
       "change-address": {
@@ -810,17 +811,64 @@
       }
     },
     "calculator": {
-      "resultLabel": "Result",
-      "current": "Current rating",
-      "count": "Current number of reviews",
-      "target": "Target rating",
-      "newStars": "Stars of new reviews",
-      "displayed": "Use the rating Google displays (rounded to 1 decimal)",
-      "result": "About <hl><num>{n}</num> more {stars}★ reviews</hl> needed",
-      "already": "Your current rating already meets the target 🎉",
-      "impossible": "You can't reach {target} with {stars}★ reviews — pick a star value above the target.",
-      "invalid": "Enter a rating from 1 to 5 and more than 0 reviews.",
-      "after": "Then: {total} reviews, average {avg}"
+      "now": "Now on Google Maps",
+      "goal": "Target",
+      "rating": "Rating",
+      "ratingHint": "From 1.0 to 5.0",
+      "count": "Number of reviews",
+      "countHint": "Whole number",
+      "min": {
+        "empty": "Enter a target rating to see the minimum",
+        "ok": "At least {min} reviews for {target}",
+        "below": "At least {min} reviews; using this minimum",
+        "unreachable": "Not reachable with this star mix",
+        "badSum": "The star mix must total 100%"
+      },
+      "mix": {
+        "title": "Expected star mix",
+        "suggested": "Suggested:",
+        "custom": "Custom:",
+        "edit": "Edit",
+        "collapse": "Collapse",
+        "help": "Enter the star mix your shop really gets, 100% in total. The result updates right away.",
+        "aria": "Share of {stars}-star reviews (%)",
+        "sum": "Total: {sum}%",
+        "reset": "Use the suggested mix",
+        "note": "The mix is only for estimating. Invite every customer alike; don't pick who to ask."
+      },
+      "autoNote": "The target number of reviews is filled in with the minimum as soon as you enter a target rating. You can enter more, not less.",
+      "result": {
+        "label": "To reach your target",
+        "need": "<pre>You need about</pre><num>{n}</num><post>new reviews</post>",
+        "mixSuggested": "Suggested star mix",
+        "mixCustom": "Your star mix",
+        "before": "Now",
+        "after": "Afterwards",
+        "reviews": "{n} reviews",
+        "afterText": "{n} reviews · average {avg}"
+      },
+      "badge": {
+        "invalid": "Not enough data",
+        "badSum": "Total isn't 100%",
+        "unreachable": "Not reached with this mix",
+        "done": "Reached",
+        "custom": "Using your mix",
+        "hard": "Suggested · hard to reach",
+        "easy": "Easiest suggestion"
+      },
+      "explain": {
+        "invalid": "Enter a valid rating and number of reviews to see the result.",
+        "badSum": "The star mix must add up to 100% (now {sum}%).",
+        "five": "A 5.0 rating needs an average of at least 4.95, which takes almost only 5★ reviews. Aim for 4.8 or 4.9 instead.",
+        "unreachable": "With this mix, new reviews average {avg} stars, not above the {needed} needed to show {target}. Raise the share of 5★ or use the suggested mix.",
+        "drops": "You already meet the target, but {n} new reviews averaging {avg} stars would pull the rating below {target}. Raise the share of 5★ or use the suggested mix.",
+        "done": "Your shop already meets this target.",
+        "custom": "Calculated with the star mix you entered.",
+        "extra": "Because you aim for more reviews than the minimum, the share of 5★ reviews needed is lowered as far as possible.",
+        "easy": "We chose the lowest star mix that still keeps the number of new reviews reasonable.",
+        "hard": "This target needs almost all new reviews to be 5★, which is very hard when you invite every customer alike."
+      },
+      "method": "Based on Google's guidance: the review score is the average of all ratings published on Google, and a new score can take up to 2 weeks to appear. Google doesn't publish how it rounds, so this is an estimate."
     },
     "tracking": {
       "website": "Website URL",
@@ -1557,6 +1605,75 @@
           "map-embed": {
             "title": "Map embed code",
             "text": "For adding your shop's map to your website."
+          }
+        }
+      }
+    },
+    "calcGuide": {
+      "title": "How many more reviews to raise your rating?",
+      "intro": "Enter your current rating and target to see how many new reviews you need and with which star mix.",
+      "ai": {
+        "placeholder": "What rating do you have, and what are you aiming for?",
+        "chips": [
+          "How many reviews to go from 4.2 to 4.5?",
+          "Why isn't my rating going up?",
+          "Do 4-star reviews lower my rating?",
+          "How do I ask for reviews within the rules?"
+        ]
+      },
+      "toSteps": "Or calculate it yourself below",
+      "steps": {
+        "title": "Calculate it yourself",
+        "text": "Enter your current rating and target; we suggest the number of reviews and star mix that are easiest to reach."
+      },
+      "mistakes": {
+        "title": "3 mistakes when setting a rating target",
+        "text": "A rating only lasts when reviews come from real customers and follow Google's rules.",
+        "items": [
+          {
+            "title": "Using fake reviews",
+            "bad": "Buy reviews to get there faster",
+            "ok": "Invite real customers after their visit",
+            "text": "Fake reviews can be removed and get your profile penalised."
+          },
+          {
+            "title": "Treating the result as exact",
+            "bad": "Certain to reach 4.5 after exactly this many reviews",
+            "ok": "Understand it is an estimate",
+            "text": "The rating Google shows is already rounded, so the result is only an estimate."
+          },
+          {
+            "title": "Gifts for 5-star reviews",
+            "bad": "Discounts for customers who leave 5 stars",
+            "ok": "Invite every customer, no strings attached",
+            "text": "Don't offer gifts, discounts or perks in exchange for reviews."
+          }
+        ],
+        "ask": "Ask AI: how do I invite reviews within the rules?",
+        "askQuestion": "How do I invite customers to review my business on Google Maps within the rules?"
+      },
+      "appendix": {
+        "refs": {
+          "score": "How the score works",
+          "ranking": "Review count and score",
+          "ugc": "Mistakes 01, 03"
+        }
+      },
+      "next": {
+        "kicker": "GOT YOUR TARGET?",
+        "title": "What to do next",
+        "items": {
+          "tracking-link": {
+            "title": "Tracking links",
+            "text": "For measuring visitors from Google Maps and creating review invite links."
+          },
+          "google-policies": {
+            "title": "Google policies & updates",
+            "text": "For checking that your profile and review invitations follow the rules."
+          },
+          "local-business-schema": {
+            "title": "LocalBusiness schema",
+            "text": "For helping Google understand your shop's details on your website."
           }
         }
       }

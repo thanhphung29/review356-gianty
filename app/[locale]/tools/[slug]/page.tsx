@@ -5,7 +5,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { htmlLang, type Locale } from '@/i18n/routing';
 import { alternates } from '@/lib/seo';
-import { TOOL_SLUGS, TOOLS, getTool, localizedHelpUrl, type ToolSlug } from '@/lib/tools';
+import { TOOL_SLUGS, TOOLS, getTool, localizedHelpUrl } from '@/lib/tools';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faLightbulb } from '@fortawesome/free-solid-svg-icons';
 import ToolCard from '@/components/tools/ToolCard';
@@ -13,15 +13,10 @@ import StepList from '@/components/tools/StepList';
 import StarText from '@/components/tools/StarText';
 import { PAGE_TITLE } from '@/components/tools/styles';
 import ToolsCta from '@/components/tools/ToolsCta';
-import ReviewCalculator from '@/components/tools/ReviewCalculator';
 import GuidePage, { GUIDES } from '@/components/tools/guide/GuidePage';
 
 type Props = PageProps<'/[locale]/tools/[slug]'>;
 type Step = { title: string; text: string };
-
-const WIDGETS: Partial<Record<ToolSlug, () => React.ReactNode>> = {
-  'review-calculator': () => <ReviewCalculator />,
-};
 
 export function generateStaticParams() {
   return TOOL_SLUGS.map((slug) => ({ slug }));
@@ -74,7 +69,6 @@ async function ToolDetail({ params }: { params: Props['params'] }) {
   const item = `items.${tool.slug}` as const;
   const steps = t.raw(`${item}.steps`) as Step[];
   const tips = t.raw(`${item}.tips`) as string[];
-  const Widget = WIDGETS[tool.slug];
   const hl = htmlLang[locale as Locale];
 
   return (
@@ -94,13 +88,6 @@ async function ToolDetail({ params }: { params: Props['params'] }) {
           </p>
         </header>
       </div>
-
-      {Widget && (
-        <section className="tw:rounded-3xl tw:border tw:border-[#0d464021] tw:bg-white tw:p-6 tw:shadow-[0_20px_55px_rgba(13,70,64,.08)] tw:md:p-8">
-          <h2 className={sectionTitle}>{t('toolTitle')}</h2>
-          {Widget()}
-        </section>
-      )}
 
       <div>
         {/* Heading above the grid so step 1 and the "tips" box start on the same line. */}

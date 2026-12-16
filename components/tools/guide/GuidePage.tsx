@@ -10,14 +10,16 @@ import GuideSteps from './GuideSteps';
 import SchemaGuideSteps from './SchemaGuideSteps';
 import MapGuideSteps from './MapGuideSteps';
 import TrackingGuideSteps from './TrackingGuideSteps';
+import ReviewCalculator from '@/components/tools/ReviewCalculator';
 import type { PreviewId } from './previews';
 import { AskAiButton, AskAiToast, ChatIcon } from './ask-ai';
 
 type Guide = {
   /** page texts: tools.<ns> (shared labels live in tools.guide) */
   ns: string;
-  /** sample screen next to the steps, or 'schema' / 'map' / 'tracking' = the tool's fields in the steps + live result */
-  preview: PreviewId | 'schema' | 'map' | 'tracking';
+  /** sample screen next to the steps, or 'schema' / 'map' / 'tracking' = the tool's fields in the steps + live result,
+   *  or 'calculator' = the review calculator instead of steps */
+  preview: PreviewId | 'schema' | 'map' | 'tracking' | 'calculator';
   /** official docs in the appendix: keys of the tool's `links` in lib/tools.ts, in display order */
   docs: string[];
   /** "What to do next" cards */
@@ -26,7 +28,7 @@ type Guide = {
   pinsMistake?: number;
 };
 
-/** Tool pages that use this layout (designs "Tao tai khoan GBP", "Lay quyen chu so huu", "Schema LocalBusiness", "Ma nhung ban do", "Link do khach"). */
+/** Tool pages that use this layout (designs "Tao tai khoan GBP", "Lay quyen chu so huu", "Schema LocalBusiness", "Ma nhung ban do", "Link do khach", "Tinh so danh gia"). */
 export const GUIDES: Partial<Record<ToolSlug, Guide>> = {
   'create-business-profile': {
     ns: 'gbp',
@@ -38,6 +40,12 @@ export const GUIDES: Partial<Record<ToolSlug, Guide>> = {
   'local-business-schema': { ns: 'schemaGuide', preview: 'schema', docs: ['docs'], next: ['map-embed', 'tracking-link', 'google-policies'] },
   'map-embed': { ns: 'mapGuide', preview: 'map', docs: ['embedApi'], next: ['local-business-schema', 'tracking-link', 'review-calculator'] },
   'tracking-link': { ns: 'trackingGuide', preview: 'tracking', docs: ['utm', 'placeId'], next: ['review-calculator', 'local-business-schema', 'map-embed'] },
+  'review-calculator': {
+    ns: 'calcGuide',
+    preview: 'calculator',
+    docs: ['score', 'ranking', 'ugc'],
+    next: ['tracking-link', 'google-policies', 'local-business-schema'],
+  },
   'get-owner-access': { ns: 'owner', preview: 'owner', docs: ['request', 'add'], next: ['tracking-link', 'google-policies', 'review-calculator'] },
 };
 
@@ -128,6 +136,8 @@ export default async function GuidePage({ slug, hl }: { slug: ToolSlug; hl: stri
           <MapGuideSteps ns={ns} location={guide.ns} />
         ) : guide.preview === 'tracking' ? (
           <TrackingGuideSteps ns={ns} location={guide.ns} />
+        ) : guide.preview === 'calculator' ? (
+          <ReviewCalculator />
         ) : (
           <GuideSteps ns={ns} preview={guide.preview} location={guide.ns} />
         )}

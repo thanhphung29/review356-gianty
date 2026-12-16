@@ -497,7 +497,6 @@
     "open": "Xem chi tiết",
     "breadcrumb": "Công cụ",
     "back": "Tất cả công cụ",
-    "toolTitle": "Dùng công cụ",
     "stepsTitle": "Các bước thực hiện",
     "tipsTitle": "Lưu ý",
     "linksTitle": "Tài liệu chính thức của Google",
@@ -618,7 +617,9 @@
           "Đánh giá phải đến từ khách thật. Đánh giá giả có thể bị xóa và làm hồ sơ bị phạt."
         ],
         "links": {
-          "ugc": "Chính sách nội dung do người dùng đóng góp"
+          "ugc": "Chính sách nội dung do người dùng đóng góp",
+          "score": "Hiểu điểm đánh giá của địa điểm và doanh nghiệp",
+          "ranking": "Cách Google xác định thứ hạng địa phương"
         }
       },
       "change-address": {
@@ -810,17 +811,64 @@
       }
     },
     "calculator": {
-      "resultLabel": "Kết quả",
-      "current": "Điểm hiện tại",
-      "count": "Số đánh giá hiện tại",
-      "target": "Điểm mục tiêu",
-      "newStars": "Số sao của đánh giá mới",
-      "displayed": "Tính theo điểm hiển thị trên Google (làm tròn 1 chữ số)",
-      "result": "Cần thêm khoảng <hl><num>{n}</num> đánh giá {stars}★</hl>",
-      "already": "Điểm hiện tại đã đạt mục tiêu 🎉",
-      "impossible": "Không thể đạt {target} bằng đánh giá {stars}★ — hãy chọn số sao cao hơn mục tiêu.",
-      "invalid": "Nhập điểm từ 1 đến 5 và số đánh giá lớn hơn 0.",
-      "after": "Sau đó: {total} đánh giá, trung bình {avg}"
+      "now": "Hiện tại trên Google Maps",
+      "goal": "Mục tiêu",
+      "rating": "Điểm",
+      "ratingHint": "Từ 1.0 đến 5.0",
+      "count": "Số đánh giá",
+      "countHint": "Số nguyên",
+      "min": {
+        "empty": "Nhập điểm mục tiêu để biết mức tối thiểu",
+        "ok": "Tối thiểu {min} đánh giá cho điểm {target}",
+        "below": "Tối thiểu {min} đánh giá, đang tính theo mức này",
+        "unreachable": "Không đạt được với tỷ lệ sao này",
+        "badSum": "Cần tỷ lệ sao đủ 100% để tính"
+      },
+      "mix": {
+        "title": "Tỷ lệ sao dự kiến",
+        "suggested": "Đề xuất:",
+        "custom": "Tự chỉnh:",
+        "edit": "Chỉnh",
+        "collapse": "Thu gọn",
+        "help": "Nhập tỷ lệ sao theo thực tế cửa hàng, tổng 100%. Kết quả tính lại ngay.",
+        "aria": "Tỷ lệ đánh giá {stars} sao (%)",
+        "sum": "Tổng: {sum}%",
+        "reset": "Dùng lại tỷ lệ đề xuất",
+        "note": "Tỷ lệ chỉ dùng để ước tính. Hãy mời mọi khách như nhau, không chọn lọc khách."
+      },
+      "autoNote": "Số đánh giá mục tiêu tự điền mức tối thiểu ngay khi Anh/Chị nhập điểm mục tiêu. Có thể nhập cao hơn, không thể thấp hơn.",
+      "result": {
+        "label": "Để đạt mục tiêu",
+        "need": "<pre>Cần thêm khoảng</pre><num>{n}</num><post>đánh giá mới</post>",
+        "mixSuggested": "Tỷ lệ sao đề xuất",
+        "mixCustom": "Tỷ lệ sao Anh/Chị chỉnh",
+        "before": "Hiện tại",
+        "after": "Sau khi đạt",
+        "reviews": "{n} đánh giá",
+        "afterText": "{n} đánh giá · trung bình {avg}"
+      },
+      "badge": {
+        "invalid": "Chưa đủ dữ liệu",
+        "badSum": "Tổng chưa đúng 100%",
+        "unreachable": "Chưa đạt với tỷ lệ này",
+        "done": "Đã đạt",
+        "custom": "Theo tỷ lệ Anh/Chị chỉnh",
+        "hard": "Đề xuất · khó đạt",
+        "easy": "Đề xuất dễ đạt nhất"
+      },
+      "explain": {
+        "invalid": "Nhập điểm và số đánh giá hợp lệ để xem kết quả.",
+        "badSum": "Tổng tỷ lệ sao phải bằng 100% (hiện tại {sum}%).",
+        "five": "Điểm 5.0 cần trung bình từ 4.95, gần như chỉ đạt khi mọi đánh giá đều 5★. Nên đặt mục tiêu 4.8 hoặc 4.9.",
+        "unreachable": "Với tỷ lệ sao này, trung bình mỗi đánh giá mới là {avg} sao, chưa vượt mức {needed} cần để hiển thị {target} sao. Hãy tăng tỷ lệ 5★ hoặc dùng lại tỷ lệ đề xuất.",
+        "drops": "Cửa hàng đang đạt mục tiêu, nhưng thêm {n} đánh giá mới với trung bình {avg} sao sẽ kéo điểm xuống dưới {target}. Hãy tăng tỷ lệ 5★ hoặc dùng lại tỷ lệ đề xuất.",
+        "done": "Cửa hàng đã đạt mục tiêu đặt ra.",
+        "custom": "Kết quả tính theo tỷ lệ sao Anh/Chị đã chỉnh.",
+        "extra": "Vì Anh/Chị đặt nhiều đánh giá hơn mức tối thiểu, hệ thống hạ yêu cầu tỷ lệ 5★ xuống mức thấp nhất có thể.",
+        "easy": "Hệ thống chọn tỷ lệ sao thấp nhất có thể mà số đánh giá cần thêm vẫn hợp lý.",
+        "hard": "Mục tiêu này cần gần như toàn bộ đánh giá mới là 5★, rất khó đạt khi mời mọi khách như nhau."
+      },
+      "method": "Cách tính theo hướng dẫn của Google: điểm đánh giá là trung bình của tất cả xếp hạng đã đăng trên Google, điểm mới có thể mất đến 2 tuần để cập nhật. Google không công bố cách làm tròn, nên đây là con số ước tính."
     },
     "tracking": {
       "website": "Địa chỉ website",
@@ -1557,6 +1605,75 @@
           "map-embed": {
             "title": "Mã nhúng bản đồ cho website",
             "text": "Dùng khi muốn gắn bản đồ của cửa hàng lên website."
+          }
+        }
+      }
+    },
+    "calcGuide": {
+      "title": "Cần thêm bao nhiêu đánh giá để tăng điểm?",
+      "intro": "Nhập điểm hiện tại và mục tiêu, hệ thống tính số đánh giá mới và tỷ lệ sao cần có.",
+      "ai": {
+        "placeholder": "Anh/Chị muốn tăng điểm từ bao nhiêu lên bao nhiêu?",
+        "chips": [
+          "Từ 4.2 lên 4.5 cần bao nhiêu đánh giá?",
+          "Vì sao điểm của tôi không tăng?",
+          "Đánh giá 4 sao có kéo điểm xuống không?",
+          "Mời khách đánh giá thế nào cho đúng quy định?"
+        ]
+      },
+      "toSteps": "Hoặc tự tính ngay bên dưới",
+      "steps": {
+        "title": "Tự tính",
+        "text": "Nhập điểm hiện tại và mục tiêu, hệ thống đề xuất số đánh giá và tỷ lệ sao dễ đạt nhất."
+      },
+      "mistakes": {
+        "title": "3 lỗi khi đặt mục tiêu điểm",
+        "text": "Mục tiêu điểm chỉ bền khi đánh giá đến từ khách thật và đúng quy định của Google.",
+        "items": [
+          {
+            "title": "Dùng đánh giá giả",
+            "bad": "Mua đánh giá để đạt mục tiêu nhanh",
+            "ok": "Mời khách thật sau khi trải nghiệm",
+            "text": "Đánh giá giả có thể bị xóa và làm hồ sơ bị phạt."
+          },
+          {
+            "title": "Xem kết quả là con số chắc chắn",
+            "bad": "Chắc chắn đạt 4.5 sau đúng số đánh giá đã tính",
+            "ok": "Hiểu đây là con số ước tính",
+            "text": "Điểm hiện tại trên Google đã được làm tròn, nên kết quả chỉ là ước tính."
+          },
+          {
+            "title": "Tặng quà đổi đánh giá 5 sao",
+            "bad": "Giảm giá cho khách đánh giá 5 sao",
+            "ok": "Mời mọi khách, không kèm điều kiện",
+            "text": "Không tặng quà, giảm giá hay ưu đãi để đổi lấy đánh giá."
+          }
+        ],
+        "ask": "Hỏi AI: làm sao mời khách đánh giá đúng quy định?",
+        "askQuestion": "Làm sao mời khách viết đánh giá trên Google Maps đúng quy định?"
+      },
+      "appendix": {
+        "refs": {
+          "score": "Cách tính điểm",
+          "ranking": "Số và điểm đánh giá",
+          "ugc": "Lỗi 01, 03"
+        }
+      },
+      "next": {
+        "kicker": "ĐÃ CÓ MỤC TIÊU?",
+        "title": "Nên làm tiếp",
+        "items": {
+          "tracking-link": {
+            "title": "Link đo khách",
+            "text": "Dùng khi muốn đo khách từ Google Maps và tạo link mời đánh giá."
+          },
+          "google-policies": {
+            "title": "Chính sách Google & cập nhật",
+            "text": "Dùng khi muốn kiểm tra hồ sơ và cách mời đánh giá có đúng quy định."
+          },
+          "local-business-schema": {
+            "title": "Schema LocalBusiness",
+            "text": "Dùng khi muốn Google hiểu đúng thông tin cửa hàng trên website."
           }
         }
       }
