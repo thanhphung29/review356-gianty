@@ -839,14 +839,7 @@
         "close": "Đóng",
         "loading": "Đang tải bản đồ…"
       },
-      "websiteCard": {
-        "title": "Link đo khách từ hồ sơ Google",
-        "desc": "Gắn vào nút “Trang web” trên hồ sơ để Google Analytics biết khách nào đến từ Google Maps."
-      },
-      "reviewCard": {
-        "title": "Link mời khách viết đánh giá",
-        "desc": "Gửi cho khách qua Zalo, tin nhắn hoặc mã QR: bấm vào là mở thẳng khung viết đánh giá."
-      }
+      "websiteExample": "https://tencuahang.vn"
     },
     "schema": {
       "type": "Loại hình",
@@ -1438,6 +1431,132 @@
           "review-calculator": {
             "title": "Tính số đánh giá để tăng điểm",
             "text": "Dùng khi muốn ước tính cần thêm bao nhiêu đánh giá để đạt điểm mục tiêu."
+          }
+        }
+      }
+    },
+    "trackingGuide": {
+      "title": "Đo khách đến từ Google Maps",
+      "intro": "Tạo link có UTM cho nút Trang web và link mời khách viết đánh giá.",
+      "ai": {
+        "placeholder": "Anh/Chị muốn đo điều gì từ hồ sơ Google?",
+        "chips": [
+          "Làm sao biết khách đến từ Google Maps?",
+          "UTM là gì?",
+          "Lấy Place ID ở đâu?",
+          "Tạo mã QR mời đánh giá thế nào?"
+        ]
+      },
+      "toSteps": "Hoặc tự tạo link ngay bên dưới",
+      "steps": {
+        "title": "Tự tạo link",
+        "text": "Mỗi bước nhập bên trái, bên phải hiển thị minh họa tương ứng.",
+        "progress": "Bước {cur}/{total}",
+        "askQuestion": "Hướng dẫn tôi chi tiết bước {n} khi tạo link đo khách từ Google Maps: {title}",
+        "items": [
+          {
+            "title": "Tạo link website có UTM",
+            "hint": "Cho nút Trang web",
+            "text": "Nhập địa chỉ website, công cụ tự thêm utm_source=google, utm_medium=organic và utm_campaign=gbp."
+          },
+          {
+            "title": "Gắn link vào hồ sơ",
+            "hint": "Liên hệ › Trang web",
+            "text": "Vào Chỉnh sửa hồ sơ › Liên hệ › Trang web, dán link vừa tạo và lưu."
+          },
+          {
+            "title": "Xem số liệu",
+            "hint": "Google Analytics 4",
+            "text": "Trong Google Analytics 4: Báo cáo › Thu hút › Thu hút lưu lượng truy cập. Lọc nguồn / phương tiện google / organic và chiến dịch gbp."
+          },
+          {
+            "title": "Tạo link mời viết đánh giá",
+            "hint": "Cần Place ID",
+            "text": "Bấm biểu tượng định vị trong ô Place ID, gõ tên cửa hàng trên bản đồ và chọn đúng địa điểm. Sao chép Place ID, dán vào ô bên dưới bản đồ rồi bấm Dùng Place ID này."
+          }
+        ]
+      },
+      "preview": {
+        "label": "Mỗi link dùng ở đâu (minh họa)",
+        "path": [
+          "Chỉnh sửa hồ sơ",
+          "Liên hệ",
+          "Trang web"
+        ],
+        "name": "Mộc Lam Coffee & Bakery",
+        "actions": [
+          {
+            "label": "Chỉ đường"
+          },
+          {
+            "label": "Gọi"
+          },
+          {
+            "label": "Trang web",
+            "web": true
+          },
+          {
+            "label": "Lưu"
+          }
+        ],
+        "ga": {
+          "title": "Google Analytics 4 › Thu hút",
+          "source": "Nguồn / phương tiện",
+          "sessions": "Phiên",
+          "value": "[số liệu]"
+        },
+        "qr": {
+          "title": "Mã QR mời đánh giá",
+          "text": "Đặt tại quầy hoặc gửi qua Zalo cho mọi khách."
+        }
+      },
+      "mistakes": {
+        "title": "3 lỗi khi tạo link",
+        "text": "Link đúng giúp đo được khách thật từ Google Maps và mời đánh giá đúng quy định.",
+        "items": [
+          {
+            "title": "Gắn link không có UTM",
+            "bad": "https://tencuahang.vn",
+            "ok": "https://tencuahang.vn/?utm_source=google&utm_medium=organic&utm_campaign=gbp",
+            "text": "Không có UTM thì Google Analytics không tách được khách đến từ Google Maps."
+          },
+          {
+            "title": "Chỉ mời khách hài lòng",
+            "bad": "Chỉ gửi link cho khách đã khen",
+            "ok": "Gửi link cho mọi khách như nhau",
+            "text": "Gửi lời mời viết đánh giá cho mọi khách, không chỉ khách hài lòng."
+          },
+          {
+            "title": "Lấy nhầm Place ID",
+            "bad": "Place ID của địa điểm khác cùng tên",
+            "ok": "Chọn đúng địa điểm trên bản đồ rồi mới lấy",
+            "text": "Sai Place ID thì khách sẽ viết đánh giá cho cửa hàng khác."
+          }
+        ],
+        "ask": "Hỏi AI: xem số liệu từ Google Maps ở đâu?",
+        "askQuestion": "Tôi đã gắn link có UTM vào hồ sơ Google. Xem số liệu khách đến từ Google Maps ở đâu?"
+      },
+      "appendix": {
+        "refs": {
+          "utm": "Bước 1",
+          "placeId": "Bước 4"
+        }
+      },
+      "next": {
+        "kicker": "ĐÃ GẮN LINK?",
+        "title": "Nên làm tiếp",
+        "items": {
+          "review-calculator": {
+            "title": "Tính số đánh giá để tăng điểm",
+            "text": "Dùng khi muốn ước tính cần thêm bao nhiêu đánh giá để đạt điểm mục tiêu."
+          },
+          "local-business-schema": {
+            "title": "Schema LocalBusiness",
+            "text": "Dùng khi muốn Google hiểu đúng thông tin cửa hàng trên website."
+          },
+          "map-embed": {
+            "title": "Mã nhúng bản đồ cho website",
+            "text": "Dùng khi muốn gắn bản đồ của cửa hàng lên website."
           }
         }
       }

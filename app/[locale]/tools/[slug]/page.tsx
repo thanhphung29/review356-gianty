@@ -14,7 +14,6 @@ import StarText from '@/components/tools/StarText';
 import { PAGE_TITLE } from '@/components/tools/styles';
 import ToolsCta from '@/components/tools/ToolsCta';
 import ReviewCalculator from '@/components/tools/ReviewCalculator';
-import TrackingLinkBuilder from '@/components/tools/TrackingLinkBuilder';
 import GuidePage, { GUIDES } from '@/components/tools/guide/GuidePage';
 
 type Props = PageProps<'/[locale]/tools/[slug]'>;
@@ -22,7 +21,6 @@ type Step = { title: string; text: string };
 
 const WIDGETS: Partial<Record<ToolSlug, () => React.ReactNode>> = {
   'review-calculator': () => <ReviewCalculator />,
-  'tracking-link': () => <TrackingLinkBuilder />,
 };
 
 export function generateStaticParams() {

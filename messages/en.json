@@ -839,14 +839,7 @@
         "close": "Close",
         "loading": "Loading map…"
       },
-      "websiteCard": {
-        "title": "Tracking link for your Google profile",
-        "desc": "Put it on the profile’s “Website” button so Google Analytics shows which visitors came from Google Maps."
-      },
-      "reviewCard": {
-        "title": "Review invitation link",
-        "desc": "Send it to customers by message or QR code: one tap opens the review form directly."
-      }
+      "websiteExample": "https://yourshop.com"
     },
     "schema": {
       "type": "Business type",
@@ -1438,6 +1431,132 @@
           "review-calculator": {
             "title": "Review calculator",
             "text": "For estimating how many more reviews you need to reach your target rating."
+          }
+        }
+      }
+    },
+    "trackingGuide": {
+      "title": "Measure visitors from Google Maps",
+      "intro": "Create a UTM link for your Website button and a link that invites customers to write a review.",
+      "ai": {
+        "placeholder": "What do you want to measure from your Google profile?",
+        "chips": [
+          "How do I know who came from Google Maps?",
+          "What is UTM?",
+          "Where do I find my Place ID?",
+          "How do I make a review QR code?"
+        ]
+      },
+      "toSteps": "Or create the links yourself below",
+      "steps": {
+        "title": "Create your links",
+        "text": "Fill in each step on the left; the right side shows the matching illustration.",
+        "progress": "Step {cur}/{total}",
+        "askQuestion": "Walk me through step {n} of creating tracking links for Google Maps: {title}",
+        "items": [
+          {
+            "title": "Create a website link with UTM",
+            "hint": "For the Website button",
+            "text": "Enter your website address; the tool adds utm_source=google, utm_medium=organic and utm_campaign=gbp."
+          },
+          {
+            "title": "Add the link to your profile",
+            "hint": "Contact › Website",
+            "text": "Go to Edit profile › Contact › Website, paste the link and save."
+          },
+          {
+            "title": "See the numbers",
+            "hint": "Google Analytics 4",
+            "text": "In Google Analytics 4: Reports › Acquisition › Traffic acquisition. Filter source / medium google / organic and campaign gbp."
+          },
+          {
+            "title": "Create a review invitation link",
+            "hint": "Needs a Place ID",
+            "text": "Click the location icon in the Place ID field, type your shop's name on the map and pick the right place. Copy the Place ID, paste it into the field below the map and click Use this Place ID."
+          }
+        ]
+      },
+      "preview": {
+        "label": "Where each link is used (illustration)",
+        "path": [
+          "Edit profile",
+          "Contact",
+          "Website"
+        ],
+        "name": "Moc Lam Coffee & Bakery",
+        "actions": [
+          {
+            "label": "Directions"
+          },
+          {
+            "label": "Call"
+          },
+          {
+            "label": "Website",
+            "web": true
+          },
+          {
+            "label": "Save"
+          }
+        ],
+        "ga": {
+          "title": "Google Analytics 4 › Acquisition",
+          "source": "Source / medium",
+          "sessions": "Sessions",
+          "value": "[number]"
+        },
+        "qr": {
+          "title": "Review QR code",
+          "text": "Place it at the counter or send the link by message to every customer."
+        }
+      },
+      "mistakes": {
+        "title": "3 mistakes when creating links",
+        "text": "The right links measure real visitors from Google Maps and invite reviews within the rules.",
+        "items": [
+          {
+            "title": "Link without UTM",
+            "bad": "https://yourshop.com",
+            "ok": "https://yourshop.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp",
+            "text": "Without UTM, Google Analytics can't separate visitors who came from Google Maps."
+          },
+          {
+            "title": "Inviting only happy customers",
+            "bad": "Send the link only to customers who praised you",
+            "ok": "Send the link to every customer alike",
+            "text": "Invite every customer to write a review, not only the happy ones."
+          },
+          {
+            "title": "Wrong Place ID",
+            "bad": "Place ID of another place with the same name",
+            "ok": "Pick the right place on the map first",
+            "text": "With the wrong Place ID, customers will review another shop."
+          }
+        ],
+        "ask": "Ask AI: where do I see the numbers from Google Maps?",
+        "askQuestion": "I added a UTM link to my Google profile. Where do I see the visitors who came from Google Maps?"
+      },
+      "appendix": {
+        "refs": {
+          "utm": "Step 1",
+          "placeId": "Step 4"
+        }
+      },
+      "next": {
+        "kicker": "LINKS ADDED?",
+        "title": "What to do next",
+        "items": {
+          "review-calculator": {
+            "title": "Review calculator",
+            "text": "For estimating how many more reviews you need to reach your target rating."
+          },
+          "local-business-schema": {
+            "title": "LocalBusiness schema",
+            "text": "For helping Google understand your shop's details on your website."
+          },
+          "map-embed": {
+            "title": "Map embed code",
+            "text": "For adding your shop's map to your website."
           }
         }
       }

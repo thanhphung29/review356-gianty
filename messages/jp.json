@@ -839,14 +839,7 @@
         "close": "閉じる",
         "loading": "地図を読み込み中…"
       },
-      "websiteCard": {
-        "title": "Google プロフィール用の計測リンク",
-        "desc": "プロフィールの「ウェブサイト」ボタンに設定すると、Google マップからの訪問を Google アナリティクスで計測できます。"
-      },
-      "reviewCard": {
-        "title": "口コミ依頼リンク",
-        "desc": "メッセージや QR コードでお客様に送ると、タップするだけで口コミ投稿画面が開きます。"
-      }
+      "websiteExample": "https://yourshop.jp"
     },
     "schema": {
       "type": "業種",
@@ -1438,6 +1431,132 @@
           "review-calculator": {
             "title": "口コミ数の計算",
             "text": "目標の評価に届くまで、あと何件の口コミが必要か見積もる場合に。"
+          }
+        }
+      }
+    },
+    "trackingGuide": {
+      "title": "Googleマップからの訪問を計測する",
+      "intro": "「ウェブサイト」ボタン用のUTM付きリンクと、口コミ投稿を依頼するリンクを作成します。",
+      "ai": {
+        "placeholder": "Googleプロフィールから何を計測したいですか？",
+        "chips": [
+          "Googleマップからの訪問を知るには？",
+          "UTMとは？",
+          "プレイスIDはどこで確認できる？",
+          "口コミ依頼のQRコードの作り方は？"
+        ]
+      },
+      "toSteps": "または下で自分でリンクを作成する",
+      "steps": {
+        "title": "リンクを作成する",
+        "text": "左で各ステップを入力すると、右に対応するイメージが表示されます。",
+        "progress": "ステップ {cur}/{total}",
+        "askQuestion": "Googleマップの集客計測リンクを作成するステップ{n}「{title}」を詳しく教えてください",
+        "items": [
+          {
+            "title": "UTM付きリンクを作成",
+            "hint": "「ウェブサイト」ボタン用",
+            "text": "ウェブサイトのURLを入力すると、utm_source=google、utm_medium=organic、utm_campaign=gbp が自動で付きます。"
+          },
+          {
+            "title": "プロフィールに設定",
+            "hint": "連絡先 › ウェブサイト",
+            "text": "プロフィールを編集 › 連絡先 › ウェブサイト に、作成したリンクを貼り付けて保存します。"
+          },
+          {
+            "title": "数値を確認",
+            "hint": "Googleアナリティクス4",
+            "text": "Googleアナリティクス4の レポート › 集客 › トラフィック獲得 で、参照元 / メディア google / organic とキャンペーン gbp で絞り込みます。"
+          },
+          {
+            "title": "口コミ依頼リンクを作成",
+            "hint": "プレイスIDが必要",
+            "text": "プレイスID欄の位置アイコンを押し、地図で店舗名を入力して該当する場所を選びます。Place ID をコピーして地図の下の欄に貼り付け、「この Place ID を使う」を押します。"
+          }
+        ]
+      },
+      "preview": {
+        "label": "各リンクの使用場所（イメージ）",
+        "path": [
+          "プロフィールを編集",
+          "連絡先",
+          "ウェブサイト"
+        ],
+        "name": "Moc Lam Coffee & Bakery",
+        "actions": [
+          {
+            "label": "経路"
+          },
+          {
+            "label": "電話"
+          },
+          {
+            "label": "ウェブサイト",
+            "web": true
+          },
+          {
+            "label": "保存"
+          }
+        ],
+        "ga": {
+          "title": "Googleアナリティクス4 › 集客",
+          "source": "参照元 / メディア",
+          "sessions": "セッション",
+          "value": "[数値]"
+        },
+        "qr": {
+          "title": "口コミ依頼QRコード",
+          "text": "レジ横に置くか、メッセージですべてのお客様に送ります。"
+        }
+      },
+      "mistakes": {
+        "title": "リンク作成でよくある3つの間違い",
+        "text": "正しいリンクなら、Googleマップからの訪問を計測でき、規定に沿って口コミを依頼できます。",
+        "items": [
+          {
+            "title": "UTMのないリンクを設定",
+            "bad": "https://yourshop.jp",
+            "ok": "https://yourshop.jp/?utm_source=google&utm_medium=organic&utm_campaign=gbp",
+            "text": "UTMがないと、GoogleアナリティクスでGoogleマップからの訪問を区別できません。"
+          },
+          {
+            "title": "満足したお客様だけに依頼",
+            "bad": "褒めてくれたお客様だけにリンクを送る",
+            "ok": "すべてのお客様に同じように送る",
+            "text": "口コミの依頼は、満足したお客様だけでなくすべてのお客様に送りましょう。"
+          },
+          {
+            "title": "プレイスIDの取り違え",
+            "bad": "同名の別の場所のプレイスID",
+            "ok": "地図で正しい場所を選んでから取得",
+            "text": "プレイスIDを間違えると、別の店舗に口コミが投稿されてしまいます。"
+          }
+        ],
+        "ask": "AIに質問：Googleマップからの数値はどこで見られる？",
+        "askQuestion": "GoogleプロフィールにUTM付きリンクを設定しました。Googleマップからの訪問数はどこで確認できますか？"
+      },
+      "appendix": {
+        "refs": {
+          "utm": "ステップ1",
+          "placeId": "ステップ4"
+        }
+      },
+      "next": {
+        "kicker": "リンクを設定済みの方",
+        "title": "次にやること",
+        "items": {
+          "review-calculator": {
+            "title": "口コミ数の計算",
+            "text": "目標の評価に届くまで、あと何件の口コミが必要か見積もる場合に。"
+          },
+          "local-business-schema": {
+            "title": "LocalBusiness 構造化データ",
+            "text": "サイト上の店舗情報をGoogleに正しく伝えたい場合に。"
+          },
+          "map-embed": {
+            "title": "サイト用 地図埋め込みコード",
+            "text": "店舗の地図をウェブサイトに載せたい場合に。"
           }
         }
       }
