@@ -718,8 +718,6 @@
         "label": "Your question",
         "submit": "Ask AI",
         "disclaimer": "The AI assistant follows Google's official documentation. Review365 does not guarantee search rankings.",
-        "copied": "AI assistant opened and your question copied. Paste it into the chat to send.",
-        "opened": "The AI assistant is open in the bottom-right corner.",
         "unavailable": "The AI assistant isn't ready yet. Please try again in a moment."
       },
       "steps": {

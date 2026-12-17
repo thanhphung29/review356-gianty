@@ -718,8 +718,6 @@
         "label": "Câu hỏi của Anh/Chị",
         "submit": "Hỏi AI",
         "disclaimer": "Trợ lý AI hướng dẫn theo tài liệu chính thức của Google. Review365 không cam kết thứ hạng hiển thị.",
-        "copied": "Đã mở trợ lý AI và sao chép câu hỏi. Dán vào khung chat để gửi.",
-        "opened": "Đã mở trợ lý AI ở góc dưới bên phải.",
         "unavailable": "Trợ lý AI chưa sẵn sàng, vui lòng thử lại sau giây lát."
       },
       "steps": {
