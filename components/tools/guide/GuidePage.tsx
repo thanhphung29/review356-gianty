@@ -248,10 +248,10 @@ export default async function GuidePage({ slug, hl }: { slug: ToolSlug; hl: stri
 
       {/* CTA */}
       <section className="tw:py-10 tw:md:py-14">
-        <div className="tw:flex tw:flex-col tw:items-start tw:gap-6 tw:rounded-[20px] tw:bg-[#0d4640] tw:p-6 tw:sm:p-10 tw:md:flex-row tw:md:items-center tw:md:justify-between">
+        <div className="tw:flex tw:flex-col tw:items-start tw:gap-6 tw:rounded-[20px] tw:border tw:border-solid tw:border-[#efd9a9] tw:bg-[#fbebcb] tw:p-6 tw:sm:p-10 tw:md:flex-row tw:md:items-center tw:md:justify-between">
           <div className="tw:flex tw:max-w-[640px] tw:flex-col tw:gap-2">
-            <h2 className={`${H2} tw:text-[24px] tw:text-white tw:md:text-[28px]`}>{s('cta.title')}</h2>
-            <p className="tw:m-0 tw:text-[16px] tw:leading-[1.6] tw:text-[#cfe3dc]">{s('cta.text')}</p>
+            <h2 className={`${H2} tw:text-[24px] tw:text-[#0d4640] tw:md:text-[28px]`}>{s('cta.title')}</h2>
+            <p className="tw:m-0 tw:text-[16px] tw:leading-[1.6] tw:text-[#475467]">{s('cta.text')}</p>
           </div>
           <ToolsCtaButton location={`tools_${guide.ns}`} />
         </div>
