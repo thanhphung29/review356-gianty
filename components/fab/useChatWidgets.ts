@@ -168,6 +168,14 @@ function useKorivaSlot(fabRef: RefObject<HTMLElement | null>, enabled: boolean, 
       contentObs.observe(el, { childList: true, subtree: true });
       // The panel is created on first open -> watch the whole shadow root.
       const root = el.getRootNode() as ShadowRoot;
+      // Koriva's preview bubble ("Khi nào tiện…") opens above the launcher's default corner, which in the cluster
+      // is the Zalo bubble's slot, and Zalo (same z-index, later in the DOM) covered its text -> raise it.
+      if (!root.querySelector('style[data-r365]')) {
+        const css = document.createElement('style');
+        css.dataset.r365 = '';
+        css.textContent = '.krv-peek{z-index:2147483647!important}';
+        root.appendChild(css);
+      }
       const watchPanel = () => {
         panelOpen = !!root.querySelector('.krv-frame.krv-open');
         setChatOpen(panelOpen);
