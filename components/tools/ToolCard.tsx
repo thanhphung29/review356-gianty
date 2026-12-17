@@ -11,22 +11,10 @@ type Tool = (typeof TOOLS)[number];
 
 /**
  * Card linking to /tools/<slug>: pin icon + title on one row (vertically centred), summary,
- * then a footer with the kind label and "view details". `compact` (the "more tools" list) shows the pin icon + title only.
+ * then a footer with the kind label and "view details".
  */
-export default function ToolCard({ tool, compact = false }: { tool: Tool; compact?: boolean }) {
+export default function ToolCard({ tool }: { tool: Tool }) {
   const t = useTranslations('tools');
-  if (compact) {
-    return (
-      <Link
-        href={`/tools/${tool.slug}`}
-        prefetch
-        className="tw:flex tw:h-full tw:items-center tw:gap-3 tw:rounded-2xl tw:border tw:border-[#0d464021] tw:bg-white tw:px-5 tw:py-4 tw:transition tw:duration-200 tw:hover:-translate-y-1 tw:hover:border-[#0d464040] tw:hover:shadow-[0_18px_44px_rgba(13,70,64,.11)]"
-      >
-        <ToolIcon tool={tool} size="sm" />
-        <span className="tw:min-w-0 tw:text-[14px] tw:font-bold tw:leading-snug tw:text-[#17231f] tw:[overflow-wrap:anywhere]">{t(`items.${tool.slug}.title`)}</span>
-      </Link>
-    );
-  }
   return (
     <Link
       href={`/tools/${tool.slug}`}

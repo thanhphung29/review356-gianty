@@ -496,56 +496,12 @@
     },
     "open": "View details",
     "breadcrumb": "Tools",
-    "back": "All tools",
-    "stepsTitle": "Steps",
-    "tipsTitle": "Good to know",
-    "linksTitle": "Official Google documentation",
-    "moreTitle": "More tools",
-    "cta": {
-      "title": "Want Review365 to handle it?",
-      "text": "GIANTY runs a free diagnosis of your store's Google Maps profile and tells you what to fix first."
-    },
     "copy": "Copy",
     "copied": "Copied!",
     "items": {
       "create-business-profile": {
         "title": "Create a Google Business Profile",
         "summary": "Register your business so your store appears on Google Maps and Google Search.",
-        "steps": [
-          {
-            "title": "Prepare your details",
-            "text": "A Gmail account owned by the store (not an employee's personal Gmail), the exact name on your signboard, address, phone number, opening hours and a few real photos."
-          },
-          {
-            "title": "Start the profile",
-            "text": "Go to business.google.com/add, sign in and enter your business name. If Google suggests an existing profile, select it to claim it instead of creating a new one."
-          },
-          {
-            "title": "Choose the primary category",
-            "text": "Pick the category that describes your business most precisely (e.g. “Japanese restaurant” rather than “Restaurant”)."
-          },
-          {
-            "title": "Enter the address and pin",
-            "text": "Enter the address customers visit and drag the pin to your entrance. If you only serve customers at their location, set a service area and hide the address."
-          },
-          {
-            "title": "Add contact details",
-            "text": "Add the store's own phone number and website (if any)."
-          },
-          {
-            "title": "Verify the profile",
-            "text": "Google picks the method based on your business: phone/SMS, email, live video or postcard. Review can take up to 5 business days."
-          },
-          {
-            "title": "Complete the profile",
-            "text": "After verification, add hours, photos, description, services or menu. Complete profiles are chosen more often."
-          }
-        ],
-        "tips": [
-          "Don't add keywords, promotions or addresses to the business name — a common reason for suspensions.",
-          "One real location = one profile. Don't create duplicates.",
-          "Keep a shared store Gmail as owner so you don't lose access when staff leave."
-        ],
         "links": {
           "add": "Add or claim your Business Profile",
           "verify": "Verify your business on Google",
@@ -555,40 +511,6 @@
       "google-policies": {
         "title": "Google policies & updates",
         "summary": "The key rules for profile information and reviews. Violations can get reviews removed or the profile suspended.",
-        "steps": [
-          {
-            "title": "Use your real business name",
-            "text": "Use the name on your signage and documents. Don't add keywords, areas, promotions or phone numbers."
-          },
-          {
-            "title": "Accurate address and categories",
-            "text": "Only list an address where customers can meet you during opening hours. Use as few categories as needed."
-          },
-          {
-            "title": "No fake reviews",
-            "text": "Don't buy, sell or swap reviews, and don't review your own business or let staff and family do it (conflict of interest)."
-          },
-          {
-            "title": "No incentives for reviews",
-            "text": "Don't offer gifts, discounts or perks in exchange for reviews, or ask customers to edit or remove negative reviews for a benefit."
-          },
-          {
-            "title": "Don't cherry-pick reviewers",
-            "text": "Don't ask only happy customers for reviews or discourage negative ones. Invite every customer the same way."
-          },
-          {
-            "title": "Reply professionally",
-            "text": "Be polite, never reveal customers' personal information, and don't put ads or unrelated links in replies."
-          },
-          {
-            "title": "Watch for updates",
-            "text": "Google updates its policies regularly without notice. Re-read the policy pages below periodically (about once a quarter)."
-          }
-        ],
-        "tips": [
-          "Google can remove violating reviews in bulk; serious violations can suspend the profile.",
-          "Asking customers for reviews is allowed — as long as you ask everyone and attach no conditions."
-        ],
         "links": {
           "guidelines": "Guidelines for representing your business on Google",
           "ugc": "Prohibited & restricted content on Google Maps",
@@ -598,24 +520,6 @@
       "review-calculator": {
         "title": "Review calculator",
         "summary": "How many more 5★ reviews do you need to reach your target rating (e.g. from 4.2 to 4.5)?",
-        "steps": [
-          {
-            "title": "Enter your current rating and review count",
-            "text": "Take them from your Google Maps profile (e.g. 4.2 ★ with 120 reviews)."
-          },
-          {
-            "title": "Enter your target",
-            "text": "e.g. 4.5. Google shows ratings rounded to one decimal, so an average of 4.45 already displays as 4.5."
-          },
-          {
-            "title": "Read the result",
-            "text": "The tool shows how many new reviews you need (5★ by default). Change the star value of new reviews to try other scenarios."
-          }
-        ],
-        "tips": [
-          "The rating Google shows is already rounded, so the result is an estimate.",
-          "Reviews must come from real customers. Fake reviews can be removed and get the profile penalised."
-        ],
         "links": {
           "ugc": "Maps user-contributed content policy",
           "score": "Understand review scores for local places & businesses",
@@ -625,32 +529,6 @@
       "change-address": {
         "title": "Change your address",
         "summary": "Update the address after moving, or fix a misplaced pin, while keeping all your reviews.",
-        "steps": [
-          {
-            "title": "Don't create a new profile",
-            "text": "When the store moves, edit the address in the existing profile to keep its reviews and history."
-          },
-          {
-            "title": "Open profile editing",
-            "text": "Sign in with the managing Gmail, search your store name on Google or go to business.google.com, then choose “Edit profile” → “Location”."
-          },
-          {
-            "title": "Enter the new address and pin",
-            "text": "Enter the new address, drag the pin to the entrance and save. If only the pin is wrong, just move the pin."
-          },
-          {
-            "title": "Wait for Google's review",
-            "text": "Changes are reviewed before they go live; Google may ask you to verify the profile again."
-          },
-          {
-            "title": "Update it everywhere",
-            "text": "Change the address on your website, Facebook, Zalo… so name, address and phone are consistent everywhere."
-          }
-        ],
-        "tips": [
-          "If you close for good, mark the business “Permanently closed” instead of moving it to an unrelated address.",
-          "Changing the address several times in a short period can trigger re-verification."
-        ],
         "links": {
           "edit": "Edit your Business Profile",
           "verify": "Verify your business on Google"
@@ -659,28 +537,6 @@
       "tracking-link": {
         "title": "Tracking links",
         "summary": "Build a UTM-tagged link to measure website visits from Google Maps, and a link that invites customers to write a review.",
-        "steps": [
-          {
-            "title": "Build the website link",
-            "text": "Enter your website; the tool adds utm_source=google&utm_medium=organic&utm_campaign=gbp."
-          },
-          {
-            "title": "Add it to the profile",
-            "text": "Go to “Edit profile” → “Contact” → “Website”, paste the link and save."
-          },
-          {
-            "title": "See the numbers",
-            "text": "In Google Analytics 4: Reports → Acquisition → Traffic acquisition, filter source/medium “google / organic” and campaign “gbp”."
-          },
-          {
-            "title": "Build a review link",
-            "text": "Enter your store's Place ID (find it with Google's Place ID Finder) to get a link that opens the review box directly — for QR codes and thank-you messages."
-          }
-        ],
-        "tips": [
-          "Your profile also has a button to share the review form — same result.",
-          "Send the review link to every customer, not only happy ones."
-        ],
         "links": {
           "utm": "Campaign URL Builder (Google)",
           "placeId": "What a Place ID is & how to find it"
@@ -689,28 +545,6 @@
       "local-business-schema": {
         "title": "LocalBusiness schema",
         "summary": "Generate structured data (JSON-LD) so Google correctly understands your name, address and hours on your website.",
-        "steps": [
-          {
-            "title": "Fill in your details",
-            "text": "Choose the business type and enter exactly the same details as your Google profile (name, address, phone, hours)."
-          },
-          {
-            "title": "Copy the code",
-            "text": "Click “Copy” to get the full <script type=\"application/ld+json\"> tag."
-          },
-          {
-            "title": "Paste it into your website",
-            "text": "Paste it into the <head> of your home or contact page. On WordPress, use a header-code plugin."
-          },
-          {
-            "title": "Test it",
-            "text": "Use Google's Rich Results Test to make sure the markup is valid."
-          }
-        ],
-        "tips": [
-          "Schema data must match your Google profile and what is shown on the page.",
-          "Each branch should have its own page with its own schema."
-        ],
         "links": {
           "docs": "LocalBusiness structured data (Google Search Central)"
         }
@@ -718,24 +552,6 @@
       "map-embed": {
         "title": "Map embed code",
         "summary": "Generate an iframe that shows your store's Google Map on your website, with a live preview.",
-        "steps": [
-          {
-            "title": "Enter name and address",
-            "text": "Enter your store name with the address as it appears on Google Maps so the map points to the right place."
-          },
-          {
-            "title": "Choose size and zoom",
-            "text": "The preview below updates instantly; adjust until it fits."
-          },
-          {
-            "title": "Copy and paste",
-            "text": "Paste the iframe into your contact page or footer (on WordPress, use a Custom HTML block)."
-          }
-        ],
-        "tips": [
-          "Official alternative: open Google Maps → Share → Embed a map → Copy HTML.",
-          "For advanced options (directions, Street View) use Google's Maps Embed API."
-        ],
         "links": {
           "embedApi": "Maps Embed API (Google)"
         }
@@ -743,32 +559,6 @@
       "appeal": {
         "title": "How to appeal to Google",
         "summary": "When your profile is suspended/disabled or a policy-violating review hasn't been removed.",
-        "steps": [
-          {
-            "title": "Identify the issue",
-            "text": "Read Google's email/notice carefully: suspended profile, disabled profile, or a review that violates policy."
-          },
-          {
-            "title": "Fix problems first",
-            "text": "Check name, address and categories against Google's guidelines and correct anything that is off."
-          },
-          {
-            "title": "Prepare evidence",
-            "text": "Photos of the signboard and storefront, business license, utility bill or lease showing the address, photos of the interior."
-          },
-          {
-            "title": "Submit the profile appeal",
-            "text": "Follow the “Fix suspended or disabled profiles” page to open the appeals tool, upload your evidence and submit. Submit once and wait for the email reply."
-          },
-          {
-            "title": "For violating reviews",
-            "text": "Report the review from your profile (⋮ → Report review), then track and appeal the outcome in Google's Reviews management tool."
-          }
-        ],
-        "tips": [
-          "Google doesn't remove reviews just for being negative — only policy violations. Reply politely to genuine negative reviews.",
-          "Sending duplicate appeals can slow down the review."
-        ],
         "links": {
           "suspended": "Fix suspended or disabled profiles",
           "reviews": "Reviews management tool",
@@ -778,32 +568,6 @@
       "get-owner-access": {
         "title": "How to get owner access",
         "summary": "Regain control of a profile held by a former employee, an agency or someone else.",
-        "steps": [
-          {
-            "title": "Profile not verified by anyone",
-            "text": "Find your store on Google Maps, choose “Claim this business” and verify it as when creating a new profile."
-          },
-          {
-            "title": "You know who holds access",
-            "text": "Ask them to open the profile → ⋮ menu → Business Profile settings → People and access → add your Gmail as Owner."
-          },
-          {
-            "title": "You can't reach the current owner",
-            "text": "Send a “Request ownership” from the profile on Google. The current owner gets an email and has 3 days to respond."
-          },
-          {
-            "title": "If there's no response",
-            "text": "If the request goes unanswered, Google may let you claim the profile yourself — follow the instructions in Google's email."
-          },
-          {
-            "title": "Transfer primary ownership",
-            "text": "Once you have been an owner long enough, transfer the “Primary owner” role to the store's Gmail."
-          }
-        ],
-        "tips": [
-          "Always keep at least 2 store Gmail accounts as owners; agencies should only have Manager access.",
-          "When staff leave, remove their access from the profile immediately."
-        ],
         "links": {
           "request": "Request ownership of a Business Profile",
           "add": "Add or claim your Business Profile"
@@ -1674,6 +1438,447 @@
           "local-business-schema": {
             "title": "LocalBusiness schema",
             "text": "For helping Google understand your shop's details on your website."
+          }
+        }
+      }
+    },
+    "address": {
+      "title": "Change your shop's address on Google Maps",
+      "intro": "For when you move or the pin is in the wrong place, while keeping all your reviews.",
+      "ai": {
+        "placeholder": "Why do you need to change the address?",
+        "chips": [
+          "We moved to a new address. What do I do?",
+          "The map pin is off. How do I fix it?",
+          "Will I lose reviews if I change the address?",
+          "We closed for good. What about the profile?"
+        ]
+      },
+      "toSteps": "Or follow the 5 illustrated steps yourself",
+      "steps": {
+        "title": "Go step by step",
+        "text": "Pick a step on the left; the matching part of the sample screen lights up.",
+        "progress": "Step {cur}/{total}",
+        "askQuestion": "Walk me through step {n} of changing my shop's address on Google Maps: {title}",
+        "items": [
+          {
+            "title": "Don't create a new profile",
+            "hint": "Edit the existing one",
+            "points": [
+              "When your shop moves, edit the address in the existing profile to keep its reviews and history."
+            ],
+            "ok": "Edit the address in the existing profile",
+            "bad": "Create a new profile at the new address"
+          },
+          {
+            "title": "Open profile editing",
+            "hint": "Edit profile › Location",
+            "points": [
+              "Sign in with the managing Gmail, then search your shop's name on Google or go to business.google.com.",
+              "Choose Edit profile › Location."
+            ],
+            "note": "Sign in with the Gmail that manages the profile. No access yet? See How to get owner access."
+          },
+          {
+            "title": "Enter the new address and set the pin",
+            "hint": "Pin at the entrance",
+            "points": [
+              "Enter the new address, drag the pin to the entrance and save.",
+              "If only the pin is wrong, just move the pin."
+            ],
+            "ok": "Drag the pin to the entrance",
+            "bad": "Leave the pin mid-building or on the wrong street"
+          },
+          {
+            "title": "Wait for Google's review",
+            "hint": "May need re-verification",
+            "points": [
+              "Changes are reviewed before they go live.",
+              "Google may ask you to verify the profile again."
+            ],
+            "note": "While waiting, don't keep editing the address: it can trigger re-verification."
+          },
+          {
+            "title": "Update it everywhere",
+            "hint": "Website, Facebook, Zalo",
+            "points": [
+              "Change the address on your website, Facebook and Zalo too.",
+              "Keep name, address and phone number the same everywhere."
+            ],
+            "ok": "The same address on every channel",
+            "bad": "The website still shows the old address"
+          }
+        ]
+      },
+      "preview": {
+        "label": "Location editing screen (illustration)",
+        "path": [
+          "business.google.com",
+          "Moc Lam Coffee & Bakery",
+          "Edit profile",
+          "Location"
+        ],
+        "address": "Address",
+        "oldAddress": "5 Old Street, Sample Ward, Ho Chi Minh City",
+        "newAddress": "12 Sample Street, Sample Ward, Ho Chi Minh City",
+        "oldPin": "Old location",
+        "newPin": "Entrance",
+        "keep": "Reviews and history kept",
+        "review": "Waiting for Google's review",
+        "sync": "Update the same address everywhere",
+        "channels": [
+          "Website",
+          "Facebook",
+          "Zalo"
+        ]
+      },
+      "mistakes": {
+        "title": "3 common mistakes when changing an address",
+        "text": "Doing it the wrong way can cost you reviews or force you to verify the profile again.",
+        "items": [
+          {
+            "title": "New profile after a move",
+            "bad": "Create a new profile at the new address",
+            "ok": "Edit the address in the existing profile",
+            "text": "Edit the existing profile to keep its reviews and history."
+          },
+          {
+            "title": "Changing the address repeatedly",
+            "bad": "Edit it again and again within days",
+            "ok": "Check carefully, then edit once",
+            "text": "Several changes in a short period can trigger re-verification."
+          },
+          {
+            "title": "Closed, but changing the address",
+            "bad": "Switch to an unrelated address",
+            "ok": "Mark it as Permanently closed",
+            "text": "If you close for good, mark the business Permanently closed."
+          }
+        ],
+        "ask": "Ask AI: my shop is moving, what comes first?",
+        "askQuestion": "My shop is moving to a new location. What should I do first with the Google profile?"
+      },
+      "appendix": {
+        "refs": {
+          "edit": "Steps 2, 3",
+          "verify": "Step 4"
+        }
+      },
+      "next": {
+        "kicker": "ADDRESS CHANGED?",
+        "title": "What to do next",
+        "items": {
+          "map-embed": {
+            "title": "Map embed code",
+            "text": "For adding your shop's map to your website."
+          },
+          "local-business-schema": {
+            "title": "LocalBusiness schema",
+            "text": "For helping Google understand your shop's details on your website."
+          },
+          "appeal": {
+            "title": "How to appeal to Google",
+            "text": "For when your profile is suspended or a violating review hasn't been removed."
+          }
+        }
+      }
+    },
+    "appealGuide": {
+      "title": "Appeal when your profile is suspended",
+      "intro": "For when your profile is suspended or disabled, or a violating review hasn't been removed.",
+      "ai": {
+        "placeholder": "What is wrong with your profile?",
+        "chips": [
+          "My profile is suspended. What do I do?",
+          "Which documents do I need for an appeal?",
+          "Can a negative review be removed?",
+          "How long does an appeal take?"
+        ]
+      },
+      "toSteps": "Or follow the 5 illustrated steps yourself",
+      "steps": {
+        "title": "Go step by step",
+        "text": "Pick a step on the left; the matching part of the case file lights up.",
+        "progress": "Step {cur}/{total}",
+        "askQuestion": "Walk me through step {n} of appealing to Google: {title}",
+        "items": [
+          {
+            "title": "Identify the issue",
+            "hint": "Read Google's email",
+            "points": [
+              "Read Google's email or notice carefully.",
+              "Work out whether the profile is suspended, disabled, or a review violates policy."
+            ],
+            "note": "Each case is handled differently. For a suspended profile continue with steps 2 to 4; for a violating review go to step 5."
+          },
+          {
+            "title": "Fix problems before appealing",
+            "hint": "Name, address, categories",
+            "points": [
+              "Check name, address and categories against Google's guidelines.",
+              "Correct everything that is off before you appeal."
+            ],
+            "ok": "Fix everything first, then appeal",
+            "bad": "Appeal right away without fixing anything"
+          },
+          {
+            "title": "Prepare evidence",
+            "hint": "Photos and documents",
+            "points": [
+              "Photos of the sign and storefront, business license.",
+              "Utility bill or lease showing the address, photos of the interior."
+            ],
+            "ok": "Documents whose address matches the profile",
+            "bad": "Photos from the internet, documents with another address"
+          },
+          {
+            "title": "Submit the profile appeal",
+            "hint": "Send it only once",
+            "points": [
+              "Open the appeals tool from the Fix suspended or disabled profiles page.",
+              "Upload your evidence and submit. Send it once, then wait for the email reply."
+            ],
+            "ok": "Send once and wait for the email reply",
+            "bad": "Send several duplicate appeals"
+          },
+          {
+            "title": "For violating reviews",
+            "hint": "Report the review",
+            "points": [
+              "Report the review from your profile: ⋮ › Report review.",
+              "Track and appeal the outcome in Google's reviews management tool."
+            ],
+            "ok": "Only report reviews that violate policy",
+            "bad": "Report a review just because it is negative"
+          }
+        ]
+      },
+      "preview": {
+        "label": "Appeal case file (illustration)",
+        "noticeTitle": "Email from Google (illustration)",
+        "noticeText": "The profile Moc Lam Coffee & Bakery has been suspended.",
+        "checked": [
+          "Name: checked",
+          "Address: checked",
+          "Categories: checked"
+        ],
+        "evidenceTitle": "Evidence to prepare",
+        "evidence": [
+          "Photos of the sign and storefront",
+          "Business license",
+          "Utility bill or lease",
+          "Photos of the interior"
+        ],
+        "sent": "Appeal sent: once",
+        "waiting": "Waiting for email reply",
+        "badReview": "Review that violates policy",
+        "report": "Report review"
+      },
+      "mistakes": {
+        "title": "3 mistakes that slow down an appeal",
+        "text": "Appealing the right way from the start helps Google review it faster.",
+        "items": [
+          {
+            "title": "Appealing before fixing problems",
+            "bad": "Appeal as soon as the email arrives",
+            "ok": "Check and fix name, address and categories first",
+            "text": "Correct everything against Google's guidelines before you send."
+          },
+          {
+            "title": "Sending duplicate appeals",
+            "bad": "Send the appeal again every day",
+            "ok": "Send once and wait for the email reply",
+            "text": "Duplicate appeals can slow down the review."
+          },
+          {
+            "title": "Reporting a review for being negative",
+            "bad": "Report every negative review",
+            "ok": "Reply politely, only report violations",
+            "text": "Google doesn't remove reviews for being negative, only for violating policy."
+          }
+        ],
+        "ask": "Ask AI: what does Google's email mean?",
+        "askQuestion": "Explain this email from Google about my shop's profile and tell me what to do: "
+      },
+      "appendix": {
+        "refs": {
+          "suspended": "Step 4",
+          "reviews": "Step 5",
+          "guidelines": "Step 2"
+        }
+      },
+      "next": {
+        "kicker": "AFTER YOUR APPEAL",
+        "title": "What to do next",
+        "items": {
+          "google-policies": {
+            "title": "Google policies & updates",
+            "text": "For checking that your profile and review invitations follow the rules."
+          },
+          "get-owner-access": {
+            "title": "How to get owner access",
+            "text": "For when the profile exists but your shop can't manage it yet."
+          },
+          "change-address": {
+            "title": "Change your address",
+            "text": "For when your shop moves or the pin is in the wrong place."
+          }
+        }
+      }
+    },
+    "policyGuide": {
+      "title": "Google's rules for profiles and reviews",
+      "intro": "The rules that matter most. Violations can get reviews removed or your profile suspended.",
+      "ai": {
+        "placeholder": "What do you want to check about Google's policies?",
+        "chips": [
+          "Can I offer gifts for reviews?",
+          "Is it OK if staff review the shop?",
+          "How should I reply to a bad review?",
+          "Can I add the area to my shop's name?"
+        ]
+      },
+      "toSteps": "Or go through the 7 rules with examples",
+      "steps": {
+        "title": "7 rules to remember",
+        "text": "Pick a rule; the related part of the sample profile lights up.",
+        "progress": "Step {cur}/{total}",
+        "askQuestion": "Explain this Google rule in detail, with examples: {title}",
+        "items": [
+          {
+            "title": "Your real business name",
+            "hint": "As on your sign",
+            "points": [
+              "Use the name on your sign and documents.",
+              "Don't add keywords, areas, promotions or phone numbers to the name."
+            ],
+            "ok": "Moc Lam Coffee & Bakery",
+            "bad": "Moc Lam Coffee District 1 20% off 0909 xxx"
+          },
+          {
+            "title": "Accurate address and categories",
+            "hint": "Where you meet customers",
+            "points": [
+              "Only list an address where customers can meet you during opening hours.",
+              "Use as few categories as needed to describe the business."
+            ],
+            "ok": "The shop's address, 1 or 2 correct categories",
+            "bad": "A warehouse address, as many categories as possible"
+          },
+          {
+            "title": "No fake reviews",
+            "hint": "Real customers only",
+            "points": [
+              "Don't buy, sell or swap reviews.",
+              "Don't review your own shop or ask staff or family to do it."
+            ],
+            "ok": "Reviews from real customers who visited",
+            "bad": "Buy reviews, ask staff for reviews"
+          },
+          {
+            "title": "No gifts for reviews",
+            "hint": "No strings attached",
+            "points": [
+              "Don't offer gifts, discounts or perks in exchange for reviews.",
+              "Don't ask customers to edit or remove negative reviews."
+            ],
+            "ok": "Invite reviews without gifts or conditions",
+            "bad": "10% off for customers who leave 5 stars"
+          },
+          {
+            "title": "Don't pick and choose customers",
+            "hint": "Invite everyone",
+            "points": [
+              "Invite every customer the same way.",
+              "Don't ask only happy customers, and don't discourage negative reviews."
+            ],
+            "ok": "Send the same invitation to every customer",
+            "bad": "Send the link only to customers who praised you"
+          },
+          {
+            "title": "Reply professionally",
+            "hint": "Polite, no ads",
+            "points": [
+              "Reply politely and never reveal customers' personal information.",
+              "Don't advertise or add unrelated links."
+            ],
+            "ok": "Thank them politely, offer your hotline if needed",
+            "bad": "Name customers, share their phone number or add promo links"
+          },
+          {
+            "title": "Watch for updates",
+            "hint": "Every quarter",
+            "points": [
+              "Google updates its policies regularly without notice.",
+              "Re-read the policy pages about once a quarter."
+            ],
+            "note": "Set a reminder to re-read the policy pages in the appendix below once a quarter."
+          }
+        ]
+      },
+      "preview": {
+        "label": "Sample Google Maps profile (illustration)",
+        "name": "Moc Lam Coffee & Bakery",
+        "category": "Coffee shop",
+        "address": "12 Sample Street, Ho Chi Minh City",
+        "reviews": "Reviews (illustration)",
+        "customer": "Customer A",
+        "review": "Great coffee, friendly staff, quiet seating.",
+        "replyTitle": "Response from the owner:",
+        "reply": "Thank you for visiting. We hope to see you again soon.",
+        "inviteTitle": "Review invitation",
+        "invite": "The same invitation for everyone",
+        "updateTitle": "Policy updates",
+        "update": "Re-read every quarter"
+      },
+      "mistakes": {
+        "title": "3 mistakes that get reviews removed",
+        "text": "Google can remove violating reviews in bulk. Serious violations can suspend the profile.",
+        "items": [
+          {
+            "title": "Gifts in exchange for reviews",
+            "bad": "A free drink for a 5-star review",
+            "ok": "Invite every customer, no strings attached",
+            "text": "Asking for reviews is allowed, as long as there are no gifts or conditions."
+          },
+          {
+            "title": "Inviting only happy customers",
+            "bad": "Send the link only to customers who praised you",
+            "ok": "Send the same invitation to every customer",
+            "text": "Don't pick and choose customers or discourage negative reviews."
+          },
+          {
+            "title": "Asking friends and family",
+            "bad": "Staff or family review the shop",
+            "ok": "Only real customers who visited",
+            "text": "This is a conflict of interest; the reviews can be removed."
+          }
+        ],
+        "ask": "Ask AI: does the way I invite reviews follow the rules?",
+        "askQuestion": "Does the way my shop invites reviews follow Google's rules? What we do now: "
+      },
+      "appendix": {
+        "refs": {
+          "guidelines": "Rules 1, 2",
+          "ugc": "Rules 3 to 6",
+          "edit": "Rules 1, 2"
+        }
+      },
+      "next": {
+        "kicker": "PROFILE WITHIN THE RULES?",
+        "title": "What to do next",
+        "items": {
+          "review-calculator": {
+            "title": "Review calculator",
+            "text": "For estimating how many more reviews you need to reach your target rating."
+          },
+          "tracking-link": {
+            "title": "Tracking links",
+            "text": "For measuring visitors from Google Maps and creating review invite links."
+          },
+          "appeal": {
+            "title": "How to appeal to Google",
+            "text": "For when your profile is suspended or a violating review hasn't been removed."
           }
         }
       }

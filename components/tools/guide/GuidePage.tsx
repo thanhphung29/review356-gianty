@@ -28,8 +28,8 @@ type Guide = {
   pinsMistake?: number;
 };
 
-/** Tool pages that use this layout (designs "Tao tai khoan GBP", "Lay quyen chu so huu", "Schema LocalBusiness", "Ma nhung ban do", "Link do khach", "Tinh so danh gia"). */
-export const GUIDES: Partial<Record<ToolSlug, Guide>> = {
+/** Content and layout options of each tool page. */
+const GUIDES: Record<ToolSlug, Guide> = {
   'create-business-profile': {
     ns: 'gbp',
     preview: 'gbp',
@@ -45,6 +45,19 @@ export const GUIDES: Partial<Record<ToolSlug, Guide>> = {
     preview: 'calculator',
     docs: ['score', 'ranking', 'ugc'],
     next: ['tracking-link', 'google-policies', 'local-business-schema'],
+  },
+  'change-address': { ns: 'address', preview: 'address', docs: ['edit', 'verify'], next: ['map-embed', 'local-business-schema', 'appeal'] },
+  appeal: {
+    ns: 'appealGuide',
+    preview: 'appeal',
+    docs: ['suspended', 'reviews', 'guidelines'],
+    next: ['google-policies', 'get-owner-access', 'change-address'],
+  },
+  'google-policies': {
+    ns: 'policyGuide',
+    preview: 'policy',
+    docs: ['guidelines', 'ugc', 'edit'],
+    next: ['review-calculator', 'tracking-link', 'appeal'],
   },
   'get-owner-access': { ns: 'owner', preview: 'owner', docs: ['request', 'add'], next: ['tracking-link', 'google-policies', 'review-calculator'] },
 };
@@ -92,7 +105,7 @@ const Pin = ({ color }: { color: string }) => <FontAwesomeIcon icon={faLocationD
  * official docs, CTA, next steps and all tools by profile journey.
  */
 export default async function GuidePage({ slug, hl }: { slug: ToolSlug; hl: string }) {
-  const guide = GUIDES[slug]!;
+  const guide = GUIDES[slug];
   const ns = `tools.${guide.ns}`;
   const t = await getTranslations('tools');
   const s = await getTranslations('tools.guide');
@@ -112,10 +125,13 @@ export default async function GuidePage({ slug, hl }: { slug: ToolSlug; hl: stri
             <span aria-hidden="true"> / </span>
             <span aria-current="page">{t(`items.${slug}.title`)}</span>
           </nav>
-          <h1 className="tw:text-[clamp(30px,4vw,42px)] tw:leading-[1.2] tw:font-bold tw:tracking-[-0.02em] tw:text-[#101828]" style={{ margin: 0 }}>
+          <h1
+            className="tw:text-balance tw:text-[clamp(30px,4vw,42px)] tw:leading-[1.2] tw:font-bold tw:tracking-[-0.02em] tw:text-[#101828]"
+            style={{ margin: 0 }}
+          >
             {g('title')}
           </h1>
-          <p className="tw:m-0 tw:max-w-[640px] tw:text-[17px] tw:leading-[1.6] tw:text-[#475467]">{g('intro')}</p>
+          <p className="tw:text-balance tw:m-0 tw:max-w-[640px] tw:text-[17px] tw:leading-[1.6] tw:text-[#475467]">{g('intro')}</p>
           <AiAssistantCard ns={ns} location={`${guide.ns}_hero`} />
           <a href="#steps" className="tw:group tw:flex tw:items-center tw:gap-2 tw:px-1 tw:py-2.5 tw:text-[15px] tw:font-semibold">
             <span className="tw:text-[#0d4640] tw:group-hover:text-[#145b53] tw:group-hover:underline tw:underline-offset-4">{g('toSteps')}</span>
@@ -237,7 +253,7 @@ export default async function GuidePage({ slug, hl }: { slug: ToolSlug; hl: stri
             <h2 className={`${H2} tw:text-[24px] tw:text-white tw:md:text-[28px]`}>{s('cta.title')}</h2>
             <p className="tw:m-0 tw:text-[16px] tw:leading-[1.6] tw:text-[#cfe3dc]">{s('cta.text')}</p>
           </div>
-          <ToolsCtaButton />
+          <ToolsCtaButton location={`tools_${guide.ns}`} />
         </div>
       </section>
 
