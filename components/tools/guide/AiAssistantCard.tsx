@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { askAi, ChatIcon } from './ask-ai';
 
-/** Hero question box: type a question (or pick a suggestion) → it is copied and the Koriva chat opens. */
+/** Hero question box: type a question (or pick a suggestion) → the Koriva chat opens and answers it. */
 export default function AiAssistantCard({ ns, location }: { ns: string; location: string }) {
   const t = useTranslations('tools.guide.ai');
   const tp = useTranslations(`${ns}.ai`);

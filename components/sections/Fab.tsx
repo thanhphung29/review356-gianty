@@ -21,7 +21,7 @@ const KORIVA = {
 declare global {
   interface Window {
     korivaSettings?: { locale: string };
-    Koriva?: { setLocale: (locale: string) => void };
+    Koriva?: { setLocale: (locale: string) => void; ask?: (text: string, options?: { send?: boolean }) => void };
   }
 }
 

@@ -6,35 +6,17 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCircleInfo } from '@fortawesome/free-solid-svg-icons';
 import { track } from '@/lib/analytics';
 
-type Koriva = { open?: () => void };
-type AskResult = 'copied' | 'opened' | 'unavailable';
-const EVENT = 'r365:ask-ai';
-
-async function copy(text: string) {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    return false;
-  }
-}
+const UNAVAILABLE_EVENT = 'r365:ask-ai-unavailable';
 
 /**
- * "Ask AI" = the site's Koriva chat (bottom-right, loaded by <Fab>). Koriva's public API can only open the
- * panel (no way to pre-fill a message), so the question is copied to the clipboard and the user pastes it.
- * The outcome is broadcast to <AskAiToast>.
+ * "Ask AI" = the site's Koriva chat (bottom-right, loaded by <Fab>): opens it and sends the question.
+ * `send: false` only fills the chat input, for the visitor to finish; an empty question just opens the chat.
+ * If the widget hasn't loaded, <AskAiToast> says so.
  */
-export async function askAi(question: string, location: string) {
-  const q = question.trim();
-  const copied = q ? await copy(q) : false;
-  const koriva = (window as unknown as { Koriva?: Koriva }).Koriva;
-  let result: AskResult = 'unavailable';
-  if (koriva?.open) {
-    koriva.open();
-    result = copied ? 'copied' : 'opened';
-  }
+export function askAi(question: string, location: string, { send = true }: { send?: boolean } = {}) {
   track('ask_ai_click', { ask_location: location });
-  window.dispatchEvent(new CustomEvent<AskResult>(EVENT, { detail: result }));
+  if (window.Koriva?.ask) window.Koriva.ask(question, { send });
+  else window.dispatchEvent(new Event(UNAVAILABLE_EVENT));
 }
 
 /** Legacy `button{font:inherit}` is unlayered and beats Tailwind font utilities → set the font inline. */
@@ -60,7 +42,7 @@ export function ChatIcon({ size = 16 }: { size?: number }) {
   );
 }
 
-/** Button/link-looking trigger that asks the AI a fixed question. */
+/** Button/link-looking trigger that asks the AI a fixed question. One ending in a colon is left for the visitor to complete. */
 export function AskAiButton({
   question,
   location,
@@ -75,21 +57,26 @@ export function AskAiButton({
   children: ReactNode;
 }) {
   return (
-    <button type="button" onClick={() => askAi(question, location)} className={`tw:cursor-pointer ${className ?? ''}`} style={{ ...BUTTON_FONT, ...style }}>
+    <button
+      type="button"
+      onClick={() => askAi(question, location, { send: !/[:：]\s*$/.test(question) })}
+      className={`tw:cursor-pointer ${className ?? ''}`}
+      style={{ ...BUTTON_FONT, ...style }}
+    >
       {children}
     </button>
   );
 }
 
-/** Small status message after an "ask AI" click (polite live region, auto-hides). */
+/** Small message when the chat isn't available (polite live region, auto-hides). */
 export function AskAiToast() {
   const t = useTranslations('tools.guide.ai');
-  const [msg, setMsg] = useState<{ key: AskResult; id: number } | null>(null);
+  const [msg, setMsg] = useState<{ id: number } | null>(null);
 
   useEffect(() => {
-    const on = (e: Event) => setMsg({ key: (e as CustomEvent<AskResult>).detail, id: Date.now() });
-    window.addEventListener(EVENT, on);
-    return () => window.removeEventListener(EVENT, on);
+    const on = () => setMsg({ id: Date.now() });
+    window.addEventListener(UNAVAILABLE_EVENT, on);
+    return () => window.removeEventListener(UNAVAILABLE_EVENT, on);
   }, []);
 
   useEffect(() => {
@@ -103,12 +90,10 @@ export function AskAiToast() {
       {msg && (
         <div
           key={msg.id}
-          className={`tw:flex tw:max-w-[520px] tw:items-start tw:gap-2.5 tw:rounded-2xl tw:px-4 tw:py-3 tw:text-[14px] tw:leading-snug tw:shadow-[0_12px_32px_rgba(16,24,40,.18)] tw:transition-[opacity,translate] tw:starting:translate-y-2 tw:starting:opacity-0 ${
-            msg.key === 'unavailable' ? 'tw:bg-[#fef3f2] tw:text-[#b42318]' : 'tw:bg-[#0d4640] tw:text-white'
-          }`}
+          className="tw:flex tw:max-w-[520px] tw:items-start tw:gap-2.5 tw:rounded-2xl tw:px-4 tw:py-3 tw:text-[14px] tw:leading-snug tw:shadow-[0_12px_32px_rgba(16,24,40,.18)] tw:transition-[opacity,translate] tw:starting:translate-y-2 tw:starting:opacity-0 tw:bg-[#fef3f2] tw:text-[#b42318]"
         >
           <FontAwesomeIcon icon={faCircleInfo} className="tw:mt-0.5 tw:shrink-0" aria-hidden="true" />
-          {t(msg.key)}
+          {t('unavailable')}
         </div>
       )}
     </div>
