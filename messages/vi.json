@@ -496,57 +496,12 @@
     },
     "open": "Xem chi tiết",
     "breadcrumb": "Công cụ",
-    "back": "Tất cả công cụ",
-    "toolTitle": "Dùng công cụ",
-    "stepsTitle": "Các bước thực hiện",
-    "tipsTitle": "Lưu ý",
-    "linksTitle": "Tài liệu chính thức của Google",
-    "moreTitle": "Công cụ khác",
-    "cta": {
-      "title": "Muốn Review365 làm giúp?",
-      "text": "GIANTY chẩn đoán hồ sơ Google Maps của cửa hàng miễn phí và gợi ý việc cần làm trước."
-    },
     "copy": "Sao chép",
     "copied": "Đã sao chép!",
     "items": {
       "create-business-profile": {
         "title": "Tạo tài khoản Google Business Profile",
         "summary": "Đăng ký hồ sơ doanh nghiệp để cửa hàng xuất hiện trên Google Maps và Google Tìm kiếm.",
-        "steps": [
-          {
-            "title": "Chuẩn bị thông tin",
-            "text": "Một tài khoản Gmail của cửa hàng (không dùng Gmail cá nhân của nhân viên), tên cửa hàng đúng như biển hiệu, địa chỉ, số điện thoại, giờ mở cửa và vài ảnh thật của cửa hàng."
-          },
-          {
-            "title": "Bắt đầu tạo hồ sơ",
-            "text": "Truy cập business.google.com/add, đăng nhập Gmail và nhập tên cửa hàng. Nếu Google gợi ý một hồ sơ đã có sẵn, hãy chọn hồ sơ đó để xác nhận quyền sở hữu thay vì tạo hồ sơ mới."
-          },
-          {
-            "title": "Chọn danh mục chính",
-            "text": "Chọn danh mục mô tả đúng nhất việc kinh doanh, càng cụ thể càng tốt (ví dụ “Nhà hàng Nhật Bản” thay vì “Nhà hàng”)."
-          },
-          {
-            "title": "Nhập địa chỉ và ghim vị trí",
-            "text": "Nhập địa chỉ nơi khách đến trực tiếp và kéo ghim đúng vị trí cửa ra vào. Nếu chỉ phục vụ tận nơi, hãy khai báo khu vực phục vụ và ẩn địa chỉ."
-          },
-          {
-            "title": "Thêm cách liên hệ",
-            "text": "Thêm số điện thoại và website (nếu có) của chính cửa hàng."
-          },
-          {
-            "title": "Xác minh hồ sơ",
-            "text": "Google chọn cách xác minh tùy loại hình: điện thoại/SMS, email, quay video trực tiếp hoặc thư bưu thiếp. Thời gian xét duyệt có thể đến 5 ngày làm việc."
-          },
-          {
-            "title": "Hoàn thiện hồ sơ",
-            "text": "Sau khi xác minh, bổ sung giờ mở cửa, ảnh, mô tả, dịch vụ hoặc menu. Hồ sơ càng đầy đủ càng dễ được khách chọn."
-          }
-        ],
-        "tips": [
-          "Không chèn từ khóa, khuyến mãi hay địa chỉ vào tên cửa hàng — đây là lỗi hay khiến hồ sơ bị tạm ngưng.",
-          "Mỗi địa điểm thực tế chỉ có một hồ sơ. Không tạo hồ sơ trùng.",
-          "Dùng Gmail chung của cửa hàng làm chủ sở hữu để không mất quyền khi nhân viên nghỉ việc."
-        ],
         "links": {
           "add": "Thêm hoặc xác nhận Hồ sơ doanh nghiệp",
           "verify": "Xác minh doanh nghiệp trên Google",
@@ -556,40 +511,6 @@
       "google-policies": {
         "title": "Chính sách Google & cập nhật",
         "summary": "Những quy định quan trọng nhất về thông tin hồ sơ và đánh giá. Vi phạm có thể khiến đánh giá bị xóa hoặc hồ sơ bị tạm ngưng.",
-        "steps": [
-          {
-            "title": "Tên cửa hàng thật",
-            "text": "Dùng đúng tên trên biển hiệu, giấy tờ. Không thêm từ khóa, khu vực, khuyến mãi hay số điện thoại vào tên."
-          },
-          {
-            "title": "Địa chỉ và danh mục chính xác",
-            "text": "Chỉ khai báo địa chỉ nơi có thể gặp khách trong giờ mở cửa. Chọn ít danh mục nhất đủ mô tả việc kinh doanh."
-          },
-          {
-            "title": "Không tạo đánh giá giả",
-            "text": "Không mua, bán hay đổi chéo đánh giá; không tự đánh giá hoặc để nhân viên, người nhà đánh giá cửa hàng mình (xung đột lợi ích)."
-          },
-          {
-            "title": "Không đổi quà lấy đánh giá",
-            "text": "Không tặng quà, giảm giá hay ưu đãi để đổi lấy đánh giá, và không yêu cầu khách sửa hoặc xóa đánh giá tiêu cực để nhận lợi ích."
-          },
-          {
-            "title": "Không chọn lọc khách để xin đánh giá",
-            "text": "Không chỉ xin đánh giá từ khách hài lòng hay ngăn khách để lại đánh giá tiêu cực. Hãy mời mọi khách như nhau."
-          },
-          {
-            "title": "Trả lời đánh giá đúng mực",
-            "text": "Trả lời lịch sự, không tiết lộ thông tin cá nhân của khách, không quảng cáo hay đưa đường link không liên quan trong câu trả lời."
-          },
-          {
-            "title": "Theo dõi cập nhật",
-            "text": "Google cập nhật chính sách thường xuyên mà không báo trước. Hãy xem lại các trang chính sách bên dưới định kỳ (khoảng mỗi quý)."
-          }
-        ],
-        "tips": [
-          "Đánh giá vi phạm có thể bị Google xóa hàng loạt; hồ sơ vi phạm nặng có thể bị tạm ngưng.",
-          "Mời khách đánh giá là được phép — miễn là mời mọi khách và không kèm điều kiện."
-        ],
         "links": {
           "guidelines": "Nguyên tắc trình bày doanh nghiệp trên Google",
           "ugc": "Nội dung bị cấm & hạn chế trên Google Maps",
@@ -599,57 +520,15 @@
       "review-calculator": {
         "title": "Tính số đánh giá để tăng điểm",
         "summary": "Cần thêm bao nhiêu đánh giá 5★ để điểm trung bình đạt mục tiêu (ví dụ từ 4.2 lên 4.5)?",
-        "steps": [
-          {
-            "title": "Nhập điểm và số đánh giá hiện tại",
-            "text": "Lấy từ hồ sơ trên Google Maps (ví dụ 4.2 ★ với 120 đánh giá)."
-          },
-          {
-            "title": "Nhập điểm mục tiêu",
-            "text": "Ví dụ 4.5. Google hiển thị điểm làm tròn 1 chữ số thập phân, nên chỉ cần trung bình đạt từ 4.45 là hiển thị 4.5."
-          },
-          {
-            "title": "Xem kết quả",
-            "text": "Công cụ tính số đánh giá mới cần có (mặc định 5★). Bạn có thể đổi số sao của đánh giá mới để xem kịch bản khác."
-          }
-        ],
-        "tips": [
-          "Điểm hiện tại trên Google đã được làm tròn, nên kết quả là con số ước tính.",
-          "Đánh giá phải đến từ khách thật. Đánh giá giả có thể bị xóa và làm hồ sơ bị phạt."
-        ],
         "links": {
-          "ugc": "Chính sách nội dung do người dùng đóng góp"
+          "ugc": "Chính sách nội dung do người dùng đóng góp",
+          "score": "Hiểu điểm đánh giá của địa điểm và doanh nghiệp",
+          "ranking": "Cách Google xác định thứ hạng địa phương"
         }
       },
       "change-address": {
         "title": "Đổi địa chỉ cửa hàng",
         "summary": "Cập nhật địa chỉ khi chuyển địa điểm hoặc chỉnh ghim sai vị trí mà vẫn giữ nguyên đánh giá.",
-        "steps": [
-          {
-            "title": "Không tạo hồ sơ mới",
-            "text": "Khi cửa hàng chuyển địa điểm, hãy sửa địa chỉ trong hồ sơ hiện có để giữ lại đánh giá và lịch sử."
-          },
-          {
-            "title": "Mở phần chỉnh sửa hồ sơ",
-            "text": "Đăng nhập Gmail quản lý, tìm tên cửa hàng trên Google hoặc vào business.google.com, chọn “Chỉnh sửa hồ sơ” → “Vị trí”."
-          },
-          {
-            "title": "Nhập địa chỉ mới và đặt ghim",
-            "text": "Nhập địa chỉ mới, kéo ghim đúng cửa ra vào rồi lưu. Nếu chỉ sai vị trí ghim, chỉ cần chỉnh ghim."
-          },
-          {
-            "title": "Chờ Google xét duyệt",
-            "text": "Thay đổi được xem xét trước khi hiển thị; Google có thể yêu cầu xác minh lại hồ sơ."
-          },
-          {
-            "title": "Cập nhật ở mọi nơi",
-            "text": "Đổi cùng địa chỉ trên website, Facebook, Zalo… để tên, địa chỉ, số điện thoại thống nhất ở mọi nơi."
-          }
-        ],
-        "tips": [
-          "Nếu đóng cửa hẳn, hãy đánh dấu “Đã đóng cửa vĩnh viễn” thay vì đổi sang một địa chỉ không liên quan.",
-          "Đổi địa chỉ nhiều lần trong thời gian ngắn có thể khiến hồ sơ phải xác minh lại."
-        ],
         "links": {
           "edit": "Chỉnh sửa Hồ sơ doanh nghiệp",
           "verify": "Xác minh doanh nghiệp trên Google"
@@ -658,28 +537,6 @@
       "tracking-link": {
         "title": "Link đo khách",
         "summary": "Tạo link có gắn UTM để đo lượng khách vào website từ Google Maps, và link mời khách viết đánh giá.",
-        "steps": [
-          {
-            "title": "Tạo link website có UTM",
-            "text": "Nhập địa chỉ website, công cụ thêm utm_source=google&utm_medium=organic&utm_campaign=gbp vào link."
-          },
-          {
-            "title": "Gắn link vào hồ sơ",
-            "text": "Vào “Chỉnh sửa hồ sơ” → “Liên hệ” → “Trang web”, dán link vừa tạo và lưu."
-          },
-          {
-            "title": "Xem số liệu",
-            "text": "Trong Google Analytics 4: Báo cáo → Thu hút → Thu hút lưu lượng truy cập, lọc nguồn/phương tiện “google / organic” và chiến dịch “gbp”."
-          },
-          {
-            "title": "Tạo link mời viết đánh giá",
-            "text": "Nhập Place ID của cửa hàng (tra bằng công cụ Place ID Finder của Google) để có link mở thẳng khung viết đánh giá — dùng cho mã QR, tin nhắn cảm ơn."
-          }
-        ],
-        "tips": [
-          "Trong hồ sơ, Google cũng có nút chia sẻ biểu mẫu xin đánh giá — kết quả tương tự.",
-          "Gửi link mời đánh giá cho mọi khách, không chỉ khách hài lòng."
-        ],
         "links": {
           "utm": "Campaign URL Builder (Google)",
           "placeId": "Place ID là gì & cách tra"
@@ -688,28 +545,6 @@
       "local-business-schema": {
         "title": "Schema LocalBusiness",
         "summary": "Tạo đoạn mã dữ liệu có cấu trúc (JSON-LD) để Google hiểu đúng tên, địa chỉ, giờ mở cửa trên website của cửa hàng.",
-        "steps": [
-          {
-            "title": "Điền thông tin",
-            "text": "Chọn loại hình và điền thông tin giống hệt trên hồ sơ Google (tên, địa chỉ, số điện thoại, giờ mở cửa)."
-          },
-          {
-            "title": "Sao chép mã",
-            "text": "Bấm “Sao chép” để lấy toàn bộ thẻ <script type=\"application/ld+json\">."
-          },
-          {
-            "title": "Dán vào website",
-            "text": "Dán vào phần <head> của trang chủ hoặc trang liên hệ. Với WordPress có thể dùng plugin chèn mã header."
-          },
-          {
-            "title": "Kiểm tra",
-            "text": "Dùng công cụ Kiểm tra kết quả nhiều định dạng (Rich Results Test) của Google để chắc chắn mã hợp lệ."
-          }
-        ],
-        "tips": [
-          "Thông tin trong Schema phải khớp với hồ sơ Google và nội dung hiển thị trên trang.",
-          "Mỗi chi nhánh nên có trang riêng với Schema riêng."
-        ],
         "links": {
           "docs": "Dữ liệu có cấu trúc LocalBusiness (Google Search Central)"
         }
@@ -717,24 +552,6 @@
       "map-embed": {
         "title": "Mã nhúng bản đồ cho website",
         "summary": "Tạo mã iframe hiển thị bản đồ Google Maps của cửa hàng trên website, có xem trước.",
-        "steps": [
-          {
-            "title": "Nhập tên và địa chỉ",
-            "text": "Nhập tên cửa hàng kèm địa chỉ giống trên Google Maps để bản đồ trỏ đúng địa điểm."
-          },
-          {
-            "title": "Chọn kích thước và mức thu phóng",
-            "text": "Xem trước ngay bên dưới, chỉnh đến khi vừa ý."
-          },
-          {
-            "title": "Sao chép và dán",
-            "text": "Dán mã iframe vào trang liên hệ hoặc chân trang website (với WordPress dùng khối HTML tùy chỉnh)."
-          }
-        ],
-        "tips": [
-          "Cách chính thức khác: mở Google Maps → Chia sẻ → Nhúng bản đồ → Sao chép HTML.",
-          "Cần tùy biến nâng cao (chỉ đường, Street View) thì dùng Maps Embed API của Google."
-        ],
         "links": {
           "embedApi": "Maps Embed API (Google)"
         }
@@ -742,32 +559,6 @@
       "appeal": {
         "title": "Cách kháng nghị lên Google",
         "summary": "Khi hồ sơ bị tạm ngưng/vô hiệu hóa hoặc đánh giá vi phạm chưa được gỡ.",
-        "steps": [
-          {
-            "title": "Xác định vấn đề",
-            "text": "Đọc kỹ email/thông báo của Google: hồ sơ bị tạm ngưng, bị vô hiệu hóa, hay một đánh giá vi phạm chính sách."
-          },
-          {
-            "title": "Sửa lỗi trước khi kháng nghị",
-            "text": "Rà lại tên, địa chỉ, danh mục theo Nguyên tắc của Google và sửa mọi điểm chưa đúng."
-          },
-          {
-            "title": "Chuẩn bị bằng chứng",
-            "text": "Ảnh biển hiệu và mặt tiền, giấy phép kinh doanh, hóa đơn điện/nước hoặc hợp đồng thuê có địa chỉ, ảnh bên trong cửa hàng."
-          },
-          {
-            "title": "Gửi kháng nghị hồ sơ",
-            "text": "Làm theo trang “Fix suspended or disabled profiles” để mở công cụ kháng nghị, tải bằng chứng lên và gửi. Chỉ gửi một lần rồi chờ email phản hồi."
-          },
-          {
-            "title": "Với đánh giá vi phạm",
-            "text": "Báo cáo đánh giá trong hồ sơ (⋮ → Báo cáo đánh giá), rồi theo dõi và kháng nghị kết quả trong Công cụ quản lý đánh giá của Google."
-          }
-        ],
-        "tips": [
-          "Google không gỡ đánh giá chỉ vì chê — chỉ gỡ đánh giá vi phạm chính sách. Với đánh giá tiêu cực thật, hãy trả lời lịch sự.",
-          "Gửi nhiều kháng nghị trùng lặp có thể làm chậm việc xét duyệt."
-        ],
         "links": {
           "suspended": "Khắc phục hồ sơ bị tạm ngưng hoặc vô hiệu hóa",
           "reviews": "Công cụ quản lý đánh giá",
@@ -777,32 +568,6 @@
       "get-owner-access": {
         "title": "Cách lấy quyền chủ sở hữu (owner)",
         "summary": "Lấy lại quyền quản lý hồ sơ đang do nhân viên cũ, agency hoặc người khác nắm giữ.",
-        "steps": [
-          {
-            "title": "Hồ sơ chưa ai xác minh",
-            "text": "Tìm cửa hàng trên Google Maps, chọn “Xác nhận quyền sở hữu doanh nghiệp này” rồi xác minh như khi tạo hồ sơ mới."
-          },
-          {
-            "title": "Biết người đang giữ quyền",
-            "text": "Nhờ họ vào hồ sơ → menu ⋮ → Cài đặt hồ sơ → Người và quyền truy cập → Thêm Gmail của bạn với vai trò Chủ sở hữu."
-          },
-          {
-            "title": "Không liên lạc được người giữ quyền",
-            "text": "Gửi “Yêu cầu quyền sở hữu” từ hồ sơ trên Google. Chủ sở hữu hiện tại nhận email và có 3 ngày để phản hồi."
-          },
-          {
-            "title": "Khi không được phản hồi",
-            "text": "Nếu yêu cầu không được trả lời, Google có thể cho bạn tự xác nhận quyền sở hữu — làm theo hướng dẫn trong email Google gửi."
-          },
-          {
-            "title": "Chuyển chủ sở hữu chính",
-            "text": "Khi đã là chủ sở hữu đủ lâu, chuyển vai trò “Chủ sở hữu chính” về Gmail của cửa hàng."
-          }
-        ],
-        "tips": [
-          "Luôn để ít nhất 2 Gmail của cửa hàng làm chủ sở hữu; agency chỉ nên có quyền Quản lý.",
-          "Khi nhân viên nghỉ việc, gỡ quyền của họ khỏi hồ sơ ngay."
-        ],
         "links": {
           "request": "Yêu cầu quyền sở hữu Hồ sơ doanh nghiệp",
           "add": "Thêm hoặc xác nhận Hồ sơ doanh nghiệp"
@@ -810,17 +575,64 @@
       }
     },
     "calculator": {
-      "resultLabel": "Kết quả",
-      "current": "Điểm hiện tại",
-      "count": "Số đánh giá hiện tại",
-      "target": "Điểm mục tiêu",
-      "newStars": "Số sao của đánh giá mới",
-      "displayed": "Tính theo điểm hiển thị trên Google (làm tròn 1 chữ số)",
-      "result": "Cần thêm khoảng <hl><num>{n}</num> đánh giá {stars}★</hl>",
-      "already": "Điểm hiện tại đã đạt mục tiêu 🎉",
-      "impossible": "Không thể đạt {target} bằng đánh giá {stars}★ — hãy chọn số sao cao hơn mục tiêu.",
-      "invalid": "Nhập điểm từ 1 đến 5 và số đánh giá lớn hơn 0.",
-      "after": "Sau đó: {total} đánh giá, trung bình {avg}"
+      "now": "Hiện tại trên Google Maps",
+      "goal": "Mục tiêu",
+      "rating": "Điểm",
+      "ratingHint": "Từ 1.0 đến 5.0",
+      "count": "Số đánh giá",
+      "countHint": "Số nguyên",
+      "min": {
+        "empty": "Nhập điểm mục tiêu để biết mức tối thiểu",
+        "ok": "Tối thiểu {min} đánh giá cho điểm {target}",
+        "below": "Tối thiểu {min} đánh giá, đang tính theo mức này",
+        "unreachable": "Không đạt được với tỷ lệ sao này",
+        "badSum": "Cần tỷ lệ sao đủ 100% để tính"
+      },
+      "mix": {
+        "title": "Tỷ lệ sao dự kiến",
+        "suggested": "Đề xuất:",
+        "custom": "Tự chỉnh:",
+        "edit": "Chỉnh",
+        "collapse": "Thu gọn",
+        "help": "Nhập tỷ lệ sao theo thực tế cửa hàng, tổng 100%. Kết quả tính lại ngay.",
+        "aria": "Tỷ lệ đánh giá {stars} sao (%)",
+        "sum": "Tổng: {sum}%",
+        "reset": "Dùng lại tỷ lệ đề xuất",
+        "note": "Tỷ lệ chỉ dùng để ước tính. Hãy mời mọi khách như nhau, không chọn lọc khách."
+      },
+      "autoNote": "Số đánh giá mục tiêu tự điền mức tối thiểu ngay khi Anh/Chị nhập điểm mục tiêu. Có thể nhập cao hơn, không thể thấp hơn.",
+      "result": {
+        "label": "Để đạt mục tiêu",
+        "need": "<pre>Cần thêm khoảng</pre><num>{n}</num><post>đánh giá mới</post>",
+        "mixSuggested": "Tỷ lệ sao đề xuất",
+        "mixCustom": "Tỷ lệ sao Anh/Chị chỉnh",
+        "before": "Hiện tại",
+        "after": "Sau khi đạt",
+        "reviews": "{n} đánh giá",
+        "afterText": "{n} đánh giá · trung bình {avg}"
+      },
+      "badge": {
+        "invalid": "Chưa đủ dữ liệu",
+        "badSum": "Tổng chưa đúng 100%",
+        "unreachable": "Chưa đạt với tỷ lệ này",
+        "done": "Đã đạt",
+        "custom": "Theo tỷ lệ Anh/Chị chỉnh",
+        "hard": "Đề xuất · khó đạt",
+        "easy": "Đề xuất dễ đạt nhất"
+      },
+      "explain": {
+        "invalid": "Nhập điểm và số đánh giá hợp lệ để xem kết quả.",
+        "badSum": "Tổng tỷ lệ sao phải bằng 100% (hiện tại {sum}%).",
+        "five": "Điểm 5.0 cần trung bình từ 4.95, gần như chỉ đạt khi mọi đánh giá đều 5★. Nên đặt mục tiêu 4.8 hoặc 4.9.",
+        "unreachable": "Với tỷ lệ sao này, trung bình mỗi đánh giá mới là {avg} sao, chưa vượt mức {needed} cần để hiển thị {target} sao. Hãy tăng tỷ lệ 5★ hoặc dùng lại tỷ lệ đề xuất.",
+        "drops": "Cửa hàng đang đạt mục tiêu, nhưng thêm {n} đánh giá mới với trung bình {avg} sao sẽ kéo điểm xuống dưới {target}. Hãy tăng tỷ lệ 5★ hoặc dùng lại tỷ lệ đề xuất.",
+        "done": "Cửa hàng đã đạt mục tiêu đặt ra.",
+        "custom": "Kết quả tính theo tỷ lệ sao Anh/Chị đã chỉnh.",
+        "extra": "Vì Anh/Chị đặt nhiều đánh giá hơn mức tối thiểu, hệ thống hạ yêu cầu tỷ lệ 5★ xuống mức thấp nhất có thể.",
+        "easy": "Hệ thống chọn tỷ lệ sao thấp nhất có thể mà số đánh giá cần thêm vẫn hợp lý.",
+        "hard": "Mục tiêu này cần gần như toàn bộ đánh giá mới là 5★, rất khó đạt khi mời mọi khách như nhau."
+      },
+      "method": "Cách tính theo hướng dẫn của Google: điểm đánh giá là trung bình của tất cả xếp hạng đã đăng trên Google, điểm mới có thể mất đến 2 tuần để cập nhật. Google không công bố cách làm tròn, nên đây là con số ước tính."
     },
     "tracking": {
       "website": "Địa chỉ website",
@@ -839,14 +651,7 @@
         "close": "Đóng",
         "loading": "Đang tải bản đồ…"
       },
-      "websiteCard": {
-        "title": "Link đo khách từ hồ sơ Google",
-        "desc": "Gắn vào nút “Trang web” trên hồ sơ để Google Analytics biết khách nào đến từ Google Maps."
-      },
-      "reviewCard": {
-        "title": "Link mời khách viết đánh giá",
-        "desc": "Gửi cho khách qua Zalo, tin nhắn hoặc mã QR: bấm vào là mở thẳng khung viết đánh giá."
-      }
+      "websiteExample": "https://tencuahang.vn"
     },
     "schema": {
       "type": "Loại hình",
@@ -913,8 +718,6 @@
         "label": "Câu hỏi của Anh/Chị",
         "submit": "Hỏi AI",
         "disclaimer": "Trợ lý AI hướng dẫn theo tài liệu chính thức của Google. Review365 không cam kết thứ hạng hiển thị.",
-        "copied": "Đã mở trợ lý AI và sao chép câu hỏi. Dán vào khung chat để gửi.",
-        "opened": "Đã mở trợ lý AI ở góc dưới bên phải.",
         "unavailable": "Trợ lý AI chưa sẵn sàng, vui lòng thử lại sau giây lát."
       },
       "steps": {
@@ -1438,6 +1241,642 @@
           "review-calculator": {
             "title": "Tính số đánh giá để tăng điểm",
             "text": "Dùng khi muốn ước tính cần thêm bao nhiêu đánh giá để đạt điểm mục tiêu."
+          }
+        }
+      }
+    },
+    "trackingGuide": {
+      "title": "Đo khách đến từ Google Maps",
+      "intro": "Tạo link có UTM cho nút Trang web và link mời khách viết đánh giá.",
+      "ai": {
+        "placeholder": "Anh/Chị muốn đo điều gì từ hồ sơ Google?",
+        "chips": [
+          "Làm sao biết khách đến từ Google Maps?",
+          "UTM là gì?",
+          "Lấy Place ID ở đâu?",
+          "Tạo mã QR mời đánh giá thế nào?"
+        ]
+      },
+      "toSteps": "Hoặc tự tạo link ngay bên dưới",
+      "steps": {
+        "title": "Tự tạo link",
+        "text": "Mỗi bước nhập bên trái, bên phải hiển thị minh họa tương ứng.",
+        "progress": "Bước {cur}/{total}",
+        "askQuestion": "Hướng dẫn tôi chi tiết bước {n} khi tạo link đo khách từ Google Maps: {title}",
+        "items": [
+          {
+            "title": "Tạo link website có UTM",
+            "hint": "Cho nút Trang web",
+            "text": "Nhập địa chỉ website, công cụ tự thêm utm_source=google, utm_medium=organic và utm_campaign=gbp."
+          },
+          {
+            "title": "Gắn link vào hồ sơ",
+            "hint": "Liên hệ › Trang web",
+            "text": "Vào Chỉnh sửa hồ sơ › Liên hệ › Trang web, dán link vừa tạo và lưu."
+          },
+          {
+            "title": "Xem số liệu",
+            "hint": "Google Analytics 4",
+            "text": "Trong Google Analytics 4: Báo cáo › Thu hút › Thu hút lưu lượng truy cập. Lọc nguồn / phương tiện google / organic và chiến dịch gbp."
+          },
+          {
+            "title": "Tạo link mời viết đánh giá",
+            "hint": "Cần Place ID",
+            "text": "Bấm biểu tượng định vị trong ô Place ID, gõ tên cửa hàng trên bản đồ và chọn đúng địa điểm. Sao chép Place ID, dán vào ô bên dưới bản đồ rồi bấm Dùng Place ID này."
+          }
+        ]
+      },
+      "preview": {
+        "label": "Mỗi link dùng ở đâu (minh họa)",
+        "path": [
+          "Chỉnh sửa hồ sơ",
+          "Liên hệ",
+          "Trang web"
+        ],
+        "name": "Mộc Lam Coffee & Bakery",
+        "actions": [
+          {
+            "label": "Chỉ đường"
+          },
+          {
+            "label": "Gọi"
+          },
+          {
+            "label": "Trang web",
+            "web": true
+          },
+          {
+            "label": "Lưu"
+          }
+        ],
+        "ga": {
+          "title": "Google Analytics 4 › Thu hút",
+          "source": "Nguồn / phương tiện",
+          "sessions": "Phiên",
+          "value": "[số liệu]"
+        },
+        "qr": {
+          "title": "Mã QR mời đánh giá",
+          "text": "Đặt tại quầy hoặc gửi qua Zalo cho mọi khách."
+        }
+      },
+      "mistakes": {
+        "title": "3 lỗi khi tạo link",
+        "text": "Link đúng giúp đo được khách thật từ Google Maps và mời đánh giá đúng quy định.",
+        "items": [
+          {
+            "title": "Gắn link không có UTM",
+            "bad": "https://tencuahang.vn",
+            "ok": "https://tencuahang.vn/?utm_source=google&utm_medium=organic&utm_campaign=gbp",
+            "text": "Không có UTM thì Google Analytics không tách được khách đến từ Google Maps."
+          },
+          {
+            "title": "Chỉ mời khách hài lòng",
+            "bad": "Chỉ gửi link cho khách đã khen",
+            "ok": "Gửi link cho mọi khách như nhau",
+            "text": "Gửi lời mời viết đánh giá cho mọi khách, không chỉ khách hài lòng."
+          },
+          {
+            "title": "Lấy nhầm Place ID",
+            "bad": "Place ID của địa điểm khác cùng tên",
+            "ok": "Chọn đúng địa điểm trên bản đồ rồi mới lấy",
+            "text": "Sai Place ID thì khách sẽ viết đánh giá cho cửa hàng khác."
+          }
+        ],
+        "ask": "Hỏi AI: xem số liệu từ Google Maps ở đâu?",
+        "askQuestion": "Tôi đã gắn link có UTM vào hồ sơ Google. Xem số liệu khách đến từ Google Maps ở đâu?"
+      },
+      "appendix": {
+        "refs": {
+          "utm": "Bước 1",
+          "placeId": "Bước 4"
+        }
+      },
+      "next": {
+        "kicker": "ĐÃ GẮN LINK?",
+        "title": "Nên làm tiếp",
+        "items": {
+          "review-calculator": {
+            "title": "Tính số đánh giá để tăng điểm",
+            "text": "Dùng khi muốn ước tính cần thêm bao nhiêu đánh giá để đạt điểm mục tiêu."
+          },
+          "local-business-schema": {
+            "title": "Schema LocalBusiness",
+            "text": "Dùng khi muốn Google hiểu đúng thông tin cửa hàng trên website."
+          },
+          "map-embed": {
+            "title": "Mã nhúng bản đồ cho website",
+            "text": "Dùng khi muốn gắn bản đồ của cửa hàng lên website."
+          }
+        }
+      }
+    },
+    "calcGuide": {
+      "title": "Cần thêm bao nhiêu đánh giá để tăng điểm?",
+      "intro": "Nhập điểm hiện tại và mục tiêu, hệ thống tính số đánh giá mới và tỷ lệ sao cần có.",
+      "ai": {
+        "placeholder": "Anh/Chị muốn tăng điểm từ bao nhiêu lên bao nhiêu?",
+        "chips": [
+          "Từ 4.2 lên 4.5 cần bao nhiêu đánh giá?",
+          "Vì sao điểm của tôi không tăng?",
+          "Đánh giá 4 sao có kéo điểm xuống không?",
+          "Mời khách đánh giá thế nào cho đúng quy định?"
+        ]
+      },
+      "toSteps": "Hoặc tự tính ngay bên dưới",
+      "steps": {
+        "title": "Tự tính",
+        "text": "Nhập điểm hiện tại và mục tiêu, hệ thống đề xuất số đánh giá và tỷ lệ sao dễ đạt nhất."
+      },
+      "mistakes": {
+        "title": "3 lỗi khi đặt mục tiêu điểm",
+        "text": "Mục tiêu điểm chỉ bền khi đánh giá đến từ khách thật và đúng quy định của Google.",
+        "items": [
+          {
+            "title": "Dùng đánh giá giả",
+            "bad": "Mua đánh giá để đạt mục tiêu nhanh",
+            "ok": "Mời khách thật sau khi trải nghiệm",
+            "text": "Đánh giá giả có thể bị xóa và làm hồ sơ bị phạt."
+          },
+          {
+            "title": "Xem kết quả là con số chắc chắn",
+            "bad": "Chắc chắn đạt 4.5 sau đúng số đánh giá đã tính",
+            "ok": "Hiểu đây là con số ước tính",
+            "text": "Điểm hiện tại trên Google đã được làm tròn, nên kết quả chỉ là ước tính."
+          },
+          {
+            "title": "Tặng quà đổi đánh giá 5 sao",
+            "bad": "Giảm giá cho khách đánh giá 5 sao",
+            "ok": "Mời mọi khách, không kèm điều kiện",
+            "text": "Không tặng quà, giảm giá hay ưu đãi để đổi lấy đánh giá."
+          }
+        ],
+        "ask": "Hỏi AI: làm sao mời khách đánh giá đúng quy định?",
+        "askQuestion": "Làm sao mời khách viết đánh giá trên Google Maps đúng quy định?"
+      },
+      "appendix": {
+        "refs": {
+          "score": "Cách tính điểm",
+          "ranking": "Số và điểm đánh giá",
+          "ugc": "Lỗi 01, 03"
+        }
+      },
+      "next": {
+        "kicker": "ĐÃ CÓ MỤC TIÊU?",
+        "title": "Nên làm tiếp",
+        "items": {
+          "tracking-link": {
+            "title": "Link đo khách",
+            "text": "Dùng khi muốn đo khách từ Google Maps và tạo link mời đánh giá."
+          },
+          "google-policies": {
+            "title": "Chính sách Google & cập nhật",
+            "text": "Dùng khi muốn kiểm tra hồ sơ và cách mời đánh giá có đúng quy định."
+          },
+          "local-business-schema": {
+            "title": "Schema LocalBusiness",
+            "text": "Dùng khi muốn Google hiểu đúng thông tin cửa hàng trên website."
+          }
+        }
+      }
+    },
+    "address": {
+      "title": "Đổi địa chỉ cửa hàng trên Google Maps",
+      "intro": "Cập nhật khi chuyển địa điểm hoặc ghim sai vị trí, mà vẫn giữ nguyên đánh giá.",
+      "ai": {
+        "placeholder": "Anh/Chị cần đổi địa chỉ trong trường hợp nào?",
+        "chips": [
+          "Chuyển quán sang địa chỉ mới thì làm gì?",
+          "Ghim trên bản đồ bị lệch thì sửa sao?",
+          "Đổi địa chỉ có mất đánh giá không?",
+          "Đóng cửa hẳn thì xử lý hồ sơ thế nào?"
+        ]
+      },
+      "toSteps": "Hoặc tự xem 5 bước kèm hình minh họa",
+      "steps": {
+        "title": "Tự xem từng bước",
+        "text": "Chọn một bước bên trái, phần tương ứng trên màn hình mẫu sẽ sáng lên.",
+        "progress": "Bước {cur}/{total}",
+        "askQuestion": "Hướng dẫn tôi chi tiết bước {n} khi đổi địa chỉ cửa hàng trên Google Maps: {title}",
+        "items": [
+          {
+            "title": "Không tạo hồ sơ mới",
+            "hint": "Sửa hồ sơ hiện có",
+            "points": [
+              "Khi cửa hàng chuyển địa điểm, hãy sửa địa chỉ trong hồ sơ hiện có để giữ lại đánh giá và lịch sử."
+            ],
+            "ok": "Sửa địa chỉ trong hồ sơ hiện có",
+            "bad": "Tạo hồ sơ mới ở địa chỉ mới"
+          },
+          {
+            "title": "Mở phần chỉnh sửa hồ sơ",
+            "hint": "Chỉnh sửa hồ sơ › Vị trí",
+            "points": [
+              "Đăng nhập Gmail quản lý, tìm tên cửa hàng trên Google hoặc vào business.google.com.",
+              "Chọn Chỉnh sửa hồ sơ › Vị trí."
+            ],
+            "note": "Cần đăng nhập đúng Gmail đang quản lý hồ sơ. Chưa có quyền thì xem công cụ Lấy quyền chủ sở hữu."
+          },
+          {
+            "title": "Nhập địa chỉ mới và đặt ghim",
+            "hint": "Ghim đúng cửa ra vào",
+            "points": [
+              "Nhập địa chỉ mới, kéo ghim đúng cửa ra vào rồi lưu.",
+              "Nếu chỉ sai vị trí ghim, chỉ cần chỉnh ghim."
+            ],
+            "ok": "Kéo ghim đúng cửa ra vào",
+            "bad": "Để ghim giữa tòa nhà hoặc sai đường"
+          },
+          {
+            "title": "Chờ Google xét duyệt",
+            "hint": "Có thể xác minh lại",
+            "points": [
+              "Thay đổi được xem xét trước khi hiển thị.",
+              "Google có thể yêu cầu xác minh lại hồ sơ."
+            ],
+            "note": "Trong lúc chờ, không sửa đi sửa lại địa chỉ vì có thể khiến hồ sơ phải xác minh lại."
+          },
+          {
+            "title": "Cập nhật ở mọi nơi",
+            "hint": "Website, Facebook, Zalo",
+            "points": [
+              "Đổi cùng địa chỉ trên website, Facebook, Zalo.",
+              "Tên, địa chỉ, số điện thoại thống nhất ở mọi nơi."
+            ],
+            "ok": "Cùng một địa chỉ trên mọi kênh",
+            "bad": "Website vẫn ghi địa chỉ cũ"
+          }
+        ]
+      },
+      "preview": {
+        "label": "Màn hình chỉnh sửa vị trí (minh họa)",
+        "path": [
+          "business.google.com",
+          "Mộc Lam Coffee & Bakery",
+          "Chỉnh sửa hồ sơ",
+          "Vị trí"
+        ],
+        "address": "Địa chỉ",
+        "oldAddress": "Số 5 Đường Cũ, Phường Mẫu, TP.HCM",
+        "newAddress": "Số 12 Đường Minh Họa, Phường Mẫu, TP.HCM",
+        "oldPin": "Vị trí cũ",
+        "newPin": "Cửa ra vào",
+        "keep": "Giữ nguyên đánh giá và lịch sử",
+        "review": "Đang chờ Google xét duyệt",
+        "sync": "Cập nhật cùng địa chỉ ở mọi nơi",
+        "channels": [
+          "Website",
+          "Facebook",
+          "Zalo"
+        ]
+      },
+      "mistakes": {
+        "title": "3 lỗi thường gặp khi đổi địa chỉ",
+        "text": "Đổi sai cách có thể làm mất đánh giá hoặc khiến hồ sơ phải xác minh lại.",
+        "items": [
+          {
+            "title": "Tạo hồ sơ mới khi chuyển quán",
+            "bad": "Tạo hồ sơ mới ở địa chỉ mới",
+            "ok": "Sửa địa chỉ trong hồ sơ hiện có",
+            "text": "Sửa hồ sơ hiện có để giữ lại đánh giá và lịch sử."
+          },
+          {
+            "title": "Đổi địa chỉ nhiều lần",
+            "bad": "Sửa đi sửa lại trong vài ngày",
+            "ok": "Kiểm tra kỹ rồi sửa một lần",
+            "text": "Đổi nhiều lần trong thời gian ngắn có thể khiến hồ sơ phải xác minh lại."
+          },
+          {
+            "title": "Đóng cửa nhưng đổi địa chỉ",
+            "bad": "Đổi sang một địa chỉ không liên quan",
+            "ok": "Đánh dấu Đã đóng cửa vĩnh viễn",
+            "text": "Nếu đóng cửa hẳn, đánh dấu Đã đóng cửa vĩnh viễn."
+          }
+        ],
+        "ask": "Hỏi AI: quán tôi chuyển địa điểm, cần làm gì trước?",
+        "askQuestion": "Cửa hàng của tôi chuyển sang địa điểm mới. Tôi cần làm gì trước với hồ sơ Google?"
+      },
+      "appendix": {
+        "refs": {
+          "edit": "Bước 2, 3",
+          "verify": "Bước 4"
+        }
+      },
+      "next": {
+        "kicker": "ĐÃ ĐỔI ĐỊA CHỈ?",
+        "title": "Nên làm tiếp",
+        "items": {
+          "map-embed": {
+            "title": "Mã nhúng bản đồ cho website",
+            "text": "Dùng khi muốn gắn bản đồ của cửa hàng lên website."
+          },
+          "local-business-schema": {
+            "title": "Schema LocalBusiness",
+            "text": "Dùng khi muốn Google hiểu đúng thông tin cửa hàng trên website."
+          },
+          "appeal": {
+            "title": "Cách kháng nghị lên Google",
+            "text": "Dùng khi hồ sơ bị tạm ngưng hoặc đánh giá vi phạm chưa được gỡ."
+          }
+        }
+      }
+    },
+    "appealGuide": {
+      "title": "Kháng nghị khi hồ sơ bị tạm ngưng",
+      "intro": "Dùng khi hồ sơ bị tạm ngưng, bị vô hiệu hóa hoặc đánh giá vi phạm chưa được gỡ.",
+      "ai": {
+        "placeholder": "Hồ sơ của Anh/Chị đang gặp vấn đề gì?",
+        "chips": [
+          "Hồ sơ bị tạm ngưng phải làm gì?",
+          "Cần chuẩn bị giấy tờ gì để kháng nghị?",
+          "Đánh giá chê quán có gỡ được không?",
+          "Gửi kháng nghị rồi thì chờ bao lâu?"
+        ]
+      },
+      "toSteps": "Hoặc tự xem 5 bước kèm hình minh họa",
+      "steps": {
+        "title": "Tự xem từng bước",
+        "text": "Chọn một bước bên trái, phần tương ứng trên hồ sơ vụ việc sẽ sáng lên.",
+        "progress": "Bước {cur}/{total}",
+        "askQuestion": "Hướng dẫn tôi chi tiết bước {n} khi kháng nghị lên Google: {title}",
+        "items": [
+          {
+            "title": "Xác định vấn đề",
+            "hint": "Đọc kỹ email Google",
+            "points": [
+              "Đọc kỹ email hoặc thông báo của Google.",
+              "Xác định: hồ sơ bị tạm ngưng, bị vô hiệu hóa, hay một đánh giá vi phạm chính sách."
+            ],
+            "note": "Mỗi trường hợp có cách xử lý khác nhau. Hồ sơ bị tạm ngưng làm tiếp Bước 2 đến 4, đánh giá vi phạm chuyển sang Bước 5."
+          },
+          {
+            "title": "Sửa lỗi trước khi kháng nghị",
+            "hint": "Tên, địa chỉ, danh mục",
+            "points": [
+              "Rà lại tên, địa chỉ, danh mục theo Nguyên tắc của Google.",
+              "Sửa mọi điểm chưa đúng trước khi gửi kháng nghị."
+            ],
+            "ok": "Sửa xong mọi điểm chưa đúng rồi mới kháng nghị",
+            "bad": "Gửi kháng nghị ngay khi chưa sửa lỗi"
+          },
+          {
+            "title": "Chuẩn bị bằng chứng",
+            "hint": "Ảnh và giấy tờ",
+            "points": [
+              "Ảnh biển hiệu và mặt tiền, giấy phép kinh doanh.",
+              "Hóa đơn điện, nước hoặc hợp đồng thuê có địa chỉ, ảnh bên trong cửa hàng."
+            ],
+            "ok": "Giấy tờ có địa chỉ khớp với hồ sơ",
+            "bad": "Ảnh lấy trên mạng, giấy tờ khác địa chỉ"
+          },
+          {
+            "title": "Gửi kháng nghị hồ sơ",
+            "hint": "Chỉ gửi một lần",
+            "points": [
+              "Mở công cụ kháng nghị theo trang Khắc phục hồ sơ bị tạm ngưng hoặc vô hiệu hóa.",
+              "Tải bằng chứng lên và gửi. Chỉ gửi một lần rồi chờ email phản hồi."
+            ],
+            "ok": "Gửi một lần, chờ email phản hồi",
+            "bad": "Gửi nhiều kháng nghị trùng lặp"
+          },
+          {
+            "title": "Với đánh giá vi phạm",
+            "hint": "Báo cáo đánh giá",
+            "points": [
+              "Báo cáo đánh giá trong hồ sơ: ⋮ › Báo cáo đánh giá.",
+              "Theo dõi và kháng nghị kết quả trong công cụ quản lý đánh giá của Google."
+            ],
+            "ok": "Chỉ báo cáo đánh giá vi phạm chính sách",
+            "bad": "Báo cáo đánh giá chỉ vì bị chê"
+          }
+        ]
+      },
+      "preview": {
+        "label": "Hồ sơ kháng nghị (minh họa)",
+        "noticeTitle": "Email từ Google (minh họa)",
+        "noticeText": "Hồ sơ Mộc Lam Coffee & Bakery đã bị tạm ngưng.",
+        "checked": [
+          "Tên: đã rà",
+          "Địa chỉ: đã rà",
+          "Danh mục: đã rà"
+        ],
+        "evidenceTitle": "Bằng chứng cần chuẩn bị",
+        "evidence": [
+          "Ảnh biển hiệu và mặt tiền",
+          "Giấy phép kinh doanh",
+          "Hóa đơn điện, nước hoặc hợp đồng thuê",
+          "Ảnh bên trong cửa hàng"
+        ],
+        "sent": "Đã gửi kháng nghị: 1 lần",
+        "waiting": "Chờ email phản hồi",
+        "badReview": "Đánh giá có nội dung vi phạm chính sách",
+        "report": "Báo cáo đánh giá"
+      },
+      "mistakes": {
+        "title": "3 lỗi làm chậm kháng nghị",
+        "text": "Kháng nghị đúng cách ngay từ đầu giúp Google xét duyệt nhanh hơn.",
+        "items": [
+          {
+            "title": "Kháng nghị khi chưa sửa lỗi",
+            "bad": "Gửi kháng nghị ngay khi nhận email",
+            "ok": "Rà và sửa tên, địa chỉ, danh mục trước",
+            "text": "Sửa mọi điểm chưa đúng theo Nguyên tắc của Google rồi mới gửi."
+          },
+          {
+            "title": "Gửi nhiều kháng nghị trùng",
+            "bad": "Gửi lại kháng nghị mỗi ngày",
+            "ok": "Gửi một lần, chờ email phản hồi",
+            "text": "Gửi nhiều kháng nghị trùng lặp có thể làm chậm việc xét duyệt."
+          },
+          {
+            "title": "Báo cáo đánh giá chỉ vì bị chê",
+            "bad": "Báo cáo mọi đánh giá chê quán",
+            "ok": "Trả lời lịch sự, chỉ báo cáo đánh giá vi phạm",
+            "text": "Google không gỡ đánh giá chỉ vì chê, chỉ gỡ đánh giá vi phạm chính sách."
+          }
+        ],
+        "ask": "Hỏi AI: email Google gửi tôi nghĩa là gì?",
+        "askQuestion": "Giải thích giúp tôi email này của Google về hồ sơ cửa hàng và cho biết cần làm gì: "
+      },
+      "appendix": {
+        "refs": {
+          "suspended": "Bước 4",
+          "reviews": "Bước 5",
+          "guidelines": "Bước 2"
+        }
+      },
+      "next": {
+        "kicker": "SAU KHI KHÁNG NGHỊ",
+        "title": "Nên làm tiếp",
+        "items": {
+          "google-policies": {
+            "title": "Chính sách Google & cập nhật",
+            "text": "Dùng khi muốn kiểm tra hồ sơ và cách mời đánh giá có đúng quy định."
+          },
+          "get-owner-access": {
+            "title": "Lấy quyền chủ sở hữu",
+            "text": "Dùng khi hồ sơ đã có nhưng cửa hàng chưa quản lý được."
+          },
+          "change-address": {
+            "title": "Đổi địa chỉ cửa hàng",
+            "text": "Dùng khi cửa hàng chuyển địa điểm hoặc ghim sai vị trí."
+          }
+        }
+      }
+    },
+    "policyGuide": {
+      "title": "Chính sách Google cho hồ sơ và đánh giá",
+      "intro": "Những quy định quan trọng nhất. Vi phạm có thể khiến đánh giá bị xóa hoặc hồ sơ bị tạm ngưng.",
+      "ai": {
+        "placeholder": "Anh/Chị muốn kiểm tra điều gì về chính sách Google?",
+        "chips": [
+          "Có được tặng quà để xin đánh giá không?",
+          "Nhân viên đánh giá quán có sao không?",
+          "Trả lời đánh giá xấu thế nào cho đúng?",
+          "Tên quán có được thêm khu vực không?"
+        ]
+      },
+      "toSteps": "Hoặc tự xem 7 quy định kèm ví dụ",
+      "steps": {
+        "title": "7 quy định cần nhớ",
+        "text": "Chọn một quy định, phần liên quan trên hồ sơ mẫu sẽ sáng lên.",
+        "progress": "Bước {cur}/{total}",
+        "askQuestion": "Giải thích chi tiết quy định này của Google và cho ví dụ: {title}",
+        "items": [
+          {
+            "title": "Tên cửa hàng thật",
+            "hint": "Như biển hiệu",
+            "points": [
+              "Dùng đúng tên trên biển hiệu, giấy tờ.",
+              "Không thêm từ khóa, khu vực, khuyến mãi hay số điện thoại vào tên."
+            ],
+            "ok": "Mộc Lam Coffee & Bakery",
+            "bad": "Mộc Lam Coffee Quận 1 Giảm 20% 0909 xxx"
+          },
+          {
+            "title": "Địa chỉ và danh mục chính xác",
+            "hint": "Nơi gặp khách",
+            "points": [
+              "Chỉ khai báo địa chỉ nơi có thể gặp khách trong giờ mở cửa.",
+              "Chọn ít danh mục nhất đủ mô tả việc kinh doanh."
+            ],
+            "ok": "Địa chỉ quán, 1 đến 2 danh mục đúng",
+            "bad": "Địa chỉ kho, thêm thật nhiều danh mục"
+          },
+          {
+            "title": "Không tạo đánh giá giả",
+            "hint": "Chỉ khách thật",
+            "points": [
+              "Không mua, bán hay đổi chéo đánh giá.",
+              "Không tự đánh giá hoặc nhờ nhân viên, người thân đánh giá cửa hàng."
+            ],
+            "ok": "Đánh giá từ khách thật đã trải nghiệm",
+            "bad": "Mua đánh giá, nhờ nhân viên đánh giá"
+          },
+          {
+            "title": "Không đổi quà lấy đánh giá",
+            "hint": "Không kèm điều kiện",
+            "points": [
+              "Không tặng quà, giảm giá hay ưu đãi để đổi lấy đánh giá.",
+              "Không yêu cầu khách sửa hoặc xóa đánh giá tiêu cực."
+            ],
+            "ok": "Mời đánh giá, không kèm quà hay điều kiện",
+            "bad": "Giảm 10% cho khách đánh giá 5 sao"
+          },
+          {
+            "title": "Không chọn lọc khách",
+            "hint": "Mời mọi khách",
+            "points": [
+              "Hãy mời mọi khách như nhau.",
+              "Không chỉ xin đánh giá từ khách hài lòng, không ngăn khách tiêu cực để lại đánh giá."
+            ],
+            "ok": "Gửi cùng một lời mời cho mọi khách",
+            "bad": "Chỉ gửi link cho khách đã khen"
+          },
+          {
+            "title": "Trả lời đánh giá đúng mực",
+            "hint": "Lịch sự, không quảng cáo",
+            "points": [
+              "Trả lời lịch sự, không tiết lộ thông tin cá nhân của khách.",
+              "Không quảng cáo hay chèn đường link không liên quan."
+            ],
+            "ok": "Cảm ơn lịch sự, mời liên hệ hotline nếu cần",
+            "bad": "Nêu tên, số điện thoại khách hoặc chèn link khuyến mãi"
+          },
+          {
+            "title": "Theo dõi cập nhật",
+            "hint": "Mỗi quý",
+            "points": [
+              "Google cập nhật chính sách thường xuyên mà không báo trước.",
+              "Nên xem lại các trang chính sách khoảng mỗi quý."
+            ],
+            "note": "Đặt lịch nhắc xem lại các trang chính sách trong Phụ lục bên dưới mỗi quý một lần."
+          }
+        ]
+      },
+      "preview": {
+        "label": "Hồ sơ mẫu trên Google Maps (minh họa)",
+        "name": "Mộc Lam Coffee & Bakery",
+        "category": "Quán cà phê",
+        "address": "Số 12 Đường Minh Họa, TP.HCM",
+        "reviews": "Đánh giá (minh họa)",
+        "customer": "Khách hàng A",
+        "review": "Cà phê ngon, nhân viên thân thiện, chỗ ngồi yên tĩnh.",
+        "replyTitle": "Phản hồi của chủ sở hữu:",
+        "reply": "Cảm ơn Anh/Chị đã ghé quán. Hẹn gặp lại Anh/Chị lần sau.",
+        "inviteTitle": "Mời đánh giá",
+        "invite": "Cùng một lời mời cho mọi khách",
+        "updateTitle": "Theo dõi chính sách",
+        "update": "Xem lại mỗi quý"
+      },
+      "mistakes": {
+        "title": "3 lỗi khiến đánh giá dễ bị xóa",
+        "text": "Đánh giá vi phạm có thể bị Google xóa hàng loạt. Hồ sơ vi phạm nặng có thể bị tạm ngưng.",
+        "items": [
+          {
+            "title": "Đổi quà lấy đánh giá",
+            "bad": "Tặng nước miễn phí khi đánh giá 5 sao",
+            "ok": "Mời mọi khách đánh giá, không kèm điều kiện",
+            "text": "Mời khách đánh giá là được phép, miễn không kèm quà hay điều kiện."
+          },
+          {
+            "title": "Chỉ mời khách hài lòng",
+            "bad": "Chỉ gửi link cho khách đã khen",
+            "ok": "Gửi cùng một lời mời cho mọi khách",
+            "text": "Không chọn lọc khách và không ngăn khách tiêu cực để lại đánh giá."
+          },
+          {
+            "title": "Nhờ người quen đánh giá",
+            "bad": "Nhân viên, người thân đánh giá quán",
+            "ok": "Chỉ khách thật đã trải nghiệm",
+            "text": "Đây là xung đột lợi ích, đánh giá có thể bị xóa."
+          }
+        ],
+        "ask": "Hỏi AI: cách mời đánh giá của tôi có đúng quy định không?",
+        "askQuestion": "Cách mời đánh giá này của cửa hàng tôi có đúng quy định của Google không? Cách tôi đang làm: "
+      },
+      "appendix": {
+        "refs": {
+          "guidelines": "Quy định 1, 2",
+          "ugc": "Quy định 3 đến 6",
+          "edit": "Quy định 1, 2"
+        }
+      },
+      "next": {
+        "kicker": "HỒ SƠ ĐÃ ĐÚNG QUY ĐỊNH?",
+        "title": "Nên làm tiếp",
+        "items": {
+          "review-calculator": {
+            "title": "Tính số đánh giá để tăng điểm",
+            "text": "Dùng khi muốn ước tính cần thêm bao nhiêu đánh giá để đạt điểm mục tiêu."
+          },
+          "tracking-link": {
+            "title": "Link đo khách",
+            "text": "Dùng khi muốn đo khách từ Google Maps và tạo link mời đánh giá."
+          },
+          "appeal": {
+            "title": "Cách kháng nghị lên Google",
+            "text": "Dùng khi hồ sơ bị tạm ngưng hoặc đánh giá vi phạm chưa được gỡ."
           }
         }
       }

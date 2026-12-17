@@ -9,14 +9,17 @@ import AiAssistantCard from './AiAssistantCard';
 import GuideSteps from './GuideSteps';
 import SchemaGuideSteps from './SchemaGuideSteps';
 import MapGuideSteps from './MapGuideSteps';
+import TrackingGuideSteps from './TrackingGuideSteps';
+import ReviewCalculator from '@/components/tools/ReviewCalculator';
 import type { PreviewId } from './previews';
 import { AskAiButton, AskAiToast, ChatIcon } from './ask-ai';
 
 type Guide = {
   /** page texts: tools.<ns> (shared labels live in tools.guide) */
   ns: string;
-  /** sample screen next to the steps, or 'schema' / 'map' = the tool's fields in the steps + live code */
-  preview: PreviewId | 'schema' | 'map';
+  /** sample screen next to the steps, or 'schema' / 'map' / 'tracking' = the tool's fields in the steps + live result,
+   *  or 'calculator' = the review calculator instead of steps */
+  preview: PreviewId | 'schema' | 'map' | 'tracking' | 'calculator';
   /** official docs in the appendix: keys of the tool's `links` in lib/tools.ts, in display order */
   docs: string[];
   /** "What to do next" cards */
@@ -25,8 +28,8 @@ type Guide = {
   pinsMistake?: number;
 };
 
-/** Tool pages that use this layout (designs "Tao tai khoan GBP", "Lay quyen chu so huu", "Schema LocalBusiness", "Ma nhung ban do"). */
-export const GUIDES: Partial<Record<ToolSlug, Guide>> = {
+/** Content and layout options of each tool page. */
+const GUIDES: Record<ToolSlug, Guide> = {
   'create-business-profile': {
     ns: 'gbp',
     preview: 'gbp',
@@ -36,6 +39,26 @@ export const GUIDES: Partial<Record<ToolSlug, Guide>> = {
   },
   'local-business-schema': { ns: 'schemaGuide', preview: 'schema', docs: ['docs'], next: ['map-embed', 'tracking-link', 'google-policies'] },
   'map-embed': { ns: 'mapGuide', preview: 'map', docs: ['embedApi'], next: ['local-business-schema', 'tracking-link', 'review-calculator'] },
+  'tracking-link': { ns: 'trackingGuide', preview: 'tracking', docs: ['utm', 'placeId'], next: ['review-calculator', 'local-business-schema', 'map-embed'] },
+  'review-calculator': {
+    ns: 'calcGuide',
+    preview: 'calculator',
+    docs: ['score', 'ranking', 'ugc'],
+    next: ['tracking-link', 'google-policies', 'local-business-schema'],
+  },
+  'change-address': { ns: 'address', preview: 'address', docs: ['edit', 'verify'], next: ['map-embed', 'local-business-schema', 'appeal'] },
+  appeal: {
+    ns: 'appealGuide',
+    preview: 'appeal',
+    docs: ['suspended', 'reviews', 'guidelines'],
+    next: ['google-policies', 'get-owner-access', 'change-address'],
+  },
+  'google-policies': {
+    ns: 'policyGuide',
+    preview: 'policy',
+    docs: ['guidelines', 'ugc', 'edit'],
+    next: ['review-calculator', 'tracking-link', 'appeal'],
+  },
   'get-owner-access': { ns: 'owner', preview: 'owner', docs: ['request', 'add'], next: ['tracking-link', 'google-policies', 'review-calculator'] },
 };
 
@@ -82,7 +105,7 @@ const Pin = ({ color }: { color: string }) => <FontAwesomeIcon icon={faLocationD
  * official docs, CTA, next steps and all tools by profile journey.
  */
 export default async function GuidePage({ slug, hl }: { slug: ToolSlug; hl: string }) {
-  const guide = GUIDES[slug]!;
+  const guide = GUIDES[slug];
   const ns = `tools.${guide.ns}`;
   const t = await getTranslations('tools');
   const s = await getTranslations('tools.guide');
@@ -102,10 +125,13 @@ export default async function GuidePage({ slug, hl }: { slug: ToolSlug; hl: stri
             <span aria-hidden="true"> / </span>
             <span aria-current="page">{t(`items.${slug}.title`)}</span>
           </nav>
-          <h1 className="tw:text-[clamp(30px,4vw,42px)] tw:leading-[1.2] tw:font-bold tw:tracking-[-0.02em] tw:text-[#101828]" style={{ margin: 0 }}>
+          <h1
+            className="tw:text-balance tw:text-[clamp(30px,4vw,42px)] tw:leading-[1.2] tw:font-bold tw:tracking-[-0.02em] tw:text-[#101828]"
+            style={{ margin: 0 }}
+          >
             {g('title')}
           </h1>
-          <p className="tw:m-0 tw:max-w-[640px] tw:text-[17px] tw:leading-[1.6] tw:text-[#475467]">{g('intro')}</p>
+          <p className="tw:text-balance tw:m-0 tw:max-w-[640px] tw:text-[17px] tw:leading-[1.6] tw:text-[#475467]">{g('intro')}</p>
           <AiAssistantCard ns={ns} location={`${guide.ns}_hero`} />
           <a href="#steps" className="tw:group tw:flex tw:items-center tw:gap-2 tw:px-1 tw:py-2.5 tw:text-[15px] tw:font-semibold">
             <span className="tw:text-[#0d4640] tw:group-hover:text-[#145b53] tw:group-hover:underline tw:underline-offset-4">{g('toSteps')}</span>
@@ -124,6 +150,10 @@ export default async function GuidePage({ slug, hl }: { slug: ToolSlug; hl: stri
           <SchemaGuideSteps ns={ns} location={guide.ns} />
         ) : guide.preview === 'map' ? (
           <MapGuideSteps ns={ns} location={guide.ns} />
+        ) : guide.preview === 'tracking' ? (
+          <TrackingGuideSteps ns={ns} location={guide.ns} />
+        ) : guide.preview === 'calculator' ? (
+          <ReviewCalculator />
         ) : (
           <GuideSteps ns={ns} preview={guide.preview} location={guide.ns} />
         )}
@@ -218,12 +248,12 @@ export default async function GuidePage({ slug, hl }: { slug: ToolSlug; hl: stri
 
       {/* CTA */}
       <section className="tw:py-10 tw:md:py-14">
-        <div className="tw:flex tw:flex-col tw:items-start tw:gap-6 tw:rounded-[20px] tw:bg-[#0d4640] tw:p-6 tw:sm:p-10 tw:md:flex-row tw:md:items-center tw:md:justify-between">
+        <div className="tw:flex tw:flex-col tw:items-start tw:gap-6 tw:rounded-[20px] tw:border tw:border-solid tw:border-[#efd9a9] tw:bg-[#fbebcb] tw:p-6 tw:sm:p-10 tw:md:flex-row tw:md:items-center tw:md:justify-between">
           <div className="tw:flex tw:max-w-[640px] tw:flex-col tw:gap-2">
-            <h2 className={`${H2} tw:text-[24px] tw:text-white tw:md:text-[28px]`}>{s('cta.title')}</h2>
-            <p className="tw:m-0 tw:text-[16px] tw:leading-[1.6] tw:text-[#cfe3dc]">{s('cta.text')}</p>
+            <h2 className={`${H2} tw:text-[24px] tw:text-[#0d4640] tw:md:text-[28px]`}>{s('cta.title')}</h2>
+            <p className="tw:m-0 tw:text-[16px] tw:leading-[1.6] tw:text-[#475467]">{s('cta.text')}</p>
           </div>
-          <ToolsCtaButton />
+          <ToolsCtaButton location={`tools_${guide.ns}`} />
         </div>
       </section>
 
