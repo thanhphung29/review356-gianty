@@ -727,6 +727,10 @@
         "do": "Do",
         "avoid": "Avoid"
       },
+      "illustration": {
+        "badge": "Illustration",
+        "note": "Sample data, not a real business"
+      },
       "mistakes": {
         "badge": "Common mistakes"
       },
@@ -845,7 +849,7 @@
         ]
       },
       "preview": {
-        "label": "Profile preview on Google Maps (illustration)",
+        "label": "Profile preview on Google Maps",
         "photos": [
           "Storefront",
           "Interior",
@@ -987,7 +991,7 @@
         ]
       },
       "preview": {
-        "label": "Access management screen (illustration)",
+        "label": "Access management screen",
         "name": "Moc Lam Coffee & Bakery",
         "onMaps": "On Google Maps",
         "claim": "Own this business?",
@@ -1509,7 +1513,7 @@
         ]
       },
       "preview": {
-        "label": "Location editing screen (illustration)",
+        "label": "Location editing screen",
         "path": [
           "business.google.com",
           "Moc Lam Coffee & Bakery",
@@ -1652,7 +1656,7 @@
         ]
       },
       "preview": {
-        "label": "Appeal case file (illustration)",
+        "label": "Appeal case file",
         "noticeTitle": "Email from Google (illustration)",
         "noticeText": "The profile Moc Lam Coffee & Bakery has been suspended.",
         "checked": [
@@ -1815,7 +1819,7 @@
         ]
       },
       "preview": {
-        "label": "Sample Google Maps profile (illustration)",
+        "label": "Sample Google Maps profile",
         "name": "Moc Lam Coffee & Bakery",
         "category": "Coffee shop",
         "address": "12 Sample Street, Ho Chi Minh City",
