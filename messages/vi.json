@@ -727,6 +727,10 @@
         "do": "Nên làm",
         "avoid": "Tránh"
       },
+      "illustration": {
+        "badge": "Minh họa",
+        "note": "Dữ liệu mẫu, không phải cửa hàng thật"
+      },
       "mistakes": {
         "badge": "Lỗi thường gặp"
       },
@@ -845,7 +849,7 @@
         ]
       },
       "preview": {
-        "label": "Xem trước hồ sơ trên Google Maps (minh họa)",
+        "label": "Xem trước hồ sơ trên Google Maps",
         "photos": [
           "Ảnh mặt tiền",
           "Không gian",
@@ -987,7 +991,7 @@
         ]
       },
       "preview": {
-        "label": "Màn hình quản lý quyền (minh họa)",
+        "label": "Màn hình quản lý quyền",
         "name": "Mộc Lam Coffee & Bakery",
         "onMaps": "Trên Google Maps",
         "claim": "Xác nhận quyền sở hữu doanh nghiệp này",
@@ -1509,7 +1513,7 @@
         ]
       },
       "preview": {
-        "label": "Màn hình chỉnh sửa vị trí (minh họa)",
+        "label": "Màn hình chỉnh sửa vị trí",
         "path": [
           "business.google.com",
           "Mộc Lam Coffee & Bakery",
@@ -1652,7 +1656,7 @@
         ]
       },
       "preview": {
-        "label": "Hồ sơ kháng nghị (minh họa)",
+        "label": "Hồ sơ kháng nghị",
         "noticeTitle": "Email từ Google (minh họa)",
         "noticeText": "Hồ sơ Mộc Lam Coffee & Bakery đã bị tạm ngưng.",
         "checked": [
@@ -1815,7 +1819,7 @@
         ]
       },
       "preview": {
-        "label": "Hồ sơ mẫu trên Google Maps (minh họa)",
+        "label": "Hồ sơ mẫu trên Google Maps",
         "name": "Mộc Lam Coffee & Bakery",
         "category": "Quán cà phê",
         "address": "Số 12 Đường Minh Họa, TP.HCM",

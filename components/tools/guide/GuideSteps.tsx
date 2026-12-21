@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCheck, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { askAi, ChatIcon } from './ask-ai';
-import { PREVIEWS, type PreviewId } from './previews';
+import { IllustrationFrame, PREVIEWS, ZoneStep, type PreviewId } from './previews';
 
 type Step = { title: string; hint: string; points?: string[]; text?: string | string[]; ok?: string; bad?: string; note?: string };
 
@@ -77,9 +77,18 @@ export default function GuideSteps({ ns, location, preview, side, zones: sideZon
 
   const aside = (
     <>
-      <div className="tw:text-[13px] tw:font-semibold tw:tracking-[0.6px] tw:text-[#475467] tw:uppercase">{t('preview.label')}</div>
-      {side?.(on)}
-      {Preview && <Preview on={on} />}
+      {Preview && preview ? (
+        <IllustrationFrame label={t('preview.label')} url={(PREVIEWS[preview] as { url?: string }).url} step={zones[cur - 1]?.length ? cur : undefined}>
+          <ZoneStep.Provider value={cur}>
+            <Preview on={on} />
+          </ZoneStep.Provider>
+        </IllustrationFrame>
+      ) : (
+        <>
+          <div className="tw:text-[13px] tw:font-semibold tw:tracking-[0.6px] tw:text-[#475467] tw:uppercase">{t('preview.label')}</div>
+          {side?.(on)}
+        </>
+      )}
 
       {active.ok ? (
         <div className="tw:grid tw:gap-2.5 tw:sm:grid-cols-2">
@@ -204,7 +213,7 @@ export default function GuideSteps({ ns, location, preview, side, zones: sideZon
         })}
       </div>
 
-      {/* Right: sample screen (illustration) or custom content + do/avoid / note for the active step */}
+      {/* Right: sample screen in an illustration frame, or custom content + do/avoid / note for the active step */}
       <div className="tw:flex tw:min-w-0 tw:flex-col tw:gap-3.5 tw:lg:sticky tw:lg:top-28">{aside}</div>
     </div>
   );
