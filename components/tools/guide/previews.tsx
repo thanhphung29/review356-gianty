@@ -1,27 +1,113 @@
 'use client';
 
-import type { CSSProperties, ReactNode } from 'react';
+import { createContext, useContext, type CSSProperties, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faCheck, faEllipsisVertical, faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
+import { faCheck, faCouch, faEllipsisVertical, faImage, faLock, faMugHot, faStore, faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
 
 /** Sample screens shown next to the steps; `on(zone)` says which parts light up for the active step. */
 export type PreviewProps = { on: (zone: string) => boolean };
 
-/** Gold ring around a highlighted part of a sample screen. */
+/** Active step number, provided by <GuideSteps> around a sample screen: lit zones show it as a marker. */
+export const ZoneStep = createContext<number | null>(null);
+
+/**
+ * Gold ring around a highlighted part of a sample screen. Inside <ZoneStep> (the illustration frame) a lit zone also
+ * shows the step's number and rises above the frame's dark veil, so only the active step's parts stay bright
+ * (with the card's white behind them unless the zone has its own background).
+ */
 export function Zone({ on, className = '', style, children }: { on: boolean; className?: string; style?: CSSProperties; children: ReactNode }) {
+  const step = useContext(ZoneStep);
+  const raised = on && step !== null;
   return (
     <div
       data-lit={on ? '' : undefined}
-      className={`tw:transition-shadow tw:duration-300 ${className}`}
-      style={{ ...style, boxShadow: on ? '0 0 0 3px #e3a73c, 0 0 0 7px #fbebcb' : '0 0 0 0 transparent' }}
+      className={`tw:relative tw:transition-shadow tw:duration-300 ${raised ? 'tw:z-[2]' : ''} ${className}`}
+      style={{
+        ...(raised && !className.includes('tw:bg-') && !style?.background ? { background: '#fff' } : null),
+        ...style,
+        boxShadow: on ? '0 0 0 3px #e3a73c, 0 0 0 7px #fbebcb' : '0 0 0 0 transparent',
+      }}
     >
       {children}
+      {raised && <StepMarker n={step} className="tw:absolute tw:-top-3 tw:-left-3 tw:z-10" />}
     </div>
   );
 }
 
-const CARD = 'tw:flex tw:flex-col tw:rounded-[18px] tw:border tw:border-[#eaecf0] tw:bg-white tw:p-4 tw:shadow-[0_12px_32px_rgba(16,24,40,.08)]';
+/** Gold numbered dot on a lit zone: the active step's number. */
+function StepMarker({ n, className = '' }: { n: number; className?: string }) {
+  return (
+    <span
+      className={`tw:pointer-events-none tw:flex tw:size-6 tw:flex-none tw:items-center tw:justify-center tw:rounded-full tw:bg-[#e3a73c] tw:text-[12px] tw:leading-none tw:font-bold tw:text-[#101828] tw:shadow-[0_2px_6px_rgba(16,24,40,.25)] ${className}`}
+      style={{ border: '2px solid #fff' }}
+    >
+      {n}
+    </span>
+  );
+}
+
+/**
+ * Showcase around a sample screen so it can't be mistaken for the site's own UI: dotted backdrop with a dashed
+ * edge, an "Illustration · sample data" header, an optional browser bar with the Google address the screen
+ * imitates, and a dark veil that leaves only the active step's zones bright.
+ */
+export function IllustrationFrame({ label, url, step, children }: { label: string; url?: string; step?: number; children: ReactNode }) {
+  const t = useTranslations('tools.guide.illustration');
+  return (
+    <figure
+      className="tw:m-0 tw:flex tw:flex-col tw:gap-3 tw:rounded-[22px] tw:p-3 tw:sm:p-4"
+      style={{ border: '2px dashed #d6cdb8', background: 'radial-gradient(#ddd5c3 1px, transparent 1.2px) 0 0 / 14px 14px, #f7f3ea' }}
+    >
+      <figcaption className="tw:flex tw:flex-wrap tw:items-start tw:justify-between tw:gap-x-3 tw:gap-y-2 tw:px-1">
+        <div className="tw:flex tw:min-w-0 tw:flex-col tw:gap-0.5">
+          <span className="tw:text-[15px] tw:leading-snug tw:font-semibold tw:text-[#101828]">{label}</span>
+          <span className="tw:text-[13px] tw:leading-snug tw:text-[#667085]">{t('note')}</span>
+        </div>
+        <span
+          className="tw:inline-flex tw:flex-none tw:items-center tw:gap-1.5 tw:rounded-full tw:bg-[#fbebcb] tw:px-2.5 tw:py-1 tw:text-[12px] tw:font-bold tw:tracking-[0.6px] tw:text-[#8a5a0b] tw:uppercase"
+          style={{ border: '1px solid #efd9a9' }}
+        >
+          <FontAwesomeIcon icon={faImage} aria-hidden="true" />
+          {t('badge')}
+        </span>
+      </figcaption>
+
+      <div className="tw:rounded-[14px] tw:bg-white tw:shadow-[0_8px_24px_rgba(16,24,40,.08)]" style={{ border: '1px solid #e4e7ec' }}>
+        {url && (
+          <div
+            className="tw:flex tw:items-center tw:gap-2.5 tw:rounded-t-[14px] tw:bg-[#f2f4f7] tw:px-3 tw:py-2"
+            style={{ borderBottom: '1px solid #e4e7ec' }}
+            aria-hidden="true"
+          >
+            <span className="tw:flex tw:gap-1.5">
+              {['#f97066', '#fdb022', '#32d583'].map((c) => (
+                <span key={c} className="tw:size-2.5 tw:rounded-full" style={{ background: c }} />
+              ))}
+            </span>
+            <span className="tw:flex tw:min-w-0 tw:flex-1 tw:items-center tw:gap-1.5 tw:rounded-full tw:bg-white tw:px-3 tw:py-1 tw:text-[12px] tw:text-[#667085]">
+              <FontAwesomeIcon icon={faLock} className="tw:text-[10px]" />
+              <span className="tw:truncate">{url}</span>
+            </span>
+          </div>
+        )}
+        {/* Dark veil over the sample screen (not the browser bar): only the lit zones (z-index 2) stay bright. */}
+        <div className="tw:relative">
+          {children}
+          {step !== undefined && (
+            <div
+              aria-hidden="true"
+              className={`tw:pointer-events-none tw:absolute tw:inset-0 tw:z-[1] tw:bg-[#101828]/55 tw:transition-opacity ${url ? 'tw:rounded-b-[14px]' : 'tw:rounded-[14px]'}`}
+            />
+          )}
+        </div>
+      </div>
+    </figure>
+  );
+}
+
+/** Body of a sample screen; the window around it (border, browser bar) comes from <IllustrationFrame>. */
+const CARD = 'tw:flex tw:flex-col tw:p-4';
 
 /** Google Maps profile (create-business-profile). */
 function GbpPreview({ on }: PreviewProps) {
@@ -34,8 +120,12 @@ function GbpPreview({ on }: PreviewProps) {
         {photos.map((p, i) => (
           <div
             key={p}
-            className={`tw:flex tw:h-[120px] tw:items-end tw:p-2 tw:text-[12px] tw:text-[#344054] ${['tw:rounded-l-[10px] tw:bg-[#d9e2ec]', 'tw:bg-[#e4e9f0]', 'tw:rounded-r-[10px] tw:bg-[#eceff4]'][i]}`}
+            className={`tw:flex tw:h-[120px] tw:flex-col tw:items-center tw:justify-center tw:gap-2 tw:p-2 tw:text-center tw:text-[12px] tw:leading-tight tw:text-[#475467] ${['tw:rounded-l-[10px]', '', 'tw:rounded-r-[10px]'][i]}`}
+            style={{
+              background: `repeating-linear-gradient(135deg, transparent 0 9px, rgba(255,255,255,.45) 9px 11px), ${['#d9e2ec', '#e4e9f0', '#eceff4'][i]}`,
+            }}
           >
+            <FontAwesomeIcon icon={[faStore, faCouch, faMugHot][i]} className="tw:text-[22px] tw:text-[#98a2b3]" />
             {p}
           </div>
         ))}
@@ -363,13 +453,21 @@ function PolicyPreview({ on }: PreviewProps) {
   );
 }
 
-/** Per page: the sample screen and which of its zones light up for each step (same order as the steps). */
+/** Per page: the sample screen, the Google address it imitates (browser bar) and which of its zones light up for each step (same order as the steps). */
 export const PREVIEWS = {
-  gbp: { Component: GbpPreview, zones: [['name', 'photos'], ['name'], ['cat'], ['addr'], ['contact'], ['verify'], ['hours', 'photos', 'desc']] },
-  owner: { Component: OwnerPreview, zones: [['claim'], ['people'], ['request'], ['confirm'], ['primary']] },
-  address: { Component: AddressPreview, zones: [['keep'], ['open'], ['field', 'pin'], ['review'], ['sync']] },
+  gbp: {
+    Component: GbpPreview,
+    url: 'google.com/maps',
+    zones: [['name', 'photos'], ['name'], ['cat'], ['addr'], ['contact'], ['verify'], ['hours', 'photos', 'desc']],
+  },
+  owner: { Component: OwnerPreview, url: 'business.google.com', zones: [['claim'], ['people'], ['request'], ['confirm'], ['primary']] },
+  address: { Component: AddressPreview, url: 'business.google.com', zones: [['keep'], ['open'], ['field', 'pin'], ['review'], ['sync']] },
   appeal: { Component: AppealPreview, zones: [['notice'], ['fix'], ['evidence'], ['submit'], ['report']] },
-  policy: { Component: PolicyPreview, zones: [['name'], ['addr'], ['review'], ['review', 'invite'], ['invite'], ['reply'], ['update']] },
-} as const satisfies Record<string, { Component: (p: PreviewProps) => ReactNode; zones: readonly (readonly string[])[] }>;
+  policy: {
+    Component: PolicyPreview,
+    url: 'google.com/maps',
+    zones: [['name'], ['addr'], ['review'], ['review', 'invite'], ['invite'], ['reply'], ['update']],
+  },
+} as const satisfies Record<string, { Component: (p: PreviewProps) => ReactNode; url?: string; zones: readonly (readonly string[])[] }>;
 
 export type PreviewId = keyof typeof PREVIEWS;

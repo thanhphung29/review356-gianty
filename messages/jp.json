@@ -727,6 +727,10 @@
         "do": "推奨",
         "avoid": "避けること"
       },
+      "illustration": {
+        "badge": "イメージ",
+        "note": "サンプルデータです（実在の店舗ではありません）"
+      },
       "mistakes": {
         "badge": "よくある間違い"
       },
@@ -845,7 +849,7 @@
         ]
       },
       "preview": {
-        "label": "Googleマップでのプロフィール表示（イメージ）",
+        "label": "Googleマップでのプロフィール表示",
         "photos": [
           "外観",
           "店内",
@@ -987,7 +991,7 @@
         ]
       },
       "preview": {
-        "label": "権限管理画面（イメージ）",
+        "label": "権限管理画面",
         "name": "Moc Lam Coffee & Bakery",
         "onMaps": "Googleマップ上",
         "claim": "このビジネスのオーナーですか？",
@@ -1509,7 +1513,7 @@
         ]
       },
       "preview": {
-        "label": "所在地の編集画面（イメージ）",
+        "label": "所在地の編集画面",
         "path": [
           "business.google.com",
           "Moc Lam Coffee & Bakery",
@@ -1652,7 +1656,7 @@
         ]
       },
       "preview": {
-        "label": "再審査請求のファイル（イメージ）",
+        "label": "再審査請求のファイル",
         "noticeTitle": "Googleからのメール（イメージ）",
         "noticeText": "Moc Lam Coffee & Bakery のプロフィールが停止されました。",
         "checked": [
@@ -1815,7 +1819,7 @@
         ]
       },
       "preview": {
-        "label": "Googleマップのサンプルプロフィール（イメージ）",
+        "label": "Googleマップのサンプルプロフィール",
         "name": "Moc Lam Coffee & Bakery",
         "category": "カフェ",
         "address": "ホーチミン市 サンプル通り12番",
