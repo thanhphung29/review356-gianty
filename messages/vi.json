@@ -6,7 +6,9 @@
       "plans": "Gói dịch vụ",
       "partnership": "Hợp tác",
       "faq": "Giải đáp",
-      "tools": "Công cụ"
+      "tools": "Công cụ",
+      "allTools": "Xem tất cả công cụ",
+      "toolsMenu": "Mở menu công cụ"
     },
     "currentLanguage": "VI",
     "cta": "Chẩn đoán miễn phí",
@@ -632,7 +634,35 @@
         "easy": "Hệ thống chọn tỷ lệ sao thấp nhất có thể mà số đánh giá cần thêm vẫn hợp lý.",
         "hard": "Mục tiêu này cần gần như toàn bộ đánh giá mới là 5★, rất khó đạt khi mời mọi khách như nhau."
       },
-      "method": "Cách tính theo hướng dẫn của Google: điểm đánh giá là trung bình của tất cả xếp hạng đã đăng trên Google, điểm mới có thể mất đến 2 tuần để cập nhật. Google không công bố cách làm tròn, nên đây là con số ước tính."
+      "method": "Cách tính theo hướng dẫn của Google: điểm đánh giá là trung bình của tất cả xếp hạng đã đăng trên Google, điểm mới có thể mất đến 2 tuần để cập nhật. Google không công bố cách làm tròn, nên đây là con số ước tính.",
+      "when": {
+        "title": "Mất bao lâu để đạt?",
+        "text": "Nhập số khách mỗi ngày và tỷ lệ khách để lại đánh giá, hệ thống ước tính thời gian để có đủ số đánh giá mới ở trên.",
+        "perDay": "Số khách trung bình mỗi ngày",
+        "perDayHint": "Số nguyên",
+        "rate": "% khách để lại đánh giá",
+        "rateHint": "Từ 0.1 đến 100",
+        "assume": "Giả định: 3% là số tạm dùng để minh họa, chưa có số liệu kiểm chứng. Hãy chỉnh theo thực tế cửa hàng. Hãy mời mọi khách như nhau, không chọn lọc khách. Có thể tạo link mời bằng công cụ <link>Link đo khách</link>.",
+        "label": "Thời gian dự kiến",
+        "days": "<pre>Khoảng</pre><num>{n}</num><post>ngày</post>",
+        "long": "Mỗi ngày có khoảng {perDay} đánh giá mới, cần thêm {n} đánh giá, tức {duration}. Dự kiến đạt vào khoảng {date} nếu bắt đầu từ hôm nay.",
+        "duration": {
+          "days": "{d} ngày",
+          "months": "khoảng {m} tháng",
+          "weeks": "khoảng {w} tuần",
+          "monthsWeeks": "khoảng {m} tháng {w} tuần"
+        },
+        "scenTitle": "Nếu mời khách tốt hơn, tỷ lệ để lại đánh giá tăng lên",
+        "scenRate": "{rate}% khách để lại đánh giá",
+        "scenDays": "{n} ngày",
+        "note": {
+          "invalid": "Nhập điểm và số đánh giá hợp lệ ở phía trên trước.",
+          "done": "Cửa hàng đã đạt mục tiêu, không cần thêm đánh giá mới.",
+          "input": "Nhập số khách mỗi ngày và tỷ lệ để lại đánh giá để xem kết quả.",
+          "ok": "Điểm hiển thị trên Google có thể mất đến 2 tuần để cập nhật sau khi đánh giá được đăng."
+        },
+        "method": "Cách tính: số đánh giá mới mỗi ngày bằng số khách nhân tỷ lệ để lại đánh giá, số ngày bằng số đánh giá cần thêm chia cho số đánh giá mới mỗi ngày. Đây là con số ước tính, không phải cam kết."
+      }
     },
     "tracking": {
       "website": "Địa chỉ website",
@@ -718,7 +748,12 @@
         "label": "Câu hỏi của Anh/Chị",
         "submit": "Hỏi AI",
         "disclaimer": "Trợ lý AI hướng dẫn theo tài liệu chính thức của Google. Review365 không cam kết thứ hạng hiển thị.",
-        "unavailable": "Trợ lý AI chưa sẵn sàng, vui lòng thử lại sau giây lát."
+        "unavailable": "Trợ lý AI chưa sẵn sàng, vui lòng thử lại sau giây lát.",
+        "answering": "Trợ lý AI đang trả lời ở khung chat bên phải",
+        "chatOpen": "Cuộc trò chuyện đang mở ở khung chat bên phải",
+        "messages": "{n} tin nhắn",
+        "hadMessages": "Đã có {n} tin nhắn",
+        "reopen": "Xem lại cuộc trò chuyện"
       },
       "steps": {
         "ask": "Hỏi AI về bước này",
@@ -748,15 +783,12 @@
         "open": "Mở công cụ"
       },
       "journey": {
-        "title": "Tất cả công cụ theo hành trình hồ sơ",
         "stages": {
-          "start": "Bắt đầu",
+          "start": "Thiết lập hồ sơ",
           "optimize": "Tối ưu",
           "reviews": "Tăng đánh giá",
           "troubleshoot": "Xử lý sự cố"
-        },
-        "current": "Đang xem",
-        "ask": "Không thấy công cụ cần tìm? Hỏi AI"
+        }
       }
     },
     "gbp": {
@@ -774,7 +806,7 @@
       "toSteps": "Hoặc tự xem 7 bước kèm hình minh họa",
       "steps": {
         "title": "Tự xem từng bước",
-        "text": "Chọn một bước bên trái, phần tương ứng trên hồ sơ mẫu bên phải sẽ sáng lên.",
+        "text": "Chọn một bước ở trên, phần tương ứng trên hồ sơ mẫu sẽ sáng lên.",
         "progress": "Bước {cur}/{total}",
         "askQuestion": "Hướng dẫn tôi chi tiết bước {n}: {title}",
         "items": [
@@ -1111,7 +1143,6 @@
       "preview": {
         "label": "Mã JSON-LD cập nhật theo thông tin"
       },
-      "testLink": "Kiểm tra bằng Rich Results Test",
       "mistakes": {
         "title": "3 lỗi khi gắn Schema",
         "text": "Schema sai hoặc không khớp hồ sơ Google sẽ không giúp Google hiểu đúng cửa hàng.",

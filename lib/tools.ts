@@ -19,7 +19,15 @@ import {
 
 export type ToolKind = 'guide' | 'tool';
 
-/** Order = order of the cards on /tools; same as the journey stages in GuidePage. */
+/** Profile journey stages (header "Công cụ" submenu); same order as TOOLS. Stage names: tools.guide.journey.stages.<key>. */
+export const JOURNEY = [
+  { key: 'start', color: '#0d4640', slugs: ['create-business-profile', 'get-owner-access'] },
+  { key: 'optimize', color: '#145b53', slugs: ['local-business-schema', 'map-embed', 'tracking-link'] },
+  { key: 'reviews', color: '#e3a73c', slugs: ['review-calculator'] },
+  { key: 'troubleshoot', color: '#e55942', slugs: ['change-address', 'appeal', 'google-policies'] },
+] as const satisfies readonly { key: string; color: string; slugs: readonly ToolSlug[] }[];
+
+/** Order = order of the cards on /tools; same as the journey stages above. */
 export const TOOLS = [
   { slug: 'create-business-profile', kind: 'guide', icon: faStore, links: { add: 'https://support.google.com/business/answer/2911778', verify: 'https://support.google.com/business/answer/7107242', guidelines: 'https://support.google.com/business/answer/3038177' } },
   { slug: 'get-owner-access', kind: 'guide', icon: faKey, links: { request: 'https://support.google.com/business/answer/4566671', add: 'https://support.google.com/business/answer/2911778' } },

@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import type { TOOLS } from '@/lib/tools';
 
@@ -15,17 +17,34 @@ const SIZES = {
 /**
  * Font Awesome icon inside a map-pin marker — the same shape as the home page step markers
  * (.decision-marker / .journey-step-marker): a square with radius 50% 50% 50% 0 rotated -45deg so the
- * sharp corner points down, a light ring around it, and the icon counter-rotated to stay upright.
+ * sharp corner points down, a light ring around it (in `className`), and the icon counter-rotated to stay upright.
  */
-export default function ToolIcon({ tool, size = 'md' }: { tool: Tool; size?: keyof typeof SIZES }) {
-  const box = SIZES[size];
+export function PinIcon({
+  icon,
+  children,
+  color,
+  iconColor = '#fff',
+  className = SIZES.md,
+}: {
+  /** the icon, or `children` (e.g. a number) when there is none */
+  icon?: IconDefinition;
+  children?: ReactNode;
+  color: string;
+  iconColor?: string;
+  className?: string;
+}) {
   return (
     <span
-      className={`tw:inline-flex tw:shrink-0 tw:rotate-[-45deg] tw:items-center tw:justify-center tw:rounded-[50%_50%_50%_0] ${box}`}
-      style={{ background: KIND_COLOR[tool.kind] }}
+      className={`tw:inline-flex tw:shrink-0 tw:rotate-[-45deg] tw:items-center tw:justify-center tw:rounded-[50%_50%_50%_0] ${className}`}
+      style={{ background: color }}
       aria-hidden="true"
     >
-      <FontAwesomeIcon icon={tool.icon} className="tw:rotate-45 tw:text-white" />
+      {icon ? <FontAwesomeIcon icon={icon} className="tw:rotate-45" style={{ color: iconColor }} /> : children}
     </span>
   );
+}
+
+/** A tool's icon in its pin (teal for guides, coral for tools). */
+export default function ToolIcon({ tool, size = 'md' }: { tool: Tool; size?: keyof typeof SIZES }) {
+  return <PinIcon icon={tool.icon} color={KIND_COLOR[tool.kind]} className={SIZES[size]} />;
 }

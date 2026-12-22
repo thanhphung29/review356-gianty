@@ -179,6 +179,8 @@ function useKorivaSlot(fabRef: RefObject<HTMLElement | null>, enabled: boolean, 
       const watchPanel = () => {
         panelOpen = !!root.querySelector('.krv-frame.krv-open');
         setChatOpen(panelOpen);
+        // Koriva only (not Zalo): the tools page makes room for its panel and the AI card shows the chat state.
+        setHtmlClass('r365-koriva-open', panelOpen);
         place();
       };
       const panelObs = new MutationObserver(watchPanel);
@@ -192,6 +194,7 @@ function useKorivaSlot(fabRef: RefObject<HTMLElement | null>, enabled: boolean, 
         styleObs.disconnect();
         contentObs.disconnect();
         panelObs.disconnect();
+        setHtmlClass('r365-koriva-open', false);
       });
       return true;
     };

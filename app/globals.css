@@ -107,6 +107,12 @@
         transition: transform .2s ease;
       }
       .desktop-nav a.active::after { transform: scaleX(1); }
+      /* Header "Công cụ" submenu links: no nav underline, wrap long titles, no mobile row borders */
+      .desktop-nav .r365-tools-link::after { display: none; }
+      .desktop-nav .r365-tools-link { white-space: normal !important; }
+      .mobile-links .r365-tools-link { padding: 9px 8px; border-bottom: 0; font-size: 14px; }
+      /* the mobile menu (with the tools list open) can be taller than the screen: scroll inside it */
+      .site-header .mobile-nav { max-height: calc(100dvh - 64px); overflow-y: auto; overscroll-behavior: contain; }
 
       body { overflow-x: hidden; }
 
@@ -2601,6 +2607,20 @@
 
 
 /* ---- Additions for the Next.js pages (not part of the legacy CSS; kept at the end of the file) ---- */
+/* Tool guide hero (.r365-ai-hero, 820px wide, centred): while the Koriva chat panel is open (380px wide, 20px
+   from the right edge) it slides left just enough to stay clear of it — narrowing to the room left of the panel
+   (100vw - 440px) on smaller desktops. Phones/tablets are left alone: the panel covers the page there anyway. */
+@media (min-width: 1024px) {
+  .r365-ai-hero { transition: transform .35s ease, max-width .35s ease; }
+  html.r365-koriva-open .r365-ai-hero {
+    max-width: min(820px, calc(100vw - 440px));
+    transform: translateX(calc(-1 * max(0px, min(410px, 50vw - 220px) + 420px - 50vw)));
+  }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+  .r365-ai-hero { transition: none; }
+}
+
 /* .cta-wave: the header "Chẩn đoán miễn phí" button effect (.nav-shell .button-small above), reusable on
    any .button — coral button, on hover a teal wave rises from the bottom, text white, lifts 2px. */
 .cta-wave {
