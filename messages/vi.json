@@ -779,7 +779,7 @@
       "toSteps": "Hoặc tự xem 7 bước kèm hình minh họa",
       "steps": {
         "title": "Tự xem từng bước",
-        "text": "Chọn một bước bên trái, phần tương ứng trên hồ sơ mẫu bên phải sẽ sáng lên.",
+        "text": "Chọn một bước ở trên, phần tương ứng trên hồ sơ mẫu sẽ sáng lên.",
         "progress": "Bước {cur}/{total}",
         "askQuestion": "Hướng dẫn tôi chi tiết bước {n}: {title}",
         "items": [
@@ -1116,7 +1116,6 @@
       "preview": {
         "label": "Mã JSON-LD cập nhật theo thông tin"
       },
-      "testLink": "Kiểm tra bằng Rich Results Test",
       "mistakes": {
         "title": "3 lỗi khi gắn Schema",
         "text": "Schema sai hoặc không khớp hồ sơ Google sẽ không giúp Google hiểu đúng cửa hàng.",

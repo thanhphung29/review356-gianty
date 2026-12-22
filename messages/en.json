@@ -779,7 +779,7 @@
       "toSteps": "Or follow the 7 illustrated steps yourself",
       "steps": {
         "title": "Step by step",
-        "text": "Pick a step on the left; the matching part of the sample profile on the right lights up.",
+        "text": "Pick a step above; the matching part of the sample profile lights up.",
         "progress": "Step {cur}/{total}",
         "askQuestion": "Walk me through step {n} in detail: {title}",
         "items": [
@@ -1116,7 +1116,6 @@
       "preview": {
         "label": "JSON-LD code, updated as you type"
       },
-      "testLink": "Test with Rich Results Test",
       "mistakes": {
         "title": "3 mistakes when adding schema",
         "text": "Schema that is wrong or doesn't match your Google profile won't help Google understand your shop.",

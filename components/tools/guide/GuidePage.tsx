@@ -1,7 +1,49 @@
 import type { ReactNode } from 'react';
 import { getTranslations } from 'next-intl/server';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowDown, faArrowRight, faCheck, faLocationDot, faTriangleExclamation, faUpRightFromSquare, faXmark } from '@fortawesome/free-solid-svg-icons';
+import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
+import {
+  faArrowDown,
+  faArrowRight,
+  faArrowsRotate,
+  faBan,
+  faBell,
+  faChartLine,
+  faCheck,
+  faCircleCheck,
+  faCircleExclamation,
+  faClipboardList,
+  faCode,
+  faCopy,
+  faExpand,
+  faFilter,
+  faFlag,
+  faFolderOpen,
+  faGift,
+  faHourglassHalf,
+  faKey,
+  faLink,
+  faLocationDot,
+  faMagnifyingGlass,
+  faMapLocationDot,
+  faPaperPlane,
+  faPaperclip,
+  faPenToSquare,
+  faPhone,
+  faQrcode,
+  faReply,
+  faSignature,
+  faStar,
+  faStore,
+  faTags,
+  faTriangleExclamation,
+  faUpRightFromSquare,
+  faUserCheck,
+  faUserShield,
+  faUserSlash,
+  faWrench,
+  faXmark,
+} from '@fortawesome/free-solid-svg-icons';
 import { Link } from '@/i18n/navigation';
 import { getTool, localizedHelpUrl, type ToolSlug } from '@/lib/tools';
 import ToolsCtaButton from './ToolsCtaButton';
@@ -26,6 +68,10 @@ type Guide = {
   next: ToolSlug[];
   /** index of the mistake illustrated with map pins instead of wrong/right text */
   pinsMistake?: number;
+  /** 'rows': steps in one row on top, then the active step next to the sample screen (default: accordion) */
+  stepsLayout?: 'rows';
+  /** 'rows' layout: one icon per step (map pins in the step row), same order as the steps */
+  stepIcons?: IconDefinition[];
 };
 
 /** Content and layout options of each tool page. */
@@ -36,30 +82,79 @@ const GUIDES: Record<ToolSlug, Guide> = {
     docs: ['add', 'verify', 'guidelines'],
     next: ['get-owner-access', 'tracking-link', 'review-calculator'],
     pinsMistake: 1,
+    stepsLayout: 'rows',
+    // prepare info, start, category, address, contact, verify, complete
+    stepIcons: [faClipboardList, faStore, faTags, faLocationDot, faPhone, faUserCheck, faStar],
   },
-  'local-business-schema': { ns: 'schemaGuide', preview: 'schema', docs: ['docs'], next: ['map-embed', 'tracking-link', 'google-policies'] },
-  'map-embed': { ns: 'mapGuide', preview: 'map', docs: ['embedApi'], next: ['local-business-schema', 'tracking-link', 'review-calculator'] },
-  'tracking-link': { ns: 'trackingGuide', preview: 'tracking', docs: ['utm', 'placeId'], next: ['review-calculator', 'local-business-schema', 'map-embed'] },
+  'local-business-schema': {
+    ns: 'schemaGuide',
+    preview: 'schema',
+    docs: ['docs'],
+    next: ['map-embed', 'tracking-link', 'google-policies'],
+    stepsLayout: 'rows',
+    // fill in, copy the code, paste into the website, test
+    stepIcons: [faPenToSquare, faCopy, faCode, faCircleCheck],
+  },
+  'map-embed': {
+    ns: 'mapGuide',
+    preview: 'map',
+    docs: ['embedApi'],
+    next: ['local-business-schema', 'tracking-link', 'review-calculator'],
+    stepsLayout: 'rows',
+    // name + address, size + zoom, copy + paste
+    stepIcons: [faLocationDot, faExpand, faCode],
+  },
+  'tracking-link': {
+    ns: 'trackingGuide',
+    preview: 'tracking',
+    docs: ['utm', 'placeId'],
+    next: ['review-calculator', 'local-business-schema', 'map-embed'],
+    stepsLayout: 'rows',
+    // UTM website link, add it to the profile, read the numbers, review invite link
+    stepIcons: [faLink, faPaperclip, faChartLine, faQrcode],
+  },
   'review-calculator': {
     ns: 'calcGuide',
     preview: 'calculator',
     docs: ['score', 'ranking', 'ugc'],
     next: ['tracking-link', 'google-policies', 'local-business-schema'],
   },
-  'change-address': { ns: 'address', preview: 'address', docs: ['edit', 'verify'], next: ['map-embed', 'local-business-schema', 'appeal'] },
+  'change-address': {
+    ns: 'address',
+    preview: 'address',
+    docs: ['edit', 'verify'],
+    next: ['map-embed', 'local-business-schema', 'appeal'],
+    stepsLayout: 'rows',
+    // don't create a new profile, open edit, new address + pin, wait for review, update everywhere
+    stepIcons: [faCircleExclamation, faPenToSquare, faMapLocationDot, faHourglassHalf, faArrowsRotate],
+  },
   appeal: {
     ns: 'appealGuide',
     preview: 'appeal',
     docs: ['suspended', 'reviews', 'guidelines'],
     next: ['google-policies', 'get-owner-access', 'change-address'],
+    stepsLayout: 'rows',
+    // find the problem, fix it first, gather evidence, send the appeal, reported reviews
+    stepIcons: [faMagnifyingGlass, faWrench, faFolderOpen, faPaperPlane, faFlag],
   },
   'google-policies': {
     ns: 'policyGuide',
     preview: 'policy',
     docs: ['guidelines', 'ugc', 'edit'],
     next: ['review-calculator', 'tracking-link', 'appeal'],
+    stepsLayout: 'rows',
+    // real name, accurate address + category, no fake reviews, no incentives, no review gating, reply well, stay updated
+    stepIcons: [faSignature, faLocationDot, faBan, faGift, faFilter, faReply, faBell],
   },
-  'get-owner-access': { ns: 'owner', preview: 'owner', docs: ['request', 'add'], next: ['tracking-link', 'google-policies', 'review-calculator'] },
+  'get-owner-access': {
+    ns: 'owner',
+    preview: 'owner',
+    docs: ['request', 'add'],
+    next: ['tracking-link', 'google-policies', 'review-calculator'],
+    stepsLayout: 'rows',
+    // unclaimed profile, known holder, holder unreachable, no reply, transfer primary ownership
+    stepIcons: [faMagnifyingGlass, faUserShield, faUserSlash, faHourglassHalf, faKey],
+  },
 };
 
 type Mistake = { title: string; bad: string; ok: string; text: string };
@@ -148,15 +243,15 @@ export default async function GuidePage({ slug, hl }: { slug: ToolSlug; hl: stri
           <p className="tw:m-0 tw:text-[16px] tw:text-[#475467]">{g('steps.text')}</p>
         </div>
         {guide.preview === 'schema' ? (
-          <SchemaGuideSteps ns={ns} location={guide.ns} />
+          <SchemaGuideSteps ns={ns} location={guide.ns} layout={guide.stepsLayout} icons={guide.stepIcons} />
         ) : guide.preview === 'map' ? (
-          <MapGuideSteps ns={ns} location={guide.ns} />
+          <MapGuideSteps ns={ns} location={guide.ns} layout={guide.stepsLayout} icons={guide.stepIcons} />
         ) : guide.preview === 'tracking' ? (
-          <TrackingGuideSteps ns={ns} location={guide.ns} />
+          <TrackingGuideSteps ns={ns} location={guide.ns} layout={guide.stepsLayout} icons={guide.stepIcons} />
         ) : guide.preview === 'calculator' ? (
           <ReviewCalculator />
         ) : (
-          <GuideSteps ns={ns} preview={guide.preview} location={guide.ns} />
+          <GuideSteps ns={ns} preview={guide.preview} layout={guide.stepsLayout} icons={guide.stepIcons} location={guide.ns} />
         )}
       </section>
 

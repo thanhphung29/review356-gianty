@@ -1,5 +1,6 @@
 'use client';
 
+import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import { useTranslations } from 'next-intl';
 import { ReviewLinkFields, WebsiteLinkFields, useTrackingLink } from '@/components/tools/TrackingLinkBuilder';
 import GuideSteps from './GuideSteps';
@@ -12,7 +13,17 @@ const CARD = 'tw:border tw:border-solid tw:border-[#eaecf0] tw:bg-white tw:p-4';
 const PILL = 'tw:rounded-full tw:border tw:border-solid tw:border-[#d0d5dd] tw:px-3.5 tw:py-1.5 tw:text-[13px] tw:font-semibold tw:text-[#0d4640]';
 
 /** Tracking link guide: the link builders live in steps 1 and 4; where each link is used is illustrated on the right. */
-export default function TrackingGuideSteps({ ns, location }: { ns: string; location: string }) {
+export default function TrackingGuideSteps({
+  ns,
+  location,
+  layout,
+  icons,
+}: {
+  ns: string;
+  location: string;
+  layout?: 'accordion' | 'rows';
+  icons?: IconDefinition[];
+}) {
   const t = useTranslations(ns);
   const state = useTrackingLink();
   const path = t.raw('preview.path') as string[];
@@ -22,12 +33,15 @@ export default function TrackingGuideSteps({ ns, location }: { ns: string; locat
     <GuideSteps
       ns={ns}
       location={location}
+      layout={layout}
+      icons={icons}
       zones={ZONES}
+      sideIllustration
       extra={(i) => (i === 0 ? <WebsiteLinkFields state={state} /> : i === 3 ? <ReviewLinkFields state={state} /> : null)}
       side={(on) => (
         <div className="tw:flex tw:flex-col tw:gap-3" aria-hidden="true">
           {/* The profile on Google Maps */}
-          <div className={`${CARD} tw:flex tw:flex-col tw:gap-3 tw:rounded-[18px] tw:shadow-[0_12px_32px_rgba(16,24,40,.08)]`}>
+          <div className={`${CARD} tw:flex tw:flex-col tw:gap-3 tw:rounded-2xl`}>
             <Zone on={on('path')} className="tw:self-start tw:rounded-lg tw:px-1.5 tw:py-1 tw:text-[12px] tw:text-[#475467]">
               {path.slice(0, -1).map((p) => `${p} › `)}
               <b className="tw:text-[#101828]">{path[path.length - 1]}</b>
