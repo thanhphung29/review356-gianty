@@ -540,7 +540,7 @@
         "title": "集客計測リンク",
         "summary": "Googleマップからのウェブサイト訪問を計測するUTM付きリンクと、口コミ投稿を依頼するリンクを作成。",
         "links": {
-          "utm": "Campaign URL Builder（Google）",
+          "utm": "URL ビルダー：キャンペーン データの収集（Google アナリティクス）",
           "placeId": "プレイスIDとは・確認方法"
         }
       },
@@ -756,7 +756,7 @@
         "reopen": "会話を見る"
       },
       "steps": {
-        "ask": "このステップをAIに質問",
+        "ask": "AIに詳しく聞く",
         "next": "次のステップ",
         "restart": "最初から見る",
         "do": "推奨",
