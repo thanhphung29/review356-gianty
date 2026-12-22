@@ -753,7 +753,11 @@
         "chatOpen": "Your conversation is open in the chat on the right",
         "messages": "{n, plural, one {# message} other {# messages}}",
         "hadMessages": "{n, plural, one {# message so far} other {# messages so far}}",
-        "reopen": "View conversation"
+        "reopen": "View conversation",
+        "chatting": "Chatting",
+        "placeholderOpen": "Ask a follow-up; the answer appears in the chat on the right",
+        "submitOpen": "Send to chat",
+        "unread": "{n, plural, one {# unread reply} other {# unread replies}}"
       },
       "steps": {
         "ask": "Ask AI for more detail",

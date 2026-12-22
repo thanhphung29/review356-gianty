@@ -753,7 +753,11 @@
         "chatOpen": "Cuộc trò chuyện đang mở ở khung chat bên phải",
         "messages": "{n} tin nhắn",
         "hadMessages": "Đã có {n} tin nhắn",
-        "reopen": "Xem lại cuộc trò chuyện"
+        "reopen": "Xem lại cuộc trò chuyện",
+        "chatting": "Đang trò chuyện",
+        "placeholderOpen": "Hỏi tiếp, câu trả lời hiện ở khung chat bên phải",
+        "submitOpen": "Gửi vào chat",
+        "unread": "{n} tin chưa đọc"
       },
       "steps": {
         "ask": "Hỏi AI chi tiết hơn",
