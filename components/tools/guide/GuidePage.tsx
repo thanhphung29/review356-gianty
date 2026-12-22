@@ -117,7 +117,8 @@ export default async function GuidePage({ slug, hl }: { slug: ToolSlug; hl: stri
     <article className="tw:flex tw:flex-col">
       {/* Hero */}
       <section className={`${BLEED} tw:-mt-12 tw:bg-[#e5f0ec] tw:pt-12 tw:pb-14 tw:md:-mt-16 tw:md:pt-14 tw:md:pb-16`}>
-        <div className="tw:mx-auto tw:flex tw:max-w-[820px] tw:flex-col tw:items-center tw:gap-5 tw:text-center">
+        {/* .r365-ai-hero: slides left while the AI chat panel is open (globals.css) */}
+        <div className="r365-ai-hero tw:mx-auto tw:flex tw:max-w-[820px] tw:flex-col tw:items-center tw:gap-5 tw:text-center">
           <nav aria-label="Breadcrumb" className="tw:text-[13px] tw:text-[#475467]">
             <Link href="/tools" className="tw:hover:underline">
               <span className="tw:text-[#475467]">{t('breadcrumb')}</span>

@@ -718,7 +718,12 @@
         "label": "Câu hỏi của Anh/Chị",
         "submit": "Hỏi AI",
         "disclaimer": "Trợ lý AI hướng dẫn theo tài liệu chính thức của Google. Review365 không cam kết thứ hạng hiển thị.",
-        "unavailable": "Trợ lý AI chưa sẵn sàng, vui lòng thử lại sau giây lát."
+        "unavailable": "Trợ lý AI chưa sẵn sàng, vui lòng thử lại sau giây lát.",
+        "answering": "Trợ lý AI đang trả lời ở khung chat bên phải",
+        "chatOpen": "Cuộc trò chuyện đang mở ở khung chat bên phải",
+        "messages": "{n} tin nhắn",
+        "hadMessages": "Đã có {n} tin nhắn",
+        "reopen": "Xem lại cuộc trò chuyện"
       },
       "steps": {
         "ask": "Hỏi AI về bước này",

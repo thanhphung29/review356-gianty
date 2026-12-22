@@ -718,7 +718,12 @@
         "label": "Your question",
         "submit": "Ask AI",
         "disclaimer": "The AI assistant follows Google's official documentation. Review365 does not guarantee search rankings.",
-        "unavailable": "The AI assistant isn't ready yet. Please try again in a moment."
+        "unavailable": "The AI assistant isn't ready yet. Please try again in a moment.",
+        "answering": "The AI assistant is replying in the chat on the right",
+        "chatOpen": "Your conversation is open in the chat on the right",
+        "messages": "{n, plural, one {# message} other {# messages}}",
+        "hadMessages": "{n, plural, one {# message so far} other {# messages so far}}",
+        "reopen": "View conversation"
       },
       "steps": {
         "ask": "Ask AI about this step",
