@@ -107,6 +107,12 @@
         transition: transform .2s ease;
       }
       .desktop-nav a.active::after { transform: scaleX(1); }
+      /* Header "Công cụ" submenu links: no nav underline, wrap long titles, no mobile row borders */
+      .desktop-nav .r365-tools-link::after { display: none; }
+      .desktop-nav .r365-tools-link { white-space: normal !important; }
+      .mobile-links .r365-tools-link { padding: 9px 8px; border-bottom: 0; font-size: 14px; }
+      /* the mobile menu (with the tools list open) can be taller than the screen: scroll inside it */
+      .site-header .mobile-nav { max-height: calc(100dvh - 64px); overflow-y: auto; overscroll-behavior: contain; }
 
       body { overflow-x: hidden; }
 

@@ -6,7 +6,9 @@
       "plans": "Gói dịch vụ",
       "partnership": "Hợp tác",
       "faq": "Giải đáp",
-      "tools": "Công cụ"
+      "tools": "Công cụ",
+      "allTools": "Xem tất cả công cụ",
+      "toolsMenu": "Mở menu công cụ"
     },
     "currentLanguage": "VI",
     "cta": "Chẩn đoán miễn phí",
@@ -753,15 +755,12 @@
         "open": "Mở công cụ"
       },
       "journey": {
-        "title": "Tất cả công cụ theo hành trình hồ sơ",
         "stages": {
-          "start": "Bắt đầu",
+          "start": "Thiết lập hồ sơ",
           "optimize": "Tối ưu",
           "reviews": "Tăng đánh giá",
           "troubleshoot": "Xử lý sự cố"
-        },
-        "current": "Đang xem",
-        "ask": "Không thấy công cụ cần tìm? Hỏi AI"
+        }
       }
     },
     "gbp": {

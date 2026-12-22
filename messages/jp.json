@@ -6,7 +6,9 @@
       "plans": "プラン",
       "partnership": "協業",
       "faq": "よくある質問",
-      "tools": "ツール"
+      "tools": "ツール",
+      "allTools": "すべてのツールを見る",
+      "toolsMenu": "ツールメニューを開く"
     },
     "currentLanguage": "JP",
     "cta": "無料診断",
@@ -753,15 +755,12 @@
         "open": "ツールを開く"
       },
       "journey": {
-        "title": "プロフィール運用の流れで見る全ツール",
         "stages": {
-          "start": "はじめる",
+          "start": "プロフィール設定",
           "optimize": "最適化",
           "reviews": "口コミを増やす",
           "troubleshoot": "トラブル対応"
-        },
-        "current": "表示中",
-        "ask": "お探しのツールが見つからない？AIに質問"
+        }
       }
     },
     "gbp": {

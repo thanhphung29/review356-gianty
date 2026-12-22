@@ -158,12 +158,6 @@ const GUIDES: Record<ToolSlug, Guide> = {
 };
 
 type Mistake = { title: string; bad: string; ok: string; text: string };
-const JOURNEY: { key: 'start' | 'optimize' | 'reviews' | 'troubleshoot'; color: string; numText: string; slugs: ToolSlug[] }[] = [
-  { key: 'start', color: '#0d4640', numText: '#fff', slugs: ['create-business-profile', 'get-owner-access'] },
-  { key: 'optimize', color: '#145b53', numText: '#fff', slugs: ['local-business-schema', 'map-embed', 'tracking-link'] },
-  { key: 'reviews', color: '#e3a73c', numText: '#101828', slugs: ['review-calculator'] },
-  { key: 'troubleshoot', color: '#e55942', numText: '#fff', slugs: ['change-address', 'appeal', 'google-policies'] },
-];
 
 /** Full-width coloured band inside the 1180px tools <main> (body has overflow-x:hidden). */
 const BLEED = 'tw:mx-[calc(50%-50vw)] tw:px-5';
@@ -197,7 +191,7 @@ const Pin = ({ color }: { color: string }) => <FontAwesomeIcon icon={faLocationD
 
 /**
  * Guide layout: hero with the AI assistant, interactive steps next to a sample screen, common mistakes,
- * official docs, CTA, next steps and all tools by profile journey.
+ * official docs, CTA and next steps (all tools are in the header "Công cụ" submenu).
  */
 export default async function GuidePage({ slug, hl }: { slug: ToolSlug; hl: string }) {
   const guide = GUIDES[slug];
@@ -353,7 +347,7 @@ export default async function GuidePage({ slug, hl }: { slug: ToolSlug; hl: stri
         </div>
       </section>
 
-      {/* Already have a profile? + all tools by journey */}
+      {/* Already have a profile? (all tools: header "Công cụ" submenu) */}
       <section className="tw:flex tw:flex-col tw:gap-8">
         <div className="tw:flex tw:flex-col tw:gap-[18px] tw:rounded-[20px] tw:bg-[#e5f0ec] tw:p-5 tw:sm:p-7">
           <div className="tw:flex tw:flex-col tw:gap-1">
@@ -378,53 +372,6 @@ export default async function GuidePage({ slug, hl }: { slug: ToolSlug; hl: stri
               </li>
             ))}
           </ul>
-        </div>
-
-        <div className="tw:flex tw:flex-col tw:gap-[18px]">
-          <h2 className={`${H2} tw:text-[22px] tw:text-[#101828]`}>{s('journey.title')}</h2>
-          <div className="tw:grid tw:gap-6 tw:sm:grid-cols-2 tw:lg:grid-cols-4 tw:lg:gap-4">
-            {JOURNEY.map((stage, i) => (
-              <div key={stage.key} className="tw:flex tw:flex-col tw:gap-2.5">
-                <div className="tw:flex tw:items-center tw:gap-2 tw:pt-3" style={{ borderTop: `3px solid ${stage.color}` }}>
-                  <span
-                    className="tw:flex tw:size-6 tw:items-center tw:justify-center tw:rounded-full tw:text-[12px] tw:font-bold"
-                    style={{ background: stage.color, color: stage.numText }}
-                  >
-                    {i + 1}
-                  </span>
-                  <h3 className="tw:m-0 tw:text-[15px] tw:font-bold tw:text-[#101828]">{s(`journey.stages.${stage.key}`)}</h3>
-                </div>
-                {stage.slugs.map((x) =>
-                  x === slug ? (
-                    <div
-                      key={x}
-                      aria-current="page"
-                      className="tw:flex tw:justify-between tw:gap-2 tw:rounded-xl tw:border-2 tw:border-solid tw:border-[#0d4640] tw:bg-[#e5f0ec] tw:px-3.5 tw:py-3 tw:text-[14px] tw:font-semibold tw:text-[#101828]"
-                    >
-                      {t(`items.${x}.title`)}
-                      <span className="tw:shrink-0 tw:text-[11px] tw:font-bold tw:text-[#0d4640] tw:uppercase">{s('journey.current')}</span>
-                    </div>
-                  ) : (
-                    <Link
-                      key={x}
-                      href={`/tools/${x}`}
-                      className="tw:rounded-xl tw:border tw:border-solid tw:border-[#eaecf0] tw:px-3.5 tw:py-3 tw:transition-colors tw:hover:border-[#b5d3c9] tw:hover:bg-[#f2f8f5]"
-                    >
-                      <span className="tw:text-[14px] tw:font-semibold tw:text-[#101828]">{t(`items.${x}.title`)}</span>
-                    </Link>
-                  ),
-                )}
-              </div>
-            ))}
-          </div>
-          <AskAiButton
-            question=""
-            location={`${guide.ns}_journey`}
-            className="tw:inline-flex tw:items-center tw:gap-2 tw:self-start tw:border-0 tw:bg-transparent tw:p-0 tw:text-left tw:text-[15px] tw:font-semibold tw:text-[#0d4640] tw:underline-offset-4 tw:hover:underline"
-          >
-            <ChatIcon />
-            {s('journey.ask')}
-          </AskAiButton>
         </div>
       </section>
 

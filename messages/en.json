@@ -6,7 +6,9 @@
       "plans": "Plans",
       "partnership": "Partnership",
       "faq": "FAQ",
-      "tools": "Tools"
+      "tools": "Tools",
+      "allTools": "See all tools",
+      "toolsMenu": "Open the tools menu"
     },
     "currentLanguage": "EN",
     "cta": "Free Diagnosis",
@@ -753,15 +755,12 @@
         "open": "Open tool"
       },
       "journey": {
-        "title": "All tools along the profile journey",
         "stages": {
-          "start": "Get started",
+          "start": "Set up",
           "optimize": "Optimize",
           "reviews": "Grow reviews",
           "troubleshoot": "Troubleshoot"
-        },
-        "current": "Viewing",
-        "ask": "Can't find the tool you need? Ask AI"
+        }
       }
     },
     "gbp": {
