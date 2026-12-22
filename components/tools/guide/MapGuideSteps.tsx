@@ -1,5 +1,6 @@
 'use client';
 
+import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import { useTranslations } from 'next-intl';
 import { MapQueryField, MapSizeFields, embedSrc, useMapEmbed } from '@/components/tools/MapEmbedGenerator';
 import { CopyButton } from '@/components/tools/ui';
@@ -32,7 +33,17 @@ function MapSketch({ pinOn, label }: { pinOn: boolean; label: string }) {
 }
 
 /** Map embed guide: the fields live in steps 1–2; the map preview and the embed code (live) on the right. */
-export default function MapGuideSteps({ ns, location }: { ns: string; location: string }) {
+export default function MapGuideSteps({
+  ns,
+  location,
+  layout,
+  icons,
+}: {
+  ns: string;
+  location: string;
+  layout?: 'accordion' | 'rows';
+  icons?: IconDefinition[];
+}) {
   const t = useTranslations(ns);
   const te = useTranslations('tools.embed');
   const state = useMapEmbed();
@@ -42,6 +53,8 @@ export default function MapGuideSteps({ ns, location }: { ns: string; location: 
     <GuideSteps
       ns={ns}
       location={location}
+      layout={layout}
+      icons={icons}
       zones={ZONES}
       extra={(i) => (i === 0 ? <MapQueryField state={state} /> : i === 1 ? <MapSizeFields state={state} /> : null)}
       side={(on) => (

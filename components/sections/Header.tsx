@@ -6,6 +6,9 @@ import { Link, usePathname, useRouter } from '@/i18n/navigation';
 import HomeLink from '@/components/ui/HomeLink';
 import type { Locale } from '@/i18n/routing';
 import { track } from '@/lib/analytics';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faArrowRight, faChevronDown } from '@fortawesome/free-solid-svg-icons';
+import { JOURNEY } from '@/lib/tools';
 
 const NAV = [
   { href: '#solutions', key: 'nav.howItWorks' },
@@ -47,11 +50,15 @@ const SECTION_IDS = NAV.map((n) => n.href.slice(1));
 
 export default function Header() {
   const t = useTranslations('header');
+  const tt = useTranslations('tools');
   const locale = useLocale() as Locale;
   const headerRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const [langOpen, setLangOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  // "Công cụ" submenu: desktop = dropdown on hover / focus / click; mobile = sub-list toggled by the chevron
+  const [toolsOpen, setToolsOpen] = useState(false);
+  const [mobileToolsOpen, setMobileToolsOpen] = useState(false);
   const activeSection = useActiveSection(SECTION_IDS);
   const router = useRouter();
   const pathname = usePathname();
@@ -111,20 +118,52 @@ export default function Header() {
   });
 
   const onTools = pathname.startsWith('/tools');
-  const navLinks = (withActive: boolean) => (
-    <>
-      {NAV.map((n, i) => (
-        <Fragment key={n.href}>
-          {i > 0 && ' '}
-          <HomeLink hash={n.href.slice(1)} className={withActive && activeSection === n.href.slice(1) ? 'active' : undefined}>
-            {t(n.key)}
-          </HomeLink>
-        </Fragment>
-      ))}{' '}
-      <Link href="/tools" className={withActive && onTools ? 'active' : undefined}>
-        {t('nav.tools')}
-      </Link>
-    </>
+  const sectionLinks = (withActive: boolean) =>
+    NAV.map((n, i) => (
+      <Fragment key={n.href}>
+        {i > 0 && ' '}
+        <HomeLink hash={n.href.slice(1)} className={withActive && activeSection === n.href.slice(1) ? 'active' : undefined}>
+          {t(n.key)}
+        </HomeLink>
+      </Fragment>
+    ));
+
+  /** Tool links grouped by profile journey stage (same groups as the /tools page order). */
+  const toolGroups = (mobile: boolean) =>
+    JOURNEY.map((stage) => (
+      <div key={stage.key} className={mobile ? 'tw:flex tw:flex-col tw:pt-2' : 'tw:flex tw:min-w-0 tw:flex-col tw:gap-1'}>
+        <span
+          className="tw:flex tw:items-center tw:gap-2 tw:px-2 tw:pb-1 tw:text-[11px] tw:font-bold tw:tracking-[0.08em] tw:text-[#66736f] tw:uppercase"
+          style={mobile ? undefined : { borderTop: `3px solid ${stage.color}`, paddingTop: 10 }}
+        >
+          {tt(`guide.journey.stages.${stage.key}`)}
+        </span>
+        {stage.slugs.map((slug) => {
+          const here = pathname === `/tools/${slug}`;
+          return (
+            <Link
+              key={slug}
+              href={`/tools/${slug}`}
+              aria-current={here ? 'page' : undefined}
+              onClick={() => setToolsOpen(false)}
+              className={`r365-tools-link tw:flex tw:items-center tw:rounded-lg tw:px-2 tw:py-2 tw:text-[14px] tw:leading-snug tw:font-semibold tw:transition-colors tw:hover:bg-[#e5f0ec] ${here ? 'tw:bg-[#e5f0ec] tw:text-[#0d4640]!' : 'tw:text-[#17231f]!'}`}
+            >
+              {tt(`items.${slug}.title`)}
+            </Link>
+          );
+        })}
+      </div>
+    ));
+
+  const allToolsLink = (
+    <Link
+      href="/tools"
+      onClick={() => setToolsOpen(false)}
+      className="r365-tools-link tw:inline-flex tw:items-center tw:gap-1.5 tw:text-[14px] tw:font-bold tw:text-[#0d4640]! tw:hover:underline tw:underline-offset-4"
+    >
+      {t('nav.allTools')}
+      <FontAwesomeIcon icon={faArrowRight} className="tw:text-[12px]" aria-hidden="true" />
+    </Link>
   );
 
   return (
@@ -133,7 +172,50 @@ export default function Header() {
         <HomeLink className="brand" hash="top">
           <img src="/review-365-logo.png" width="150" height="32" alt="Review365" />
         </HomeLink>{' '}
-        <nav className="desktop-nav">{navLinks(true)}</nav>
+        <nav className="desktop-nav">
+          {sectionLinks(true)} {/* "Công cụ": opens its submenu on hover / keyboard focus; the chevron toggles it on click (touch) */}
+          <div
+            className="tw:flex tw:items-center tw:gap-1"
+            onMouseEnter={() => setToolsOpen(true)}
+            onMouseLeave={() => setToolsOpen(false)}
+            onFocus={() => setToolsOpen(true)}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget as Node)) setToolsOpen(false);
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape') setToolsOpen(false);
+            }}
+          >
+            <Link href="/tools" className={onTools ? 'active' : undefined}>
+              {t('nav.tools')}
+            </Link>
+            <button
+              type="button"
+              aria-expanded={toolsOpen}
+              aria-controls="tools-submenu"
+              aria-label={t('nav.toolsMenu')}
+              onClick={() => setToolsOpen((o) => !o)}
+              className="tw:flex tw:size-6 tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-md tw:border-0 tw:bg-transparent tw:p-0 tw:text-[#52615d] tw:hover:text-[#0d4640]"
+            >
+              <FontAwesomeIcon
+                icon={faChevronDown}
+                className={`tw:text-[10px] tw:transition-transform ${toolsOpen ? 'tw:rotate-180' : ''}`}
+                aria-hidden="true"
+              />
+            </button>
+            {/* Centred under the whole header (positioned against the sticky .site-header) so it never leaves the screen;
+                starts 26px above the header's bottom edge with matching padding = hover bridge from the link to the panel. */}
+            <div
+              id="tools-submenu"
+              className={`tw:absolute tw:top-[calc(100%-26px)] tw:left-1/2 tw:z-[60] tw:-translate-x-1/2 tw:pt-[34px] ${toolsOpen ? 'tw:block' : 'tw:hidden'}`}
+            >
+              <div className="tw:flex tw:w-[min(860px,calc(100vw-40px))] tw:flex-col tw:gap-4 tw:rounded-2xl tw:border tw:border-solid tw:border-[#0d46401f] tw:bg-white tw:p-5 tw:shadow-[0_18px_48px_rgba(13,70,64,.16)]">
+                <div className="tw:grid tw:grid-cols-4 tw:gap-4">{toolGroups(false)}</div>
+                <div className="tw:flex tw:justify-end tw:border-0 tw:border-t tw:border-solid tw:border-[#0d464014] tw:pt-3">{allToolsLink}</div>
+              </div>
+            </div>
+          </div>
+        </nav>
         <div style={{ position: 'relative' }} data-lang-wrap="">
           <button
             type="button"
@@ -144,7 +226,20 @@ export default function Header() {
               e.stopPropagation();
               setLangOpen((o) => !o);
             }}
-            style={{ display: 'flex', alignItems: 'center', gap: '5px', background: '#f7f4ed', border: '1px solid rgba(13,70,64,.15)', borderRadius: '8px', padding: '6px 10px', fontSize: '12px', fontWeight: '700', color: '#0d4640', cursor: 'pointer', transition: 'all .2s' }}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '5px',
+              background: '#f7f4ed',
+              border: '1px solid rgba(13,70,64,.15)',
+              borderRadius: '8px',
+              padding: '6px 10px',
+              fontSize: '12px',
+              fontWeight: '700',
+              color: '#0d4640',
+              cursor: 'pointer',
+              transition: 'all .2s',
+            }}
           >
             <svg width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
               <circle cx="12" cy="12" r="10" />
@@ -157,7 +252,19 @@ export default function Header() {
           </button>{' '}
           <div
             data-lang-dropdown=""
-            style={{ display: langOpen ? 'block' : 'none', position: 'absolute', top: 'calc(100%+6px)', right: '0', background: '#fff', border: '1px solid rgba(13,70,64,.12)', borderRadius: '10px', overflow: 'hidden', boxShadow: '0 8px 24px rgba(13,70,64,.12)', zIndex: '100', minWidth: '100px' }}
+            style={{
+              display: langOpen ? 'block' : 'none',
+              position: 'absolute',
+              top: 'calc(100%+6px)',
+              right: '0',
+              background: '#fff',
+              border: '1px solid rgba(13,70,64,.12)',
+              borderRadius: '10px',
+              overflow: 'hidden',
+              boxShadow: '0 8px 24px rgba(13,70,64,.12)',
+              zIndex: '100',
+              minWidth: '100px',
+            }}
           >
             {LANGS.map((l, i) => {
               const active = l.code === locale;
@@ -207,7 +314,33 @@ export default function Header() {
         }}
       >
         <nav className="mobile-links" data-mobile-links="">
-          {navLinks(false)}
+          {sectionLinks(false)} {/* "Công cụ" + its tool list (toggled by the chevron) */}
+          <div className="tw:flex tw:items-center tw:justify-between">
+            <Link href="/tools" className="tw:flex-1 tw:border-b-0!">
+              {t('nav.tools')}
+            </Link>
+            <button
+              type="button"
+              aria-expanded={mobileToolsOpen}
+              aria-controls="mobile-tools-submenu"
+              aria-label={t('nav.toolsMenu')}
+              onClick={(e) => {
+                e.stopPropagation();
+                setMobileToolsOpen((o) => !o);
+              }}
+              className="tw:flex tw:size-10 tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-lg tw:border-0 tw:bg-transparent tw:p-0 tw:text-[#0d4640]"
+            >
+              <FontAwesomeIcon
+                icon={faChevronDown}
+                className={`tw:text-[13px] tw:transition-transform ${mobileToolsOpen ? 'tw:rotate-180' : ''}`}
+                aria-hidden="true"
+              />
+            </button>
+          </div>
+          <div id="mobile-tools-submenu" className={`tw:flex-col tw:gap-1 tw:pb-2 tw:pl-1 ${mobileToolsOpen ? 'tw:flex' : 'tw:hidden'}`}>
+            {toolGroups(true)}
+            <div className="tw:px-2 tw:pt-3">{allToolsLink}</div>
+          </div>
         </nav>
         <div className="mobile-cta">
           <HomeLink className="button" hash="contact" data-mobile-cta="" onClick={() => track('cta_click', { cta_location: 'header' })}>

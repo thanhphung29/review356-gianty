@@ -1,8 +1,7 @@
 'use client';
 
+import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import { useTranslations } from 'next-intl';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faUpRightFromSquare } from '@fortawesome/free-solid-svg-icons';
 import { SchemaFields, useSchema, useSchemaSample } from '@/components/tools/SchemaGenerator';
 import { CopyButton } from '@/components/tools/ui';
 import GuideSteps from './GuideSteps';
@@ -10,24 +9,36 @@ import { Zone } from './previews';
 
 const RICH_RESULTS_TEST = 'https://search.google.com/test/rich-results';
 const MONO = { fontFamily: 'var(--font-ibm-plex-mono), monospace' } as const;
-/** Steps: 1 fill in → code, 2 copy → copy button, 3 paste → <head>, 4 test → Rich Results Test. */
-const ZONES = [['code'], ['copy'], ['head'], ['test']] as const;
+/** Steps: 1 fill in → code, 2 copy → copy button, 3 paste → the code, 4 test → the code (the Rich Results Test link is in the step). */
+const ZONES = [['code'], ['copy'], ['code'], ['code']] as const;
 
 /** Schema LocalBusiness guide: the form lives in step 1, the JSON-LD (updated live) on the right. */
-export default function SchemaGuideSteps({ ns, location }: { ns: string; location: string }) {
-  const t = useTranslations(ns);
+export default function SchemaGuideSteps({
+  ns,
+  location,
+  layout,
+  icons,
+}: {
+  ns: string;
+  location: string;
+  layout?: 'accordion' | 'rows';
+  icons?: IconDefinition[];
+}) {
   const ts = useTranslations('tools.schema');
-  const ta = useTranslations('tools.guide.appendix');
   const state = useSchema();
   const sample = useSchemaSample();
-  const title = state.f.name.trim() || ts('examples.name');
 
   return (
     <GuideSteps
       ns={ns}
       location={location}
+      layout={layout}
+      icons={icons}
+      hideSideLabel
       zones={ZONES}
       extra={(i) => (i === 0 ? <SchemaFields state={state} /> : null)}
+      // step 4: the test's name in the text links to it
+      textLinks={{ 'Rich Results Test': RICH_RESULTS_TEST, 'リッチリザルト テスト': RICH_RESULTS_TEST }}
       side={(on) => (
         <>
           <Zone on={on('code')} className="tw:flex tw:flex-col tw:gap-1.5 tw:rounded-xl">
@@ -43,34 +54,6 @@ export default function SchemaGuideSteps({ ns, location }: { ns: string; locatio
                 {state.filled ? state.code : sample}
               </code>
             </pre>
-          </Zone>
-
-          <Zone
-            on={on('head')}
-            className="tw:rounded-xl tw:border tw:border-solid tw:border-[#eaecf0] tw:bg-white tw:px-3.5 tw:py-3 tw:text-[13px] tw:leading-[1.7] tw:text-[#475467]"
-            style={MONO}
-          >
-            <div>&lt;head&gt;</div>
-            <div className="tw:truncate tw:pl-4">&lt;title&gt;{title}&lt;/title&gt;</div>
-            <div className="tw:pl-4">
-              <span className="tw:rounded tw:bg-[#fdf3df] tw:px-1 tw:py-px tw:font-semibold tw:text-[#101828]">
-                &lt;script type=&quot;application/ld+json&quot;&gt;…&lt;/script&gt;
-              </span>
-            </div>
-            <div>&lt;/head&gt;</div>
-          </Zone>
-
-          <Zone on={on('test')} className="tw:self-start tw:rounded-full">
-            <a
-              href={RICH_RESULTS_TEST}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="tw:group tw:inline-flex tw:items-center tw:gap-2 tw:rounded-full tw:border tw:border-solid tw:border-[#b5d3c9] tw:bg-white tw:px-4 tw:py-2.5 tw:transition-colors tw:hover:border-[#0d4640]"
-            >
-              <FontAwesomeIcon icon={faUpRightFromSquare} className="tw:text-[12px] tw:text-[#0d4640]" aria-hidden="true" />
-              <span className="tw:text-[14px] tw:font-semibold tw:text-[#0d4640]">{t('testLink')}</span>
-              <span className="tw:sr-only"> {ta('newTab')}</span>
-            </a>
           </Zone>
         </>
       )}

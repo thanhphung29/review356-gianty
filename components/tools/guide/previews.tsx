@@ -52,28 +52,54 @@ function StepMarker({ n, className = '' }: { n: number; className?: string }) {
  * edge, an "Illustration · sample data" header, an optional browser bar with the Google address the screen
  * imitates, and a dark veil that leaves only the active step's zones bright.
  */
-export function IllustrationFrame({ label, url, step, children }: { label: string; url?: string; step?: number; children: ReactNode }) {
+export function IllustrationFrame({
+  label,
+  url,
+  step,
+  bare = false,
+  children,
+}: {
+  label: string;
+  url?: string;
+  step?: number;
+  /** only the browser window: no dashed showcase and no visible title/note; the badge moves into the browser bar */
+  bare?: boolean;
+  children: ReactNode;
+}) {
   const t = useTranslations('tools.guide.illustration');
+  const badge = (
+    <span
+      className="tw:inline-flex tw:flex-none tw:items-center tw:gap-1.5 tw:rounded-full tw:bg-[#fbebcb] tw:px-2.5 tw:py-1 tw:text-[12px] tw:font-bold tw:tracking-[0.6px] tw:text-[#8a5a0b] tw:uppercase"
+      style={{ border: '1px solid #efd9a9' }}
+    >
+      <FontAwesomeIcon icon={faImage} aria-hidden="true" />
+      {t('badge')}
+    </span>
+  );
   return (
     <figure
-      className="tw:m-0 tw:flex tw:flex-col tw:gap-3 tw:rounded-[22px] tw:p-3 tw:sm:p-4"
-      style={{ border: '2px dashed #d6cdb8', background: 'radial-gradient(#ddd5c3 1px, transparent 1.2px) 0 0 / 14px 14px, #f7f3ea' }}
+      className={`tw:m-0 tw:flex tw:flex-col tw:gap-3 ${bare ? 'tw:flex-1' : 'tw:rounded-[22px] tw:p-3 tw:sm:p-4'}`}
+      style={bare ? undefined : { border: '2px dashed #d6cdb8', background: 'radial-gradient(#ddd5c3 1px, transparent 1.2px) 0 0 / 14px 14px, #f7f3ea' }}
     >
-      <figcaption className="tw:flex tw:flex-wrap tw:items-start tw:justify-between tw:gap-x-3 tw:gap-y-2 tw:px-1">
-        <div className="tw:flex tw:min-w-0 tw:flex-col tw:gap-0.5">
-          <span className="tw:text-[15px] tw:leading-snug tw:font-semibold tw:text-[#101828]">{label}</span>
-          <span className="tw:text-[13px] tw:leading-snug tw:text-[#667085]">{t('note')}</span>
-        </div>
-        <span
-          className="tw:inline-flex tw:flex-none tw:items-center tw:gap-1.5 tw:rounded-full tw:bg-[#fbebcb] tw:px-2.5 tw:py-1 tw:text-[12px] tw:font-bold tw:tracking-[0.6px] tw:text-[#8a5a0b] tw:uppercase"
-          style={{ border: '1px solid #efd9a9' }}
-        >
-          <FontAwesomeIcon icon={faImage} aria-hidden="true" />
-          {t('badge')}
-        </span>
-      </figcaption>
+      {bare ? (
+        <figcaption className="tw:sr-only">
+          {label}. {t('note')}
+        </figcaption>
+      ) : (
+        <figcaption className="tw:flex tw:flex-wrap tw:items-start tw:justify-between tw:gap-x-3 tw:gap-y-2 tw:px-1">
+          <div className="tw:flex tw:min-w-0 tw:flex-col tw:gap-0.5">
+            <span className="tw:text-[15px] tw:leading-snug tw:font-semibold tw:text-[#101828]">{label}</span>
+            <span className="tw:text-[13px] tw:leading-snug tw:text-[#667085]">{t('note')}</span>
+          </div>
+          {badge}
+        </figcaption>
+      )}
 
-      <div className="tw:rounded-[14px] tw:bg-white tw:shadow-[0_8px_24px_rgba(16,24,40,.08)]" style={{ border: '1px solid #e4e7ec' }}>
+      {/* bare: no showcase around it, so a stronger shadow lifts the window off the page */}
+      <div
+        className={`tw:rounded-[14px] tw:bg-white ${bare ? 'tw:flex tw:flex-1 tw:flex-col ' : ''}${bare ? 'tw:shadow-[0_24px_56px_rgba(16,24,40,.28),0_6px_16px_rgba(16,24,40,.14)]' : 'tw:shadow-[0_8px_24px_rgba(16,24,40,.08)]'}`}
+        style={{ border: '1px solid #e4e7ec' }}
+      >
         {url && (
           <div
             className="tw:flex tw:items-center tw:gap-2.5 tw:rounded-t-[14px] tw:bg-[#f2f4f7] tw:px-3 tw:py-2"
@@ -89,10 +115,17 @@ export function IllustrationFrame({ label, url, step, children }: { label: strin
               <FontAwesomeIcon icon={faLock} className="tw:text-[10px]" />
               <span className="tw:truncate">{url}</span>
             </span>
+            {bare && badge}
+          </div>
+        )}
+        {bare && !url && (
+          <div className="tw:flex tw:justify-end tw:px-3 tw:py-3" aria-hidden="true">
+            {badge}
           </div>
         )}
         {/* Dark veil over the sample screen (not the browser bar): only the lit zones (z-index 2) stay bright. */}
-        <div className="tw:relative">
+        {/* bare: fills the height the layout gives it (the veil too) */}
+        <div className={`tw:relative ${bare ? 'tw:flex-1' : ''}`}>
           {children}
           {step !== undefined && (
             <div

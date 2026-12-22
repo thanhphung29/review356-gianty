@@ -155,7 +155,8 @@ export function SchemaFields({ state }: { state: SchemaState }) {
       {/* Opening days: 7 round toggles, selected = the site's gold (--gold #e3a73c, teal text like .button-gold). */}
       <fieldset className="tw:m-0 tw:min-w-0 tw:border-0 tw:p-0 tw:sm:col-span-2">
         <legend className="tw:mb-1.5 tw:p-0 tw:text-[13px] tw:font-semibold tw:text-[#52615c]">{t('days')}</legend>
-        <div className="tw:flex tw:flex-wrap tw:items-center tw:gap-1.5 tw:sm:gap-2">
+        {/* desktop: always one row (7 equal columns, circles shrink to fit the narrow step panel) */}
+        <div className="tw:flex tw:flex-wrap tw:items-center tw:gap-1.5 tw:sm:gap-2 tw:lg:grid tw:lg:grid-cols-7 tw:lg:gap-1.5">
           {DAYS.map(([d]) => {
             const on = days.includes(d);
             return (
@@ -170,7 +171,7 @@ export function SchemaFields({ state }: { state: SchemaState }) {
                   fontSize: 13,
                   fontWeight: 700,
                 }}
-                className={`tw:inline-flex tw:size-9 tw:shrink-0 tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-full tw:border tw:border-solid tw:p-0 tw:transition-colors tw:duration-200 tw:focus-visible:outline-2 tw:focus-visible:outline-offset-2 tw:focus-visible:outline-[#c68b22] tw:sm:size-[40px] ${
+                className={`tw:inline-flex tw:size-9 tw:shrink-0 tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-full tw:border tw:border-solid tw:p-0 tw:transition-colors tw:duration-200 tw:focus-visible:outline-2 tw:focus-visible:outline-offset-2 tw:focus-visible:outline-[#c68b22] tw:sm:size-[40px] tw:lg:aspect-square tw:lg:h-auto tw:lg:w-full tw:lg:max-w-10 ${
                   on
                     ? 'tw:border-[#e3a73c] tw:bg-[#e3a73c] tw:text-[#0d4640] tw:shadow-[0_6px_14px_rgba(227,167,60,.32)] tw:hover:border-[#f0b84f] tw:hover:bg-[#f0b84f]'
                     : 'tw:border-[#0d464033] tw:bg-white tw:text-[#8a9691] tw:hover:border-[#e3a73c] tw:hover:text-[#c68b22]'

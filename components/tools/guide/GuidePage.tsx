@@ -1,7 +1,49 @@
 import type { ReactNode } from 'react';
 import { getTranslations } from 'next-intl/server';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowDown, faArrowRight, faCheck, faLocationDot, faTriangleExclamation, faUpRightFromSquare, faXmark } from '@fortawesome/free-solid-svg-icons';
+import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
+import {
+  faArrowDown,
+  faArrowRight,
+  faArrowsRotate,
+  faBan,
+  faBell,
+  faChartLine,
+  faCheck,
+  faCircleCheck,
+  faCircleExclamation,
+  faClipboardList,
+  faCode,
+  faCopy,
+  faExpand,
+  faFilter,
+  faFlag,
+  faFolderOpen,
+  faGift,
+  faHourglassHalf,
+  faKey,
+  faLink,
+  faLocationDot,
+  faMagnifyingGlass,
+  faMapLocationDot,
+  faPaperPlane,
+  faPaperclip,
+  faPenToSquare,
+  faPhone,
+  faQrcode,
+  faReply,
+  faSignature,
+  faStar,
+  faStore,
+  faTags,
+  faTriangleExclamation,
+  faUpRightFromSquare,
+  faUserCheck,
+  faUserShield,
+  faUserSlash,
+  faWrench,
+  faXmark,
+} from '@fortawesome/free-solid-svg-icons';
 import { Link } from '@/i18n/navigation';
 import { getTool, localizedHelpUrl, type ToolSlug } from '@/lib/tools';
 import ToolsCtaButton from './ToolsCtaButton';
@@ -26,6 +68,10 @@ type Guide = {
   next: ToolSlug[];
   /** index of the mistake illustrated with map pins instead of wrong/right text */
   pinsMistake?: number;
+  /** 'rows': steps in one row on top, then the active step next to the sample screen (default: accordion) */
+  stepsLayout?: 'rows';
+  /** 'rows' layout: one icon per step (map pins in the step row), same order as the steps */
+  stepIcons?: IconDefinition[];
 };
 
 /** Content and layout options of each tool page. */
@@ -36,39 +82,82 @@ const GUIDES: Record<ToolSlug, Guide> = {
     docs: ['add', 'verify', 'guidelines'],
     next: ['get-owner-access', 'tracking-link', 'review-calculator'],
     pinsMistake: 1,
+    stepsLayout: 'rows',
+    // prepare info, start, category, address, contact, verify, complete
+    stepIcons: [faClipboardList, faStore, faTags, faLocationDot, faPhone, faUserCheck, faStar],
   },
-  'local-business-schema': { ns: 'schemaGuide', preview: 'schema', docs: ['docs'], next: ['map-embed', 'tracking-link', 'google-policies'] },
-  'map-embed': { ns: 'mapGuide', preview: 'map', docs: ['embedApi'], next: ['local-business-schema', 'tracking-link', 'review-calculator'] },
-  'tracking-link': { ns: 'trackingGuide', preview: 'tracking', docs: ['utm', 'placeId'], next: ['review-calculator', 'local-business-schema', 'map-embed'] },
+  'local-business-schema': {
+    ns: 'schemaGuide',
+    preview: 'schema',
+    docs: ['docs'],
+    next: ['map-embed', 'tracking-link', 'google-policies'],
+    stepsLayout: 'rows',
+    // fill in, copy the code, paste into the website, test
+    stepIcons: [faPenToSquare, faCopy, faCode, faCircleCheck],
+  },
+  'map-embed': {
+    ns: 'mapGuide',
+    preview: 'map',
+    docs: ['embedApi'],
+    next: ['local-business-schema', 'tracking-link', 'review-calculator'],
+    stepsLayout: 'rows',
+    // name + address, size + zoom, copy + paste
+    stepIcons: [faLocationDot, faExpand, faCode],
+  },
+  'tracking-link': {
+    ns: 'trackingGuide',
+    preview: 'tracking',
+    docs: ['utm', 'placeId'],
+    next: ['review-calculator', 'local-business-schema', 'map-embed'],
+    stepsLayout: 'rows',
+    // UTM website link, add it to the profile, read the numbers, review invite link
+    stepIcons: [faLink, faPaperclip, faChartLine, faQrcode],
+  },
   'review-calculator': {
     ns: 'calcGuide',
     preview: 'calculator',
     docs: ['score', 'ranking', 'ugc'],
     next: ['tracking-link', 'google-policies', 'local-business-schema'],
   },
-  'change-address': { ns: 'address', preview: 'address', docs: ['edit', 'verify'], next: ['map-embed', 'local-business-schema', 'appeal'] },
+  'change-address': {
+    ns: 'address',
+    preview: 'address',
+    docs: ['edit', 'verify'],
+    next: ['map-embed', 'local-business-schema', 'appeal'],
+    stepsLayout: 'rows',
+    // don't create a new profile, open edit, new address + pin, wait for review, update everywhere
+    stepIcons: [faCircleExclamation, faPenToSquare, faMapLocationDot, faHourglassHalf, faArrowsRotate],
+  },
   appeal: {
     ns: 'appealGuide',
     preview: 'appeal',
     docs: ['suspended', 'reviews', 'guidelines'],
     next: ['google-policies', 'get-owner-access', 'change-address'],
+    stepsLayout: 'rows',
+    // find the problem, fix it first, gather evidence, send the appeal, reported reviews
+    stepIcons: [faMagnifyingGlass, faWrench, faFolderOpen, faPaperPlane, faFlag],
   },
   'google-policies': {
     ns: 'policyGuide',
     preview: 'policy',
     docs: ['guidelines', 'ugc', 'edit'],
     next: ['review-calculator', 'tracking-link', 'appeal'],
+    stepsLayout: 'rows',
+    // real name, accurate address + category, no fake reviews, no incentives, no review gating, reply well, stay updated
+    stepIcons: [faSignature, faLocationDot, faBan, faGift, faFilter, faReply, faBell],
   },
-  'get-owner-access': { ns: 'owner', preview: 'owner', docs: ['request', 'add'], next: ['tracking-link', 'google-policies', 'review-calculator'] },
+  'get-owner-access': {
+    ns: 'owner',
+    preview: 'owner',
+    docs: ['request', 'add'],
+    next: ['tracking-link', 'google-policies', 'review-calculator'],
+    stepsLayout: 'rows',
+    // unclaimed profile, known holder, holder unreachable, no reply, transfer primary ownership
+    stepIcons: [faMagnifyingGlass, faUserShield, faUserSlash, faHourglassHalf, faKey],
+  },
 };
 
 type Mistake = { title: string; bad: string; ok: string; text: string };
-const JOURNEY: { key: 'start' | 'optimize' | 'reviews' | 'troubleshoot'; color: string; numText: string; slugs: ToolSlug[] }[] = [
-  { key: 'start', color: '#0d4640', numText: '#fff', slugs: ['create-business-profile', 'get-owner-access'] },
-  { key: 'optimize', color: '#145b53', numText: '#fff', slugs: ['local-business-schema', 'map-embed', 'tracking-link'] },
-  { key: 'reviews', color: '#e3a73c', numText: '#101828', slugs: ['review-calculator'] },
-  { key: 'troubleshoot', color: '#e55942', numText: '#fff', slugs: ['change-address', 'appeal', 'google-policies'] },
-];
 
 /** Full-width coloured band inside the 1180px tools <main> (body has overflow-x:hidden). */
 const BLEED = 'tw:mx-[calc(50%-50vw)] tw:px-5';
@@ -102,7 +191,7 @@ const Pin = ({ color }: { color: string }) => <FontAwesomeIcon icon={faLocationD
 
 /**
  * Guide layout: hero with the AI assistant, interactive steps next to a sample screen, common mistakes,
- * official docs, CTA, next steps and all tools by profile journey.
+ * official docs, CTA and next steps (all tools are in the header "Công cụ" submenu).
  */
 export default async function GuidePage({ slug, hl }: { slug: ToolSlug; hl: string }) {
   const guide = GUIDES[slug];
@@ -117,7 +206,8 @@ export default async function GuidePage({ slug, hl }: { slug: ToolSlug; hl: stri
     <article className="tw:flex tw:flex-col">
       {/* Hero */}
       <section className={`${BLEED} tw:-mt-12 tw:bg-[#e5f0ec] tw:pt-12 tw:pb-14 tw:md:-mt-16 tw:md:pt-14 tw:md:pb-16`}>
-        <div className="tw:mx-auto tw:flex tw:max-w-[820px] tw:flex-col tw:items-center tw:gap-5 tw:text-center">
+        {/* .r365-ai-hero: slides left while the AI chat panel is open (globals.css) */}
+        <div className="r365-ai-hero tw:mx-auto tw:flex tw:max-w-[820px] tw:flex-col tw:items-center tw:gap-5 tw:text-center">
           <nav aria-label="Breadcrumb" className="tw:text-[13px] tw:text-[#475467]">
             <Link href="/tools" className="tw:hover:underline">
               <span className="tw:text-[#475467]">{t('breadcrumb')}</span>
@@ -147,15 +237,15 @@ export default async function GuidePage({ slug, hl }: { slug: ToolSlug; hl: stri
           <p className="tw:m-0 tw:text-[16px] tw:text-[#475467]">{g('steps.text')}</p>
         </div>
         {guide.preview === 'schema' ? (
-          <SchemaGuideSteps ns={ns} location={guide.ns} />
+          <SchemaGuideSteps ns={ns} location={guide.ns} layout={guide.stepsLayout} icons={guide.stepIcons} />
         ) : guide.preview === 'map' ? (
-          <MapGuideSteps ns={ns} location={guide.ns} />
+          <MapGuideSteps ns={ns} location={guide.ns} layout={guide.stepsLayout} icons={guide.stepIcons} />
         ) : guide.preview === 'tracking' ? (
-          <TrackingGuideSteps ns={ns} location={guide.ns} />
+          <TrackingGuideSteps ns={ns} location={guide.ns} layout={guide.stepsLayout} icons={guide.stepIcons} />
         ) : guide.preview === 'calculator' ? (
           <ReviewCalculator />
         ) : (
-          <GuideSteps ns={ns} preview={guide.preview} location={guide.ns} />
+          <GuideSteps ns={ns} preview={guide.preview} layout={guide.stepsLayout} icons={guide.stepIcons} location={guide.ns} />
         )}
       </section>
 
@@ -257,7 +347,7 @@ export default async function GuidePage({ slug, hl }: { slug: ToolSlug; hl: stri
         </div>
       </section>
 
-      {/* Already have a profile? + all tools by journey */}
+      {/* Already have a profile? (all tools: header "Công cụ" submenu) */}
       <section className="tw:flex tw:flex-col tw:gap-8">
         <div className="tw:flex tw:flex-col tw:gap-[18px] tw:rounded-[20px] tw:bg-[#e5f0ec] tw:p-5 tw:sm:p-7">
           <div className="tw:flex tw:flex-col tw:gap-1">
@@ -282,53 +372,6 @@ export default async function GuidePage({ slug, hl }: { slug: ToolSlug; hl: stri
               </li>
             ))}
           </ul>
-        </div>
-
-        <div className="tw:flex tw:flex-col tw:gap-[18px]">
-          <h2 className={`${H2} tw:text-[22px] tw:text-[#101828]`}>{s('journey.title')}</h2>
-          <div className="tw:grid tw:gap-6 tw:sm:grid-cols-2 tw:lg:grid-cols-4 tw:lg:gap-4">
-            {JOURNEY.map((stage, i) => (
-              <div key={stage.key} className="tw:flex tw:flex-col tw:gap-2.5">
-                <div className="tw:flex tw:items-center tw:gap-2 tw:pt-3" style={{ borderTop: `3px solid ${stage.color}` }}>
-                  <span
-                    className="tw:flex tw:size-6 tw:items-center tw:justify-center tw:rounded-full tw:text-[12px] tw:font-bold"
-                    style={{ background: stage.color, color: stage.numText }}
-                  >
-                    {i + 1}
-                  </span>
-                  <h3 className="tw:m-0 tw:text-[15px] tw:font-bold tw:text-[#101828]">{s(`journey.stages.${stage.key}`)}</h3>
-                </div>
-                {stage.slugs.map((x) =>
-                  x === slug ? (
-                    <div
-                      key={x}
-                      aria-current="page"
-                      className="tw:flex tw:justify-between tw:gap-2 tw:rounded-xl tw:border-2 tw:border-solid tw:border-[#0d4640] tw:bg-[#e5f0ec] tw:px-3.5 tw:py-3 tw:text-[14px] tw:font-semibold tw:text-[#101828]"
-                    >
-                      {t(`items.${x}.title`)}
-                      <span className="tw:shrink-0 tw:text-[11px] tw:font-bold tw:text-[#0d4640] tw:uppercase">{s('journey.current')}</span>
-                    </div>
-                  ) : (
-                    <Link
-                      key={x}
-                      href={`/tools/${x}`}
-                      className="tw:rounded-xl tw:border tw:border-solid tw:border-[#eaecf0] tw:px-3.5 tw:py-3 tw:transition-colors tw:hover:border-[#b5d3c9] tw:hover:bg-[#f2f8f5]"
-                    >
-                      <span className="tw:text-[14px] tw:font-semibold tw:text-[#101828]">{t(`items.${x}.title`)}</span>
-                    </Link>
-                  ),
-                )}
-              </div>
-            ))}
-          </div>
-          <AskAiButton
-            question=""
-            location={`${guide.ns}_journey`}
-            className="tw:inline-flex tw:items-center tw:gap-2 tw:self-start tw:border-0 tw:bg-transparent tw:p-0 tw:text-left tw:text-[15px] tw:font-semibold tw:text-[#0d4640] tw:underline-offset-4 tw:hover:underline"
-          >
-            <ChatIcon />
-            {s('journey.ask')}
-          </AskAiButton>
         </div>
       </section>
 

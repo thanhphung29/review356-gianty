@@ -11,12 +11,16 @@ const UNAVAILABLE_EVENT = 'r365:ask-ai-unavailable';
 /**
  * "Ask AI" = the site's Koriva chat (bottom-right, loaded by <Fab>): opens it and sends the question.
  * `send: false` only fills the chat input, for the visitor to finish; an empty question just opens the chat.
- * If the widget hasn't loaded, <AskAiToast> says so.
+ * Returns false (and <AskAiToast> says so) if the widget hasn't loaded.
  */
-export function askAi(question: string, location: string, { send = true }: { send?: boolean } = {}) {
+export function askAi(question: string, location: string, { send = true }: { send?: boolean } = {}): boolean {
   track('ask_ai_click', { ask_location: location });
-  if (window.Koriva?.ask) window.Koriva.ask(question, { send });
-  else window.dispatchEvent(new Event(UNAVAILABLE_EVENT));
+  if (window.Koriva?.ask) {
+    window.Koriva.ask(question, { send });
+    return true;
+  }
+  window.dispatchEvent(new Event(UNAVAILABLE_EVENT));
+  return false;
 }
 
 /** Legacy `button{font:inherit}` is unlayered and beats Tailwind font utilities → set the font inline. */
