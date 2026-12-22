@@ -540,7 +540,7 @@
         "title": "Tracking links",
         "summary": "Build a UTM-tagged link to measure website visits from Google Maps, and a link that invites customers to write a review.",
         "links": {
-          "utm": "Campaign URL Builder (Google)",
+          "utm": "URL builders: collect campaign data (Google Analytics)",
           "placeId": "What a Place ID is & how to find it"
         }
       },
@@ -756,7 +756,7 @@
         "reopen": "View conversation"
       },
       "steps": {
-        "ask": "Ask AI about this step",
+        "ask": "Ask AI for more detail",
         "next": "Next step",
         "restart": "Start over",
         "do": "Do",

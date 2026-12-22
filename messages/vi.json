@@ -540,7 +540,7 @@
         "title": "Link đo khách",
         "summary": "Tạo link có gắn UTM để đo lượng khách vào website từ Google Maps, và link mời khách viết đánh giá.",
         "links": {
-          "utm": "Campaign URL Builder (Google)",
+          "utm": "Trình tạo URL: thu thập dữ liệu chiến dịch (Google Analytics)",
           "placeId": "Place ID là gì & cách tra"
         }
       },
@@ -756,7 +756,7 @@
         "reopen": "Xem lại cuộc trò chuyện"
       },
       "steps": {
-        "ask": "Hỏi AI về bước này",
+        "ask": "Hỏi AI chi tiết hơn",
         "next": "Bước tiếp theo",
         "restart": "Xem lại từ đầu",
         "do": "Nên làm",
