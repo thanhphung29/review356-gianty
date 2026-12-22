@@ -753,7 +753,11 @@
         "chatOpen": "右側のチャットで会話中です",
         "messages": "{n}件のメッセージ",
         "hadMessages": "これまでのメッセージ：{n}件",
-        "reopen": "会話を見る"
+        "reopen": "会話を見る",
+        "chatting": "会話中",
+        "placeholderOpen": "続けて質問できます。回答は右側のチャットに表示されます",
+        "submitOpen": "チャットに送信",
+        "unread": "未読 {n} 件"
       },
       "steps": {
         "ask": "AIに詳しく聞く",
