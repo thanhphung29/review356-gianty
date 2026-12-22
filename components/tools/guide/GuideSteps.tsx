@@ -211,11 +211,12 @@ export default function GuideSteps({
         </ul>
       )}
       {extra?.(i)}
-      <div className="tw:flex tw:flex-wrap tw:gap-2.5">
+      {/* one row in the narrow desktop step panel: tighter gap/padding (still wraps if a language needs more room) */}
+      <div className="tw:flex tw:flex-wrap tw:gap-2.5 tw:lg:gap-1.5">
         <button
           type="button"
           onClick={() => askAi(t('steps.askQuestion', { n: i + 1, title: s.title }), `${location}_step`)}
-          className="tw:inline-flex tw:min-h-[38px] tw:cursor-pointer tw:items-center tw:gap-1.5 tw:rounded-full tw:border tw:border-[#b5d3c9] tw:bg-white tw:px-3.5 tw:py-2 tw:text-[14px] tw:font-semibold tw:text-[#0d4640] tw:transition-colors tw:hover:bg-[#f2f8f5]"
+          className="tw:inline-flex tw:min-h-[38px] tw:cursor-pointer tw:items-center tw:gap-1.5 tw:rounded-full tw:border tw:border-[#b5d3c9] tw:bg-white tw:px-3.5 tw:py-2 tw:text-[14px] tw:whitespace-nowrap tw:lg:px-3 tw:font-semibold tw:text-[#0d4640] tw:transition-colors tw:hover:bg-[#f2f8f5]"
           style={SMALL_BTN}
         >
           <ChatIcon size={14} />
@@ -224,7 +225,7 @@ export default function GuideSteps({
         <button
           type="button"
           onClick={() => pick(cur < total ? cur + 1 : 1)}
-          className="tw:min-h-[38px] tw:cursor-pointer tw:rounded-full tw:border-0 tw:bg-[#0d4640] tw:px-4 tw:py-2 tw:text-[14px] tw:font-semibold tw:text-white tw:transition-colors tw:hover:bg-[#145b53]"
+          className="tw:min-h-[38px] tw:cursor-pointer tw:rounded-full tw:border-0 tw:bg-[#0d4640] tw:px-4 tw:py-2 tw:text-[14px] tw:font-semibold tw:whitespace-nowrap tw:text-white tw:lg:px-3.5 tw:transition-colors tw:hover:bg-[#145b53]"
           style={SMALL_BTN}
         >
           {cur < total ? tg('next') : tg('restart')}
