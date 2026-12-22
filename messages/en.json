@@ -634,7 +634,35 @@
         "easy": "We chose the lowest star mix that still keeps the number of new reviews reasonable.",
         "hard": "This target needs almost all new reviews to be 5★, which is very hard when you invite every customer alike."
       },
-      "method": "Based on Google's guidance: the review score is the average of all ratings published on Google, and a new score can take up to 2 weeks to appear. Google doesn't publish how it rounds, so this is an estimate."
+      "method": "Based on Google's guidance: the review score is the average of all ratings published on Google, and a new score can take up to 2 weeks to appear. Google doesn't publish how it rounds, so this is an estimate.",
+      "when": {
+        "title": "How long will it take?",
+        "text": "Enter your daily customers and the share who leave a review; we estimate how long it takes to get the new reviews above.",
+        "perDay": "Average customers per day",
+        "perDayHint": "Whole number",
+        "rate": "% of customers who leave a review",
+        "rateHint": "From 0.1 to 100",
+        "assume": "Assumption: 3% is a placeholder for illustration, not verified data. Adjust it to your store. Invite every customer the same way, without picking who to ask. You can create an invite link with the <link>Tracking links</link> tool.",
+        "label": "Estimated time",
+        "days": "<pre>About</pre><num>{n}</num><post>{n, plural, one {day} other {days}}</post>",
+        "long": "That is about {perDay} new reviews a day; you need {n} more, so {duration}. Expected around {date} if you start today.",
+        "duration": {
+          "days": "{d, plural, one {# day} other {# days}}",
+          "months": "about {m, plural, one {# month} other {# months}}",
+          "weeks": "about {w, plural, one {# week} other {# weeks}}",
+          "monthsWeeks": "about {m, plural, one {# month} other {# months}} and {w, plural, one {# week} other {# weeks}}"
+        },
+        "scenTitle": "If you invite customers better and more of them leave a review",
+        "scenRate": "{rate}% of customers leave a review",
+        "scenDays": "{n, plural, one {# day} other {# days}}",
+        "note": {
+          "invalid": "Enter a valid rating and review count above first.",
+          "done": "Your store already meets the target; no new reviews needed.",
+          "input": "Enter customers per day and the review rate to see the result.",
+          "ok": "The rating shown on Google can take up to 2 weeks to update after reviews are posted."
+        },
+        "method": "How it's calculated: new reviews per day = customers × review rate; days = reviews needed ÷ new reviews per day. This is an estimate, not a guarantee."
+      }
     },
     "tracking": {
       "website": "Website URL",
