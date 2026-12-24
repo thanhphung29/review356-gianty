@@ -502,8 +502,8 @@
     "copied": "Copied!",
     "items": {
       "create-business-profile": {
-        "title": "Create a Google Business Profile",
-        "summary": "Register your business so your store appears on Google Maps and Google Search.",
+        "title": "How to create a Google Business Profile",
+        "summary": "No profile? Customers will find… your neighbor instead.",
         "links": {
           "add": "Add or claim your Business Profile",
           "verify": "Verify your business on Google",
@@ -511,8 +511,8 @@
         }
       },
       "google-policies": {
-        "title": "Google policies & updates",
-        "summary": "The key rules for profile information and reviews. Violations can get reviews removed or the profile suspended.",
+        "title": "Google policies and updates",
+        "summary": "Know the rules before Google shows you the red card.",
         "links": {
           "guidelines": "Guidelines for representing your business on Google",
           "ugc": "Prohibited & restricted content on Google Maps",
@@ -520,8 +520,8 @@
         }
       },
       "review-calculator": {
-        "title": "Review calculator",
-        "summary": "How many more 5★ reviews do you need to reach your target rating (e.g. from 4.2 to 4.5)?",
+        "title": "Calculate the reviews you need to raise your star rating",
+        "summary": "Aiming for 4.5 stars? Do the math first, pray later.",
         "links": {
           "ugc": "Maps user-contributed content policy",
           "score": "Understand review scores for local places & businesses",
@@ -529,38 +529,38 @@
         }
       },
       "change-address": {
-        "title": "Change your address",
-        "summary": "Update the address after moving, or fix a misplaced pin, while keeping all your reviews.",
+        "title": "How to update your store address",
+        "summary": "Moving? Take your pin with you. Your reviews aren't going anywhere.",
         "links": {
           "edit": "Edit your Business Profile",
           "verify": "Verify your business on Google"
         }
       },
       "tracking-link": {
-        "title": "Tracking links",
-        "summary": "Build a UTM-tagged link to measure website visits from Google Maps, and a link that invites customers to write a review.",
+        "title": "Create a customer-tracking link (UTM)",
+        "summary": "Your link tells you where customers come from — no more asking \"How did you hear about us?\"",
         "links": {
           "utm": "URL builders: collect campaign data (Google Analytics)",
           "placeId": "What a Place ID is & how to find it"
         }
       },
       "local-business-schema": {
-        "title": "LocalBusiness schema",
-        "summary": "Generate structured data (JSON-LD) so Google correctly understands your name, address and hours on your website.",
+        "title": "Generate LocalBusiness schema",
+        "summary": "Don't make Google guess. Tell it who you are, where you are, and when you're open.",
         "links": {
           "docs": "LocalBusiness structured data (Google Search Central)"
         }
       },
       "map-embed": {
-        "title": "Map embed code",
-        "summary": "Generate an iframe that shows your store's Google Map on your website, with a live preview.",
+        "title": "Create a map embed code for your website",
+        "summary": "Customers not sure of the way? Put the map right on your website so nobody gets lost.",
         "links": {
           "embedApi": "Maps Embed API (Google)"
         }
       },
       "appeal": {
         "title": "How to appeal to Google",
-        "summary": "When your profile is suspended/disabled or a policy-violating review hasn't been removed.",
+        "summary": "Suspended by mistake? Don't get mad, just appeal the right way.",
         "links": {
           "suspended": "Fix suspended or disabled profiles",
           "reviews": "Reviews management tool",
@@ -568,8 +568,8 @@
         }
       },
       "get-owner-access": {
-        "title": "How to get owner access",
-        "summary": "Regain control of a profile held by a former employee, an agency or someone else.",
+        "title": "How to regain owner access",
+        "summary": "It's your home, but someone else holds the key? Time to take it back.",
         "links": {
           "request": "Request ownership of a Business Profile",
           "add": "Add or claim your Business Profile"
@@ -642,7 +642,7 @@
         "perDayHint": "Whole number",
         "rate": "% of customers who leave a review",
         "rateHint": "From 0.1 to 100",
-        "assume": "Assumption: 3% is a placeholder for illustration, not verified data. Adjust it to your store. Invite every customer the same way, without picking who to ask. You can create an invite link with the <link>Tracking links</link> tool.",
+        "assume": "Assumption: 3% is a placeholder for illustration, not verified data. Adjust it to your store. Invite every customer the same way, without picking who to ask. You can create an invite link with the <link>Create a customer-tracking link (UTM)</link> tool.",
         "label": "Estimated time",
         "days": "<pre>About</pre><num>{n}</num><post>{n, plural, one {day} other {days}}</post>",
         "long": "That is about {perDay} new reviews a day; you need {n} more, so {duration}. Expected around {date} if you start today.",
@@ -945,15 +945,15 @@
         "title": "What to do next",
         "items": {
           "get-owner-access": {
-            "title": "Get owner access",
+            "title": "How to regain owner access",
             "text": "For when the profile is on Google but the shop can't manage it yet."
           },
           "tracking-link": {
-            "title": "Tracking links",
+            "title": "Create a customer-tracking link (UTM)",
             "text": "For when you want to know how many customers click through from your Google profile."
           },
           "review-calculator": {
-            "title": "Review calculator",
+            "title": "Calculate the reviews you need to raise your star rating",
             "text": "For estimating how many more reviews you need to reach your target rating."
           }
         }
@@ -1089,15 +1089,15 @@
         "title": "What to do next",
         "items": {
           "tracking-link": {
-            "title": "Tracking links",
+            "title": "Create a customer-tracking link (UTM)",
             "text": "For measuring visitors from Google Maps and creating review invite links."
           },
           "google-policies": {
-            "title": "Google policies & updates",
+            "title": "Google policies and updates",
             "text": "For checking that your profile and review invites follow the rules."
           },
           "review-calculator": {
-            "title": "Review calculator",
+            "title": "Calculate the reviews you need to raise your star rating",
             "text": "For estimating how many more reviews you need to reach your target rating."
           }
         }
@@ -1183,15 +1183,15 @@
         "title": "What to do next",
         "items": {
           "map-embed": {
-            "title": "Map embed code",
+            "title": "Create a map embed code for your website",
             "text": "For adding your shop's map to your website."
           },
           "tracking-link": {
-            "title": "Tracking links",
+            "title": "Create a customer-tracking link (UTM)",
             "text": "For measuring visitors from Google Maps and creating review invite links."
           },
           "google-policies": {
-            "title": "Google policies & updates",
+            "title": "Google policies and updates",
             "text": "For checking that your profile and review invites follow the rules."
           }
         }
@@ -1270,15 +1270,15 @@
         "title": "What to do next",
         "items": {
           "local-business-schema": {
-            "title": "LocalBusiness schema",
+            "title": "Generate LocalBusiness schema",
             "text": "For helping Google understand your shop's details on your website."
           },
           "tracking-link": {
-            "title": "Tracking links",
+            "title": "Create a customer-tracking link (UTM)",
             "text": "For measuring visitors from Google Maps and creating review invite links."
           },
           "review-calculator": {
-            "title": "Review calculator",
+            "title": "Calculate the reviews you need to raise your star rating",
             "text": "For estimating how many more reviews you need to reach your target rating."
           }
         }
@@ -1396,15 +1396,15 @@
         "title": "What to do next",
         "items": {
           "review-calculator": {
-            "title": "Review calculator",
+            "title": "Calculate the reviews you need to raise your star rating",
             "text": "For estimating how many more reviews you need to reach your target rating."
           },
           "local-business-schema": {
-            "title": "LocalBusiness schema",
+            "title": "Generate LocalBusiness schema",
             "text": "For helping Google understand your shop's details on your website."
           },
           "map-embed": {
-            "title": "Map embed code",
+            "title": "Create a map embed code for your website",
             "text": "For adding your shop's map to your website."
           }
         }
@@ -1465,15 +1465,15 @@
         "title": "What to do next",
         "items": {
           "tracking-link": {
-            "title": "Tracking links",
+            "title": "Create a customer-tracking link (UTM)",
             "text": "For measuring visitors from Google Maps and creating review invite links."
           },
           "google-policies": {
-            "title": "Google policies & updates",
+            "title": "Google policies and updates",
             "text": "For checking that your profile and review invitations follow the rules."
           },
           "local-business-schema": {
-            "title": "LocalBusiness schema",
+            "title": "Generate LocalBusiness schema",
             "text": "For helping Google understand your shop's details on your website."
           }
         }
@@ -1606,11 +1606,11 @@
         "title": "What to do next",
         "items": {
           "map-embed": {
-            "title": "Map embed code",
+            "title": "Create a map embed code for your website",
             "text": "For adding your shop's map to your website."
           },
           "local-business-schema": {
-            "title": "LocalBusiness schema",
+            "title": "Generate LocalBusiness schema",
             "text": "For helping Google understand your shop's details on your website."
           },
           "appeal": {
@@ -1749,15 +1749,15 @@
         "title": "What to do next",
         "items": {
           "google-policies": {
-            "title": "Google policies & updates",
+            "title": "Google policies and updates",
             "text": "For checking that your profile and review invitations follow the rules."
           },
           "get-owner-access": {
-            "title": "How to get owner access",
+            "title": "How to regain owner access",
             "text": "For when the profile exists but your shop can't manage it yet."
           },
           "change-address": {
-            "title": "Change your address",
+            "title": "How to update your store address",
             "text": "For when your shop moves or the pin is in the wrong place."
           }
         }
@@ -1906,11 +1906,11 @@
         "title": "What to do next",
         "items": {
           "review-calculator": {
-            "title": "Review calculator",
+            "title": "Calculate the reviews you need to raise your star rating",
             "text": "For estimating how many more reviews you need to reach your target rating."
           },
           "tracking-link": {
-            "title": "Tracking links",
+            "title": "Create a customer-tracking link (UTM)",
             "text": "For measuring visitors from Google Maps and creating review invite links."
           },
           "appeal": {

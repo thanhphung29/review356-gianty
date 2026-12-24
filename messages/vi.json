@@ -502,8 +502,8 @@
     "copied": "Đã sao chép!",
     "items": {
       "create-business-profile": {
-        "title": "Tạo tài khoản Google Business Profile",
-        "summary": "Đăng ký hồ sơ doanh nghiệp để cửa hàng xuất hiện trên Google Maps và Google Tìm kiếm.",
+        "title": "Cách tạo hồ sơ Google Business Profile",
+        "summary": "Không có hồ sơ, khách chỉ tìm thấy… hàng xóm.",
         "links": {
           "add": "Thêm hoặc xác nhận Hồ sơ doanh nghiệp",
           "verify": "Xác minh doanh nghiệp trên Google",
@@ -511,8 +511,8 @@
         }
       },
       "google-policies": {
-        "title": "Chính sách Google & cập nhật",
-        "summary": "Những quy định quan trọng nhất về thông tin hồ sơ và đánh giá. Vi phạm có thể khiến đánh giá bị xóa hoặc hồ sơ bị tạm ngưng.",
+        "title": "Chính sách của Google và các bản cập nhật",
+        "summary": "Biết luật chơi, đỡ bị Google mời ra khỏi sân.",
         "links": {
           "guidelines": "Nguyên tắc trình bày doanh nghiệp trên Google",
           "ugc": "Nội dung bị cấm & hạn chế trên Google Maps",
@@ -520,8 +520,8 @@
         }
       },
       "review-calculator": {
-        "title": "Tính số đánh giá để tăng điểm",
-        "summary": "Cần thêm bao nhiêu đánh giá 5★ để điểm trung bình đạt mục tiêu (ví dụ từ 4.2 lên 4.5)?",
+        "title": "Tính số đánh giá cần để tăng điểm sao (Rating)",
+        "summary": "Muốn lên 4,5 sao? Bấm máy tính trước, cầu trời sau.",
         "links": {
           "ugc": "Chính sách nội dung do người dùng đóng góp",
           "score": "Hiểu điểm đánh giá của địa điểm và doanh nghiệp",
@@ -529,38 +529,38 @@
         }
       },
       "change-address": {
-        "title": "Đổi địa chỉ cửa hàng",
-        "summary": "Cập nhật địa chỉ khi chuyển địa điểm hoặc chỉnh ghim sai vị trí mà vẫn giữ nguyên đánh giá.",
+        "title": "Cách cập nhật địa chỉ cửa hàng",
+        "summary": "Dọn nhà thì dọn, nhớ mang ghim theo — đánh giá cứ ở lại.",
         "links": {
           "edit": "Chỉnh sửa Hồ sơ doanh nghiệp",
           "verify": "Xác minh doanh nghiệp trên Google"
         }
       },
       "tracking-link": {
-        "title": "Link đo khách",
-        "summary": "Tạo link có gắn UTM để đo lượng khách vào website từ Google Maps, và link mời khách viết đánh giá.",
+        "title": "Tạo link theo dõi khách (UTM)",
+        "summary": "Khách đến từ đâu, link báo hết — khỏi phải hỏi “anh chị biết quán qua đâu ạ?”",
         "links": {
           "utm": "Trình tạo URL: thu thập dữ liệu chiến dịch (Google Analytics)",
           "placeId": "Place ID là gì & cách tra"
         }
       },
       "local-business-schema": {
-        "title": "Schema LocalBusiness",
-        "summary": "Tạo đoạn mã dữ liệu có cấu trúc (JSON-LD) để Google hiểu đúng tên, địa chỉ, giờ mở cửa trên website của cửa hàng.",
+        "title": "Tạo schema LocalBusiness",
+        "summary": "Đừng để Google tự đoán — nói thẳng quán mình là ai, ở đâu, mấy giờ mở cửa.",
         "links": {
           "docs": "Dữ liệu có cấu trúc LocalBusiness (Google Search Central)"
         }
       },
       "map-embed": {
-        "title": "Mã nhúng bản đồ cho website",
-        "summary": "Tạo mã iframe hiển thị bản đồ Google Maps của cửa hàng trên website, có xem trước.",
+        "title": "Tạo mã nhúng bản đồ cho website",
+        "summary": "Khách chưa biết đường? Nhét luôn bản đồ vào website cho khỏi lạc.",
         "links": {
           "embedApi": "Maps Embed API (Google)"
         }
       },
       "appeal": {
-        "title": "Cách kháng nghị lên Google",
-        "summary": "Khi hồ sơ bị tạm ngưng/vô hiệu hóa hoặc đánh giá vi phạm chưa được gỡ.",
+        "title": "Cách kháng nghị với Google",
+        "summary": "Bị ngưng oan thì đừng cãi cùn — kháng nghị cho đúng bài.",
         "links": {
           "suspended": "Khắc phục hồ sơ bị tạm ngưng hoặc vô hiệu hóa",
           "reviews": "Công cụ quản lý đánh giá",
@@ -568,8 +568,8 @@
         }
       },
       "get-owner-access": {
-        "title": "Cách lấy quyền chủ sở hữu (owner)",
-        "summary": "Lấy lại quyền quản lý hồ sơ đang do nhân viên cũ, agency hoặc người khác nắm giữ.",
+        "title": "Cách lấy lại quyền chủ sở hữu (owner)",
+        "summary": "Hồ sơ của mình mà chìa khóa lại nằm trong tay người khác? Đến lúc đòi lại rồi.",
         "links": {
           "request": "Yêu cầu quyền sở hữu Hồ sơ doanh nghiệp",
           "add": "Thêm hoặc xác nhận Hồ sơ doanh nghiệp"
@@ -642,7 +642,7 @@
         "perDayHint": "Số nguyên",
         "rate": "% khách để lại đánh giá",
         "rateHint": "Từ 0.1 đến 100",
-        "assume": "Giả định: 3% là số tạm dùng để minh họa, chưa có số liệu kiểm chứng. Hãy chỉnh theo thực tế cửa hàng. Hãy mời mọi khách như nhau, không chọn lọc khách. Có thể tạo link mời bằng công cụ <link>Link đo khách</link>.",
+        "assume": "Giả định: 3% là số tạm dùng để minh họa, chưa có số liệu kiểm chứng. Hãy chỉnh theo thực tế cửa hàng. Hãy mời mọi khách như nhau, không chọn lọc khách. Có thể tạo link mời bằng công cụ <link>Tạo link theo dõi khách (UTM)</link>.",
         "label": "Thời gian dự kiến",
         "days": "<pre>Khoảng</pre><num>{n}</num><post>ngày</post>",
         "long": "Mỗi ngày có khoảng {perDay} đánh giá mới, cần thêm {n} đánh giá, tức {duration}. Dự kiến đạt vào khoảng {date} nếu bắt đầu từ hôm nay.",
@@ -945,15 +945,15 @@
         "title": "Nên làm tiếp",
         "items": {
           "get-owner-access": {
-            "title": "Lấy quyền chủ sở hữu",
+            "title": "Cách lấy lại quyền chủ sở hữu (owner)",
             "text": "Dùng khi hồ sơ đã có trên Google nhưng cửa hàng chưa quản lý được."
           },
           "tracking-link": {
-            "title": "Link đo khách",
+            "title": "Tạo link theo dõi khách (UTM)",
             "text": "Dùng khi muốn biết có bao nhiêu lượt khách bấm vào từ hồ sơ Google."
           },
           "review-calculator": {
-            "title": "Tính số đánh giá để tăng điểm",
+            "title": "Tính số đánh giá cần để tăng điểm sao (Rating)",
             "text": "Dùng khi muốn ước tính cần thêm bao nhiêu đánh giá để đạt điểm mong muốn."
           }
         }
@@ -1089,15 +1089,15 @@
         "title": "Nên làm tiếp",
         "items": {
           "tracking-link": {
-            "title": "Link đo khách",
+            "title": "Tạo link theo dõi khách (UTM)",
             "text": "Dùng khi muốn đo khách từ Google Maps và tạo link mời đánh giá."
           },
           "google-policies": {
-            "title": "Chính sách Google & cập nhật",
+            "title": "Chính sách của Google và các bản cập nhật",
             "text": "Dùng khi muốn kiểm tra hồ sơ và cách mời đánh giá có đúng quy định."
           },
           "review-calculator": {
-            "title": "Tính số đánh giá để tăng điểm",
+            "title": "Tính số đánh giá cần để tăng điểm sao (Rating)",
             "text": "Dùng khi muốn ước tính cần thêm bao nhiêu đánh giá để đạt điểm mục tiêu."
           }
         }
@@ -1183,15 +1183,15 @@
         "title": "Nên làm tiếp",
         "items": {
           "map-embed": {
-            "title": "Mã nhúng bản đồ cho website",
+            "title": "Tạo mã nhúng bản đồ cho website",
             "text": "Dùng khi muốn gắn bản đồ của cửa hàng lên website."
           },
           "tracking-link": {
-            "title": "Link đo khách",
+            "title": "Tạo link theo dõi khách (UTM)",
             "text": "Dùng khi muốn đo khách từ Google Maps và tạo link mời đánh giá."
           },
           "google-policies": {
-            "title": "Chính sách Google & cập nhật",
+            "title": "Chính sách của Google và các bản cập nhật",
             "text": "Dùng khi muốn kiểm tra hồ sơ và cách mời đánh giá có đúng quy định."
           }
         }
@@ -1270,15 +1270,15 @@
         "title": "Nên làm tiếp",
         "items": {
           "local-business-schema": {
-            "title": "Schema LocalBusiness",
+            "title": "Tạo schema LocalBusiness",
             "text": "Dùng khi muốn Google hiểu đúng thông tin cửa hàng trên website."
           },
           "tracking-link": {
-            "title": "Link đo khách",
+            "title": "Tạo link theo dõi khách (UTM)",
             "text": "Dùng khi muốn đo khách từ Google Maps và tạo link mời đánh giá."
           },
           "review-calculator": {
-            "title": "Tính số đánh giá để tăng điểm",
+            "title": "Tính số đánh giá cần để tăng điểm sao (Rating)",
             "text": "Dùng khi muốn ước tính cần thêm bao nhiêu đánh giá để đạt điểm mục tiêu."
           }
         }
@@ -1396,15 +1396,15 @@
         "title": "Nên làm tiếp",
         "items": {
           "review-calculator": {
-            "title": "Tính số đánh giá để tăng điểm",
+            "title": "Tính số đánh giá cần để tăng điểm sao (Rating)",
             "text": "Dùng khi muốn ước tính cần thêm bao nhiêu đánh giá để đạt điểm mục tiêu."
           },
           "local-business-schema": {
-            "title": "Schema LocalBusiness",
+            "title": "Tạo schema LocalBusiness",
             "text": "Dùng khi muốn Google hiểu đúng thông tin cửa hàng trên website."
           },
           "map-embed": {
-            "title": "Mã nhúng bản đồ cho website",
+            "title": "Tạo mã nhúng bản đồ cho website",
             "text": "Dùng khi muốn gắn bản đồ của cửa hàng lên website."
           }
         }
@@ -1465,15 +1465,15 @@
         "title": "Nên làm tiếp",
         "items": {
           "tracking-link": {
-            "title": "Link đo khách",
+            "title": "Tạo link theo dõi khách (UTM)",
             "text": "Dùng khi muốn đo khách từ Google Maps và tạo link mời đánh giá."
           },
           "google-policies": {
-            "title": "Chính sách Google & cập nhật",
+            "title": "Chính sách của Google và các bản cập nhật",
             "text": "Dùng khi muốn kiểm tra hồ sơ và cách mời đánh giá có đúng quy định."
           },
           "local-business-schema": {
-            "title": "Schema LocalBusiness",
+            "title": "Tạo schema LocalBusiness",
             "text": "Dùng khi muốn Google hiểu đúng thông tin cửa hàng trên website."
           }
         }
@@ -1606,15 +1606,15 @@
         "title": "Nên làm tiếp",
         "items": {
           "map-embed": {
-            "title": "Mã nhúng bản đồ cho website",
+            "title": "Tạo mã nhúng bản đồ cho website",
             "text": "Dùng khi muốn gắn bản đồ của cửa hàng lên website."
           },
           "local-business-schema": {
-            "title": "Schema LocalBusiness",
+            "title": "Tạo schema LocalBusiness",
             "text": "Dùng khi muốn Google hiểu đúng thông tin cửa hàng trên website."
           },
           "appeal": {
-            "title": "Cách kháng nghị lên Google",
+            "title": "Cách kháng nghị với Google",
             "text": "Dùng khi hồ sơ bị tạm ngưng hoặc đánh giá vi phạm chưa được gỡ."
           }
         }
@@ -1749,15 +1749,15 @@
         "title": "Nên làm tiếp",
         "items": {
           "google-policies": {
-            "title": "Chính sách Google & cập nhật",
+            "title": "Chính sách của Google và các bản cập nhật",
             "text": "Dùng khi muốn kiểm tra hồ sơ và cách mời đánh giá có đúng quy định."
           },
           "get-owner-access": {
-            "title": "Lấy quyền chủ sở hữu",
+            "title": "Cách lấy lại quyền chủ sở hữu (owner)",
             "text": "Dùng khi hồ sơ đã có nhưng cửa hàng chưa quản lý được."
           },
           "change-address": {
-            "title": "Đổi địa chỉ cửa hàng",
+            "title": "Cách cập nhật địa chỉ cửa hàng",
             "text": "Dùng khi cửa hàng chuyển địa điểm hoặc ghim sai vị trí."
           }
         }
@@ -1906,15 +1906,15 @@
         "title": "Nên làm tiếp",
         "items": {
           "review-calculator": {
-            "title": "Tính số đánh giá để tăng điểm",
+            "title": "Tính số đánh giá cần để tăng điểm sao (Rating)",
             "text": "Dùng khi muốn ước tính cần thêm bao nhiêu đánh giá để đạt điểm mục tiêu."
           },
           "tracking-link": {
-            "title": "Link đo khách",
+            "title": "Tạo link theo dõi khách (UTM)",
             "text": "Dùng khi muốn đo khách từ Google Maps và tạo link mời đánh giá."
           },
           "appeal": {
-            "title": "Cách kháng nghị lên Google",
+            "title": "Cách kháng nghị với Google",
             "text": "Dùng khi hồ sơ bị tạm ngưng hoặc đánh giá vi phạm chưa được gỡ."
           }
         }
