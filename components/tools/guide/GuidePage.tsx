@@ -48,6 +48,7 @@ import { Link } from '@/i18n/navigation';
 import { getTool, localizedHelpUrl, type ToolSlug } from '@/lib/tools';
 import NextStepLink from './NextStepLink';
 import ToolsCtaButton from './ToolsCtaButton';
+import { StepTracking } from './step-tracking';
 import TrackedLink from '@/components/ui/TrackedLink';
 import AiAssistantCard from './AiAssistantCard';
 import GuideSteps from './GuideSteps';
@@ -206,6 +207,8 @@ export default async function GuidePage({ slug, hl }: { slug: ToolSlug; hl: stri
   // GA reports name each document in Vietnamese whatever language the visitor reads, so one document = one row.
   const docTitle = await getTranslations({ locale: 'vi', namespace: 'tools' });
   const mistakes = g.raw('mistakes.items') as Mistake[];
+  // Vietnamese step titles for GA (the calculator page has no steps).
+  const stepTitles = guide.preview === 'calculator' ? [] : ((await getTranslations({ locale: 'vi', namespace: ns })).raw('steps.items') as { title: string }[]).map((x) => x.title);
 
   return (
     <article className="tw:flex tw:flex-col">
@@ -241,17 +244,19 @@ export default async function GuidePage({ slug, hl }: { slug: ToolSlug; hl: stri
           <h2 className={`${H2} tw:text-[26px] tw:text-[#101828] tw:md:text-[30px]`}>{g('steps.title')}</h2>
           <p className="tw:m-0 tw:text-[16px] tw:text-[#475467]">{g('steps.text')}</p>
         </div>
-        {guide.preview === 'schema' ? (
-          <SchemaGuideSteps ns={ns} location={guide.ns} layout={guide.stepsLayout} icons={guide.stepIcons} />
-        ) : guide.preview === 'map' ? (
-          <MapGuideSteps ns={ns} location={guide.ns} layout={guide.stepsLayout} icons={guide.stepIcons} />
-        ) : guide.preview === 'tracking' ? (
-          <TrackingGuideSteps ns={ns} location={guide.ns} layout={guide.stepsLayout} icons={guide.stepIcons} />
-        ) : guide.preview === 'calculator' ? (
-          <ReviewCalculator />
-        ) : (
-          <GuideSteps ns={ns} preview={guide.preview} layout={guide.stepsLayout} icons={guide.stepIcons} location={guide.ns} />
-        )}
+        <StepTracking tool={slug} titles={stepTitles}>
+          {guide.preview === 'schema' ? (
+            <SchemaGuideSteps ns={ns} location={guide.ns} layout={guide.stepsLayout} icons={guide.stepIcons} />
+          ) : guide.preview === 'map' ? (
+            <MapGuideSteps ns={ns} location={guide.ns} layout={guide.stepsLayout} icons={guide.stepIcons} />
+          ) : guide.preview === 'tracking' ? (
+            <TrackingGuideSteps ns={ns} location={guide.ns} layout={guide.stepsLayout} icons={guide.stepIcons} />
+          ) : guide.preview === 'calculator' ? (
+            <ReviewCalculator />
+          ) : (
+            <GuideSteps ns={ns} preview={guide.preview} layout={guide.stepsLayout} icons={guide.stepIcons} location={guide.ns} />
+          )}
+        </StepTracking>
       </section>
 
       {/* Common mistakes */}

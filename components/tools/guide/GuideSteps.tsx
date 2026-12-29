@@ -8,6 +8,7 @@ import { faCheck, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { KIND_COLOR, PinIcon } from '../ToolIcon';
 import { askAi, ChatIcon } from './ask-ai';
 import { IllustrationFrame, PREVIEWS, ZoneStep, type PreviewId } from './previews';
+import { useTrackStep } from './step-tracking';
 
 type Step = { title: string; hint: string; points?: string[]; text?: string | string[]; ok?: string; bad?: string; note?: string };
 
@@ -88,7 +89,9 @@ export default function GuideSteps({
   const stepRefs = useRef<(HTMLDivElement | null)[]>([]);
   const stepRowRef = useRef<HTMLOListElement>(null);
   const userPicked = useRef(false);
-  const pick = (n: number) => {
+  const trackStep = useTrackStep();
+  const pick = (n: number, action: 'step' | 'next' | 'restart' = 'step') => {
+    trackStep(n, action);
     userPicked.current = true;
     setCur(n);
   };
@@ -224,7 +227,7 @@ export default function GuideSteps({
         </button>
         <button
           type="button"
-          onClick={() => pick(cur < total ? cur + 1 : 1)}
+          onClick={() => (cur < total ? pick(cur + 1, 'next') : pick(1, 'restart'))}
           className="tw:min-h-[38px] tw:cursor-pointer tw:rounded-full tw:border-0 tw:bg-[#0d4640] tw:px-4 tw:py-2 tw:text-[14px] tw:font-semibold tw:whitespace-nowrap tw:text-white tw:lg:px-3.5 tw:transition-colors tw:hover:bg-[#145b53]"
           style={SMALL_BTN}
         >
