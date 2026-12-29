@@ -145,7 +145,10 @@ export default function Header() {
               key={slug}
               href={`/tools/${slug}`}
               aria-current={here ? 'page' : undefined}
-              onClick={() => setToolsOpen(false)}
+              onClick={() => {
+                track('tool_click', { tool_name: slug, tool_location: 'header_menu', tool_language: locale });
+                setToolsOpen(false);
+              }}
               className={`r365-tools-link tw:flex tw:items-center tw:rounded-lg tw:px-2 tw:py-2 tw:text-[14px] tw:leading-snug tw:font-semibold tw:transition-colors tw:hover:bg-[#e5f0ec] ${here ? 'tw:bg-[#e5f0ec] tw:text-[#0d4640]!' : 'tw:text-[#17231f]!'}`}
             >
               {tt(`items.${slug}.title`)}
