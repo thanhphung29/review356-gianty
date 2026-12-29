@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import {
@@ -48,6 +48,7 @@ import { Link } from '@/i18n/navigation';
 import { getTool, localizedHelpUrl, type ToolSlug } from '@/lib/tools';
 import NextStepLink from './NextStepLink';
 import ToolsCtaButton from './ToolsCtaButton';
+import TrackedLink from '@/components/ui/TrackedLink';
 import AiAssistantCard from './AiAssistantCard';
 import GuideSteps from './GuideSteps';
 import SchemaGuideSteps from './SchemaGuideSteps';
@@ -201,6 +202,9 @@ export default async function GuidePage({ slug, hl }: { slug: ToolSlug; hl: stri
   const s = await getTranslations('tools.guide');
   const g = await getTranslations(ns);
   const links = getTool(slug)!.links as Record<string, string>;
+  const locale = await getLocale();
+  // GA reports name each document in Vietnamese whatever language the visitor reads, so one document = one row.
+  const docTitle = await getTranslations({ locale: 'vi', namespace: 'tools' });
   const mistakes = g.raw('mistakes.items') as Mistake[];
 
   return (
@@ -312,7 +316,9 @@ export default async function GuidePage({ slug, hl }: { slug: ToolSlug; hl: stri
           <ul className="tw:m-0 tw:flex tw:list-none tw:flex-col tw:p-0">
             {guide.docs.map((key, i, arr) => (
               <li key={key} className={i < arr.length - 1 ? 'tw:border-0 tw:border-b tw:border-solid tw:border-[#ece8de]' : ''}>
-                <a
+                <TrackedLink
+                  event="doc_click"
+                  params={{ tool_name: slug, doc_key: key, doc_title: docTitle(`items.${slug}.links.${key}`), tool_language: locale }}
                   href={localizedHelpUrl(links[key], hl)}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -329,7 +335,7 @@ export default async function GuidePage({ slug, hl }: { slug: ToolSlug; hl: stri
                   />
                   <span className="tw:ml-16 tw:text-[13px] tw:whitespace-nowrap tw:text-[#475467] tw:sm:ml-0">{g(`appendix.refs.${key}`)}</span>
                   <FontAwesomeIcon icon={faUpRightFromSquare} className="tw:text-[12px] tw:text-[#0d4640]" aria-hidden="true" />
-                </a>
+                </TrackedLink>
               </li>
             ))}
           </ul>
