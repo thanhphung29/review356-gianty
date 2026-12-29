@@ -8,7 +8,7 @@ import { faCheck, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { KIND_COLOR, PinIcon } from '../ToolIcon';
 import { askAi, ChatIcon } from './ask-ai';
 import { IllustrationFrame, PREVIEWS, ZoneStep, type PreviewId } from './previews';
-import { CurrentStep, useTrackStep } from './step-tracking';
+import { CurrentStep, useAskParams, useTrackStep } from './step-tracking';
 
 type Step = { title: string; hint: string; points?: string[]; text?: string | string[]; ok?: string; bad?: string; note?: string };
 
@@ -90,6 +90,7 @@ export default function GuideSteps({
   const stepRowRef = useRef<HTMLOListElement>(null);
   const userPicked = useRef(false);
   const trackStep = useTrackStep();
+  const askParams = useAskParams();
   const pick = (n: number, action: 'step' | 'next' | 'restart' = 'step') => {
     trackStep(n, action);
     userPicked.current = true;
@@ -218,7 +219,7 @@ export default function GuideSteps({
       <div className="tw:flex tw:flex-wrap tw:gap-2.5 tw:lg:gap-1.5">
         <button
           type="button"
-          onClick={() => askAi(t('steps.askQuestion', { n: i + 1, title: s.title }), `${location}_step`)}
+          onClick={() => askAi(t('steps.askQuestion', { n: i + 1, title: s.title }), `${location}_step`, { params: askParams(i + 1) })}
           className="tw:inline-flex tw:min-h-[38px] tw:cursor-pointer tw:items-center tw:gap-1.5 tw:rounded-full tw:border tw:border-[#b5d3c9] tw:bg-white tw:px-3.5 tw:py-2 tw:text-[14px] tw:whitespace-nowrap tw:lg:px-3 tw:font-semibold tw:text-[#0d4640] tw:transition-colors tw:hover:bg-[#f2f8f5]"
           style={SMALL_BTN}
         >

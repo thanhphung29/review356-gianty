@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCircleInfo } from '@fortawesome/free-solid-svg-icons';
 import { track } from '@/lib/analytics';
+import { useAskParams } from './step-tracking';
 
 const UNAVAILABLE_EVENT = 'r365:ask-ai-unavailable';
 
@@ -13,8 +14,9 @@ const UNAVAILABLE_EVENT = 'r365:ask-ai-unavailable';
  * `send: false` only fills the chat input, for the visitor to finish; an empty question just opens the chat.
  * Returns false (and <AskAiToast> says so) if the widget hasn't loaded.
  */
-export function askAi(question: string, location: string, { send = true }: { send?: boolean } = {}): boolean {
-  track('ask_ai_click', { ask_location: location });
+export function askAi(question: string, location: string, { send = true, params }: { send?: boolean; params?: Record<string, string> } = {}): boolean {
+  // never the question itself: visitors may type personal details
+  track('ask_ai_click', { ask_location: location, ...params });
   if (window.Koriva?.ask) {
     window.Koriva.ask(question, { send });
     return true;
@@ -60,10 +62,11 @@ export function AskAiButton({
   style?: CSSProperties;
   children: ReactNode;
 }) {
+  const askParams = useAskParams();
   return (
     <button
       type="button"
-      onClick={() => askAi(question, location, { send: !/[:：]\s*$/.test(question) })}
+      onClick={() => askAi(question, location, { send: !/[:：]\s*$/.test(question), params: askParams() })}
       className={`tw:cursor-pointer ${className ?? ''}`}
       style={{ ...BUTTON_FONT, ...style }}
     >

@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCheck } from '@fortawesome/free-solid-svg-icons';
 import { askAi, ChatIcon } from './ask-ai';
+import { useAskParams } from './step-tracking';
 
 const KORIVA_ORIGIN = 'https://koriva.sgcharo.com';
 const COUNT_KEY = 'r365-ai-messages';
@@ -92,6 +93,7 @@ export default function AiAssistantCard({ ns, location }: { ns: string; location
   const [asked, setAsked] = useState(false);
   const chips = tp.raw('chips') as string[];
   const { open, busy, count, unread } = useKorivaChat();
+  const askParams = useAskParams();
 
   // "Replying" ends with the reply (busy → off), when the panel is closed, or after a timeout.
   useEffect(() => {
@@ -107,7 +109,7 @@ export default function AiAssistantCard({ ns, location }: { ns: string; location
   }
 
   const send = (text: string, where: string) => {
-    if (!text.trim() || !askAi(text, where)) return;
+    if (!text.trim() || !askAi(text, where, { params: askParams() })) return;
     setQ('');
     setAsked(true);
     setWaiting(true);
@@ -196,7 +198,7 @@ export default function AiAssistantCard({ ns, location }: { ns: string; location
             )}
             <button
               type="button"
-              onClick={() => askAi('', `${location}_reopen`)}
+              onClick={() => askAi('', `${location}_reopen`, { params: askParams() })}
               className="tw:inline-flex tw:min-h-9 tw:cursor-pointer tw:items-center tw:gap-1.5 tw:rounded-full tw:border tw:border-[#b5d3c9] tw:bg-white tw:px-3.5 tw:py-1.5 tw:text-[#0d4640] tw:transition-colors tw:hover:bg-[#f2f8f5]"
               style={{ font: '600 13px/1.4 var(--font-be-vietnam-pro), sans-serif' }}
             >

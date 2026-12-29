@@ -19,9 +19,20 @@ export function useStepParams(): Record<string, string> {
   return info && step ? { step_number: String(step), step_title: info.titles[step - 1] ?? '' } : {};
 }
 
-/** Which tool the steps inside belong to, and their Vietnamese titles (GA reports: one step = one row in any language). */
+/** Which tool the page inside is about, and the Vietnamese titles of its steps (GA reports: one step = one row in any language). */
 export function StepTracking({ tool, titles, children }: Info & { children: ReactNode }) {
   return <StepInfo value={{ tool, titles }}>{children}</StepInfo>;
+}
+
+/** GA params of an "Ask AI" click: the tool, the language and, for the button of a step, that step. */
+export function useAskParams() {
+  const info = useContext(StepInfo);
+  const locale = useLocale();
+  return (step?: number): Record<string, string> => ({
+    ...(info && { tool_name: info.tool }),
+    ...(info && step ? { step_number: String(step), step_title: info.titles[step - 1] ?? '' } : {}),
+    tool_language: locale,
+  });
 }
 
 /** GA `step_click`. `action`: the step itself in the stepper / list, or the "Next" / "Start over" button of a step. */
