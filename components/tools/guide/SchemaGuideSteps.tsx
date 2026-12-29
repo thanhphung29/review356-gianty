@@ -45,7 +45,7 @@ export default function SchemaGuideSteps({
             <div className="tw:flex tw:items-center tw:justify-between tw:gap-3">
               <span className="tw:text-[13px] tw:font-semibold tw:text-[#344054]">{ts('result')}</span>
               <Zone on={on('copy')} className="tw:rounded-full">
-                <CopyButton text={state.filled ? state.code : ''} />
+                <CopyButton text={state.filled ? state.code : ''} content="schema_code" />
               </Zone>
             </div>
             {/* Same height before and after typing: the sample business is shown dimmed until a field is filled. */}
