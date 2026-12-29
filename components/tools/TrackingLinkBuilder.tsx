@@ -58,7 +58,7 @@ export function WebsiteLinkFields({ state }: { state: TrackingLinkState }) {
           {t('invalidUrl')}
         </span>
       )}
-      <Output label={t('result')} value={state.tracked} placeholder={withUtm(t('websiteExample'), state.campaign) ?? ''} />
+      <Output content="utm_link" label={t('result')} value={state.tracked} placeholder={withUtm(t('websiteExample'), state.campaign) ?? ''} />
     </div>
   );
 }
@@ -85,7 +85,7 @@ export function ReviewLinkFields({ state }: { state: TrackingLinkState }) {
         </div>
         <span className="tw:text-xs tw:text-[#8a9691]">{t('placeIdHint')}</span>
       </div>
-      <Output label={t('reviewResult')} value={state.reviewLink} placeholder="https://search.google.com/local/writereview?placeid=[Place ID]" />
+      <Output content="review_link" label={t('reviewResult')} value={state.reviewLink} placeholder="https://search.google.com/local/writereview?placeid=[Place ID]" />
     </div>
   );
 }

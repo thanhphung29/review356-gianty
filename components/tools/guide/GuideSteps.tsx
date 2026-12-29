@@ -8,7 +8,7 @@ import { faCheck, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { KIND_COLOR, PinIcon } from '../ToolIcon';
 import { askAi, ChatIcon } from './ask-ai';
 import { IllustrationFrame, PREVIEWS, ZoneStep, type PreviewId } from './previews';
-import { useTrackStep } from './step-tracking';
+import { CurrentStep, useTrackStep } from './step-tracking';
 
 type Step = { title: string; hint: string; points?: string[]; text?: string | string[]; ok?: string; bad?: string; note?: string };
 
@@ -239,174 +239,178 @@ export default function GuideSteps({
 
   if (layout === 'rows') {
     return (
-      <div ref={gridRef} className="tw:flex tw:scroll-mt-24 tw:flex-col tw:gap-6">
-        {/*
-         * Row 1: stepper — map pins (same shape as the /tools card icons) joined by a line, titles centred underneath; scrolls sideways when it
-         * doesn't fit. No gap between items: each item draws the line from its circle to the next item's circle.
-         * px with `!`: the legacy `ol{padding:0}` beats utilities.
-         */}
-        <ol
-          ref={stepRowRef}
-          aria-label={t('steps.progress', { cur, total })}
-          className="tw:m-0 tw:-mx-5 tw:flex tw:list-none tw:snap-x tw:overflow-x-auto tw:scroll-px-5 tw:px-5! tw:pt-1 tw:pb-2 tw:lg:mx-0 tw:lg:grid tw:lg:overflow-visible tw:lg:px-0!"
-          style={{ gridTemplateColumns: `repeat(${total}, minmax(0, 1fr))`, scrollbarWidth: 'none' }}
-        >
+      <CurrentStep value={cur}>
+        <div ref={gridRef} className="tw:flex tw:scroll-mt-24 tw:flex-col tw:gap-6">
+          {/*
+           * Row 1: stepper — map pins (same shape as the /tools card icons) joined by a line, titles centred underneath; scrolls sideways when it
+           * doesn't fit. No gap between items: each item draws the line from its circle to the next item's circle.
+           * px with `!`: the legacy `ol{padding:0}` beats utilities.
+           */}
+          <ol
+            ref={stepRowRef}
+            aria-label={t('steps.progress', { cur, total })}
+            className="tw:m-0 tw:-mx-5 tw:flex tw:list-none tw:snap-x tw:overflow-x-auto tw:scroll-px-5 tw:px-5! tw:pt-1 tw:pb-2 tw:lg:mx-0 tw:lg:grid tw:lg:overflow-visible tw:lg:px-0!"
+            style={{ gridTemplateColumns: `repeat(${total}, minmax(0, 1fr))`, scrollbarWidth: 'none' }}
+          >
+            {steps.map((s, i) => {
+              const n = i + 1;
+              const isOn = n === cur;
+              const done = n < cur;
+              return (
+                <li key={s.title} className="tw:relative tw:flex tw:w-[112px] tw:flex-none tw:snap-start tw:lg:w-auto">
+                  {/* line to the next step's pin (pin: 44px + 7px margin, centre 29px from the top; clear of the ring) */}
+                  {n < total && (
+                    <span
+                      aria-hidden="true"
+                      className={`tw:absolute tw:top-[28px] tw:h-0.5 tw:rounded-full tw:transition-colors tw:duration-300 ${done ? 'tw:bg-[#0d4640]' : 'tw:bg-[#d0d5dd]'}`}
+                      style={{ left: 'calc(50% + 36px)', right: 'calc(-50% + 36px)' }}
+                    />
+                  )}
+                  <button
+                    type="button"
+                    id={`guide-step-${n}`}
+                    aria-current={isOn ? 'step' : undefined}
+                    aria-controls="guide-step-panel"
+                    onClick={() => pick(n)}
+                    className="tw:group tw:flex tw:w-full tw:cursor-pointer tw:flex-col tw:items-center tw:gap-2.5 tw:rounded-xl tw:border-0 tw:bg-transparent tw:px-1.5 tw:pb-1 tw:text-center"
+                    style={{ fontFamily: FONT }}
+                  >
+                    {/* pin + the step number in a small badge on its top-right */}
+                    <span className="tw:relative tw:flex">
+                      {/* active: teal pin with a soft teal ring; done: teal pin; upcoming: grey pin (teal on hover) */}
+                      <PinIcon
+                        icon={icons?.[i]}
+                        color={isOn || done ? KIND_COLOR.guide : '#d0d5dd'}
+                        className={`tw:m-[7px] tw:size-11 tw:text-[14px] tw:transition-[background-color,box-shadow] tw:duration-300 ${
+                          isOn
+                            ? 'tw:shadow-[0_0_0_6px_#d3e6df,0_8px_20px_rgba(13,70,64,.22)]'
+                            : `tw:shadow-[0_0_0_6px_#fff] ${done ? '' : 'tw:group-hover:bg-[#5b8e86]!'}`
+                        }`}
+                      >
+                        {!icons?.[i] && <span className="tw:rotate-45 tw:font-bold tw:text-white">{n}</span>}
+                      </PinIcon>
+                      <span
+                        aria-hidden="true"
+                        className={`tw:absolute tw:top-0 tw:-right-0.5 tw:flex tw:size-5 tw:items-center tw:justify-center tw:rounded-full tw:bg-white tw:text-[11px] tw:leading-none tw:font-bold tw:transition-colors ${isOn || done ? 'tw:text-[#0d4640]' : 'tw:text-[#98a2b3]'}`}
+                        style={{ border: `1.5px solid ${isOn || done ? '#0d4640' : '#d0d5dd'}` }}
+                      >
+                        {n}
+                      </span>
+                    </span>
+                    <span
+                      className={`tw:text-[14px] tw:leading-snug tw:transition-colors ${
+                        isOn ? 'tw:font-bold tw:text-[#0d4640]' : 'tw:font-medium tw:text-[#98a2b3] tw:group-hover:text-[#0d4640]'
+                      }`}
+                    >
+                      {s.title}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+
+          {/* Row 2: the active step (1/3) + the sample screen (2/3), same height (the shorter one stretches) */}
+          <div className="tw:grid tw:gap-8 tw:lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+            <div
+              id="guide-step-panel"
+              role="region"
+              aria-labelledby={`guide-step-${cur}`}
+              className="tw:flex tw:min-w-0 tw:flex-col tw:gap-3.5 tw:rounded-[18px] tw:border tw:border-[#0d4640] tw:bg-[#e5f0ec] tw:p-5 tw:sm:p-6"
+            >
+              <div className="tw:flex tw:flex-col tw:gap-1">
+                <span className="tw:text-[13px] tw:font-semibold tw:text-[#475467]">{t('steps.progress', { cur, total })}</span>
+                <h3 className="tw:m-0 tw:text-[22px] tw:leading-tight tw:font-bold tw:text-[#101828]">{active.title}</h3>
+              </div>
+              {body(active, cur - 1)}
+              {guidance}
+            </div>
+            {/* a sample screen only on desktop (lg+): too small to read on tablet / mobile; a live tool (`side`) always */}
+            {/* a live tool (`side`) next to a long form: sticks below the header so its output stays in view while filling in */}
+            <div
+              className={`tw:min-w-0 tw:flex-col ${preview || sideIllustration ? 'tw:hidden tw:lg:flex' : 'tw:flex tw:gap-3 tw:lg:sticky tw:lg:top-28 tw:lg:self-start'}`}
+            >
+              {screen}
+            </div>
+          </div>
+        </div>
+      </CurrentStep>
+    );
+  }
+
+  return (
+    <CurrentStep value={cur}>
+      <div ref={gridRef} className="tw:grid tw:items-start tw:gap-8 tw:lg:grid-cols-2">
+        {/* Left: progress + accordion of steps */}
+        <div className="tw:flex tw:min-w-0 tw:flex-col tw:gap-3">
+          <div className="tw:flex tw:items-center tw:gap-3 tw:text-[14px] tw:font-medium tw:text-[#475467]">
+            <span className="tw:whitespace-nowrap">{t('steps.progress', { cur, total })}</span>
+            <div
+              className="tw:h-1.5 tw:flex-1 tw:overflow-hidden tw:rounded-full tw:bg-[#eaecf0]"
+              role="progressbar"
+              aria-valuemin={1}
+              aria-valuemax={total}
+              aria-valuenow={cur}
+              aria-label={t('steps.progress', { cur, total })}
+            >
+              <div
+                className="tw:h-full tw:rounded-full tw:bg-[#0d4640] tw:transition-[width] tw:duration-300"
+                style={{ width: `${Math.round((cur / total) * 100)}%` }}
+              />
+            </div>
+          </div>
+
           {steps.map((s, i) => {
             const n = i + 1;
             const isOn = n === cur;
             const done = n < cur;
             return (
-              <li key={s.title} className="tw:relative tw:flex tw:w-[112px] tw:flex-none tw:snap-start tw:lg:w-auto">
-                {/* line to the next step's pin (pin: 44px + 7px margin, centre 29px from the top; clear of the ring) */}
-                {n < total && (
-                  <span
-                    aria-hidden="true"
-                    className={`tw:absolute tw:top-[28px] tw:h-0.5 tw:rounded-full tw:transition-colors tw:duration-300 ${done ? 'tw:bg-[#0d4640]' : 'tw:bg-[#d0d5dd]'}`}
-                    style={{ left: 'calc(50% + 36px)', right: 'calc(-50% + 36px)' }}
-                  />
-                )}
+              <div
+                key={s.title}
+                ref={(el) => {
+                  stepRefs.current[i] = el;
+                }}
+                className={`tw:overflow-hidden tw:rounded-[14px] tw:border tw:transition-colors ${isOn ? 'tw:border-[#0d4640] tw:bg-[#e5f0ec]' : 'tw:border-[#eaecf0] tw:bg-white tw:hover:border-[#b5d3c9]'}`}
+              >
                 <button
                   type="button"
                   id={`guide-step-${n}`}
-                  aria-current={isOn ? 'step' : undefined}
-                  aria-controls="guide-step-panel"
+                  aria-expanded={isOn}
+                  aria-controls={`guide-step-${n}-panel`}
                   onClick={() => pick(n)}
-                  className="tw:group tw:flex tw:w-full tw:cursor-pointer tw:flex-col tw:items-center tw:gap-2.5 tw:rounded-xl tw:border-0 tw:bg-transparent tw:px-1.5 tw:pb-1 tw:text-center"
+                  className="tw:flex tw:min-h-14 tw:w-full tw:cursor-pointer tw:items-center tw:gap-3.5 tw:border-0 tw:bg-transparent tw:px-4 tw:py-3.5 tw:text-left"
                   style={{ fontFamily: FONT }}
                 >
-                  {/* pin + the step number in a small badge on its top-right */}
-                  <span className="tw:relative tw:flex">
-                    {/* active: teal pin with a soft teal ring; done: teal pin; upcoming: grey pin (teal on hover) */}
-                    <PinIcon
-                      icon={icons?.[i]}
-                      color={isOn || done ? KIND_COLOR.guide : '#d0d5dd'}
-                      className={`tw:m-[7px] tw:size-11 tw:text-[14px] tw:transition-[background-color,box-shadow] tw:duration-300 ${
-                        isOn
-                          ? 'tw:shadow-[0_0_0_6px_#d3e6df,0_8px_20px_rgba(13,70,64,.22)]'
-                          : `tw:shadow-[0_0_0_6px_#fff] ${done ? '' : 'tw:group-hover:bg-[#5b8e86]!'}`
-                      }`}
-                    >
-                      {!icons?.[i] && <span className="tw:rotate-45 tw:font-bold tw:text-white">{n}</span>}
-                    </PinIcon>
-                    <span
-                      aria-hidden="true"
-                      className={`tw:absolute tw:top-0 tw:-right-0.5 tw:flex tw:size-5 tw:items-center tw:justify-center tw:rounded-full tw:bg-white tw:text-[11px] tw:leading-none tw:font-bold tw:transition-colors ${isOn || done ? 'tw:text-[#0d4640]' : 'tw:text-[#98a2b3]'}`}
-                      style={{ border: `1.5px solid ${isOn || done ? '#0d4640' : '#d0d5dd'}` }}
-                    >
-                      {n}
-                    </span>
-                  </span>
                   <span
-                    className={`tw:text-[14px] tw:leading-snug tw:transition-colors ${
-                      isOn ? 'tw:font-bold tw:text-[#0d4640]' : 'tw:font-medium tw:text-[#98a2b3] tw:group-hover:text-[#0d4640]'
-                    }`}
+                    className={`tw:flex tw:size-[30px] tw:flex-none tw:items-center tw:justify-center tw:rounded-full tw:text-[14px] tw:font-bold ${isOn || done ? 'tw:bg-[#0d4640] tw:text-white' : 'tw:bg-[#f2f4f7] tw:text-[#344054]'}`}
                   >
-                    {s.title}
+                    {done ? <FontAwesomeIcon icon={faCheck} aria-hidden="true" /> : n}
                   </span>
+                  <span className="tw:flex-1 tw:text-[16px] tw:font-semibold tw:text-[#101828]">{s.title}</span>
+                  <span className="tw:hidden tw:text-right tw:text-[13px] tw:text-[#475467] tw:sm:inline">{s.hint}</span>
                 </button>
-              </li>
+
+                {isOn && (
+                  <div
+                    id={`guide-step-${n}-panel`}
+                    role="region"
+                    aria-labelledby={`guide-step-${n}`}
+                    className="tw:flex tw:flex-col tw:gap-3 tw:px-4 tw:pb-4 tw:sm:pl-[60px]"
+                  >
+                    {body(s, i)}
+                  </div>
+                )}
+              </div>
             );
           })}
-        </ol>
-
-        {/* Row 2: the active step (1/3) + the sample screen (2/3), same height (the shorter one stretches) */}
-        <div className="tw:grid tw:gap-8 tw:lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-          <div
-            id="guide-step-panel"
-            role="region"
-            aria-labelledby={`guide-step-${cur}`}
-            className="tw:flex tw:min-w-0 tw:flex-col tw:gap-3.5 tw:rounded-[18px] tw:border tw:border-[#0d4640] tw:bg-[#e5f0ec] tw:p-5 tw:sm:p-6"
-          >
-            <div className="tw:flex tw:flex-col tw:gap-1">
-              <span className="tw:text-[13px] tw:font-semibold tw:text-[#475467]">{t('steps.progress', { cur, total })}</span>
-              <h3 className="tw:m-0 tw:text-[22px] tw:leading-tight tw:font-bold tw:text-[#101828]">{active.title}</h3>
-            </div>
-            {body(active, cur - 1)}
-            {guidance}
-          </div>
-          {/* a sample screen only on desktop (lg+): too small to read on tablet / mobile; a live tool (`side`) always */}
-          {/* a live tool (`side`) next to a long form: sticks below the header so its output stays in view while filling in */}
-          <div
-            className={`tw:min-w-0 tw:flex-col ${preview || sideIllustration ? 'tw:hidden tw:lg:flex' : 'tw:flex tw:gap-3 tw:lg:sticky tw:lg:top-28 tw:lg:self-start'}`}
-          >
-            {screen}
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div ref={gridRef} className="tw:grid tw:items-start tw:gap-8 tw:lg:grid-cols-2">
-      {/* Left: progress + accordion of steps */}
-      <div className="tw:flex tw:min-w-0 tw:flex-col tw:gap-3">
-        <div className="tw:flex tw:items-center tw:gap-3 tw:text-[14px] tw:font-medium tw:text-[#475467]">
-          <span className="tw:whitespace-nowrap">{t('steps.progress', { cur, total })}</span>
-          <div
-            className="tw:h-1.5 tw:flex-1 tw:overflow-hidden tw:rounded-full tw:bg-[#eaecf0]"
-            role="progressbar"
-            aria-valuemin={1}
-            aria-valuemax={total}
-            aria-valuenow={cur}
-            aria-label={t('steps.progress', { cur, total })}
-          >
-            <div
-              className="tw:h-full tw:rounded-full tw:bg-[#0d4640] tw:transition-[width] tw:duration-300"
-              style={{ width: `${Math.round((cur / total) * 100)}%` }}
-            />
-          </div>
         </div>
 
-        {steps.map((s, i) => {
-          const n = i + 1;
-          const isOn = n === cur;
-          const done = n < cur;
-          return (
-            <div
-              key={s.title}
-              ref={(el) => {
-                stepRefs.current[i] = el;
-              }}
-              className={`tw:overflow-hidden tw:rounded-[14px] tw:border tw:transition-colors ${isOn ? 'tw:border-[#0d4640] tw:bg-[#e5f0ec]' : 'tw:border-[#eaecf0] tw:bg-white tw:hover:border-[#b5d3c9]'}`}
-            >
-              <button
-                type="button"
-                id={`guide-step-${n}`}
-                aria-expanded={isOn}
-                aria-controls={`guide-step-${n}-panel`}
-                onClick={() => pick(n)}
-                className="tw:flex tw:min-h-14 tw:w-full tw:cursor-pointer tw:items-center tw:gap-3.5 tw:border-0 tw:bg-transparent tw:px-4 tw:py-3.5 tw:text-left"
-                style={{ fontFamily: FONT }}
-              >
-                <span
-                  className={`tw:flex tw:size-[30px] tw:flex-none tw:items-center tw:justify-center tw:rounded-full tw:text-[14px] tw:font-bold ${isOn || done ? 'tw:bg-[#0d4640] tw:text-white' : 'tw:bg-[#f2f4f7] tw:text-[#344054]'}`}
-                >
-                  {done ? <FontAwesomeIcon icon={faCheck} aria-hidden="true" /> : n}
-                </span>
-                <span className="tw:flex-1 tw:text-[16px] tw:font-semibold tw:text-[#101828]">{s.title}</span>
-                <span className="tw:hidden tw:text-right tw:text-[13px] tw:text-[#475467] tw:sm:inline">{s.hint}</span>
-              </button>
-
-              {isOn && (
-                <div
-                  id={`guide-step-${n}-panel`}
-                  role="region"
-                  aria-labelledby={`guide-step-${n}`}
-                  className="tw:flex tw:flex-col tw:gap-3 tw:px-4 tw:pb-4 tw:sm:pl-[60px]"
-                >
-                  {body(s, i)}
-                </div>
-              )}
-            </div>
-          );
-        })}
+        {/* Right: sample screen or custom content + do/avoid / note for the active step */}
+        <div className="tw:flex tw:min-w-0 tw:flex-col tw:gap-3.5 tw:lg:sticky tw:lg:top-28">
+          {screen}
+          {guidance}
+        </div>
       </div>
-
-      {/* Right: sample screen or custom content + do/avoid / note for the active step */}
-      <div className="tw:flex tw:min-w-0 tw:flex-col tw:gap-3.5 tw:lg:sticky tw:lg:top-28">
-        {screen}
-        {guidance}
-      </div>
-    </div>
+    </CurrentStep>
   );
 }

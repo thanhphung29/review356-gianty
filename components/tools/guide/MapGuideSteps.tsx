@@ -85,7 +85,7 @@ export default function MapGuideSteps({
           <Zone on={on('code')} className="tw:flex tw:flex-col tw:gap-1.5 tw:rounded-xl">
             <div className="tw:flex tw:items-center tw:justify-between tw:gap-3">
               <span className="tw:text-[13px] tw:font-semibold tw:text-[#344054]">{te('result')}</span>
-              <CopyButton text={code} />
+              <CopyButton text={code} content="map_code" />
             </div>
             {/* Same block as the other tools: the code shape is shown dimmed until a business is entered. */}
             <pre className="code-scroll tw:m-0 tw:max-h-[240px] tw:overflow-auto tw:rounded-xl tw:bg-[#0f2a27] tw:p-4 tw:text-[12.5px] tw:leading-relaxed tw:break-all tw:whitespace-pre-wrap tw:text-[#e5f0ec]">

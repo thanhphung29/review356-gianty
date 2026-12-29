@@ -9,6 +9,16 @@ type Info = { tool: ToolSlug; titles: string[] };
 
 const StepInfo = createContext<Info | null>(null);
 
+/** Number of the step currently open, set by <GuideSteps> for whatever it renders. */
+export const CurrentStep = createContext<number | null>(null);
+
+/** GA params of the open step (empty outside the steps). */
+export function useStepParams(): Record<string, string> {
+  const info = useContext(StepInfo);
+  const step = useContext(CurrentStep);
+  return info && step ? { step_number: String(step), step_title: info.titles[step - 1] ?? '' } : {};
+}
+
 /** Which tool the steps inside belong to, and their Vietnamese titles (GA reports: one step = one row in any language). */
 export function StepTracking({ tool, titles, children }: Info & { children: ReactNode }) {
   return <StepInfo value={{ tool, titles }}>{children}</StepInfo>;

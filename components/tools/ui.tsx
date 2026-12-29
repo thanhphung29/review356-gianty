@@ -1,9 +1,11 @@
 'use client';
 
 import { useEffect, useRef, useState, type InputHTMLAttributes, type ReactNode } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCheck, faCopy } from '@fortawesome/free-solid-svg-icons';
+import { track } from '@/lib/analytics';
+import { useStepParams } from './guide/step-tracking';
 
 export const inputClass =
   'tw:w-full tw:min-w-0 tw:rounded-xl tw:border tw:border-[#0d464033] tw:bg-white tw:px-3.5 tw:py-2.5 tw:text-[15px] tw:text-[#17231f] tw:outline-none tw:transition tw:focus:border-[#0d4640] tw:focus:ring-2 tw:focus:ring-[#0d46401f]';
@@ -22,9 +24,15 @@ export function TextInput(props: InputHTMLAttributes<HTMLInputElement>) {
   return <input {...props} className={inputClass} />;
 }
 
+/** What can be copied, and the tool it belongs to (GA event `tool_copy`). */
+const COPY_TOOL = { utm_link: 'tracking-link', review_link: 'tracking-link', schema_code: 'local-business-schema', map_code: 'map-embed' } as const;
+export type CopyContent = keyof typeof COPY_TOOL;
+
 /** Copy-to-clipboard button with a short "copied" confirmation. */
-export function CopyButton({ text }: { text: string }) {
+export function CopyButton({ text, content }: { text: string; content: CopyContent }) {
   const t = useTranslations('tools');
+  const locale = useLocale();
+  const stepParams = useStepParams();
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -38,6 +46,7 @@ export function CopyButton({ text }: { text: string }) {
         } catch {
           return;
         }
+        track('tool_copy', { tool_name: COPY_TOOL[content], copy_content: content, ...stepParams, tool_language: locale });
         setCopied(true);
         clearTimeout(timer.current);
         timer.current = setTimeout(() => setCopied(false), 1800);
@@ -59,12 +68,12 @@ export function CopyButton({ text }: { text: string }) {
 }
 
 /** Read-only link with a copy button. `placeholder`: an example shown dimmed while `value` is empty (copy stays disabled). */
-export function Output({ label, value, placeholder }: { label: string; value: string; placeholder?: string }) {
+export function Output({ label, value, placeholder, content }: { label: string; value: string; placeholder?: string; content: CopyContent }) {
   return (
     <div className="tw:flex tw:flex-col tw:gap-1.5">
       <div className="tw:flex tw:items-center tw:justify-between tw:gap-3">
         <span className="tw:text-[13px] tw:font-semibold tw:text-[#52615c]">{label}</span>
-        <CopyButton text={value} />
+        <CopyButton text={value} content={content} />
       </div>
       <div
         className="tw:rounded-xl tw:border tw:border-dashed tw:border-[#0d464040] tw:bg-white tw:px-3.5 tw:py-3 tw:text-[14px] tw:break-all tw:text-[#0d4640]"
