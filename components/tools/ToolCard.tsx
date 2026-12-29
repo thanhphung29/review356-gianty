@@ -1,7 +1,10 @@
+'use client';
+
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowRight } from '@fortawesome/free-solid-svg-icons';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
+import { track } from '@/lib/analytics';
 import type { TOOLS } from '@/lib/tools';
 import KindLabel from './KindLabel';
 import StarText from './StarText';
@@ -15,10 +18,12 @@ type Tool = (typeof TOOLS)[number];
  */
 export default function ToolCard({ tool }: { tool: Tool }) {
   const t = useTranslations('tools');
+  const locale = useLocale();
   return (
     <Link
       href={`/tools/${tool.slug}`}
-        prefetch
+      prefetch
+      onClick={() => track('tool_click', { tool_name: tool.slug, tool_location: 'tools_page', tool_language: locale })}
       className="tw:group tw:flex tw:h-full tw:flex-col tw:gap-4 tw:rounded-2xl tw:border tw:border-[#0d464021] tw:bg-white tw:p-6 tw:transition tw:duration-200 tw:hover:-translate-y-1 tw:hover:border-[#0d464040] tw:hover:shadow-[0_18px_44px_rgba(13,70,64,.11)]"
     >
       <div className="tw:flex tw:items-center tw:gap-4">
