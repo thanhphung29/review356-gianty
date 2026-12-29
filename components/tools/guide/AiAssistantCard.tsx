@@ -108,8 +108,9 @@ export default function AiAssistantCard({ ns, location }: { ns: string; location
     if ((prev.open && !open) || (prev.busy && !busy)) setWaiting(false);
   }
 
-  const send = (text: string, where: string) => {
-    if (!text.trim() || !askAi(text, where, { params: askParams() })) return;
+  /** `chip`: number of the suggested question, when one was clicked. */
+  const send = (text: string, where: string, chip?: number) => {
+    if (!text.trim() || !askAi(text, where, { params: askParams({ chip }) })) return;
     setQ('');
     setAsked(true);
     setWaiting(true);
@@ -209,11 +210,11 @@ export default function AiAssistantCard({ ns, location }: { ns: string; location
       </div>
 
       <div className="tw:flex tw:flex-wrap tw:gap-2">
-        {chips.map((c) => (
+        {chips.map((c, i) => (
           <button
             key={c}
             type="button"
-            onClick={() => send(c, `${location}_chip`)}
+            onClick={() => send(c, `${location}_chip`, i + 1)}
             className="tw:min-h-10 tw:cursor-pointer tw:rounded-full tw:border tw:border-[#eaecf0] tw:bg-[#f2f4f7] tw:px-3.5 tw:py-2 tw:text-left tw:text-[#344054] tw:transition-colors tw:hover:border-[#b5d3c9] tw:hover:bg-[#e5f0ec] tw:hover:text-[#0d4640]"
             style={{ font: '400 14px/1.4 var(--font-be-vietnam-pro), sans-serif' }}
           >

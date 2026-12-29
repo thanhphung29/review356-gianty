@@ -209,9 +209,10 @@ export default async function GuidePage({ slug, hl }: { slug: ToolSlug; hl: stri
   const mistakes = g.raw('mistakes.items') as Mistake[];
   // Vietnamese step titles for GA (the calculator page has no steps).
   const stepTitles = guide.preview === 'calculator' ? [] : ((await getTranslations({ locale: 'vi', namespace: ns })).raw('steps.items') as { title: string }[]).map((x) => x.title);
+  const viChips = (await getTranslations({ locale: 'vi', namespace: ns })).raw('ai.chips') as string[];
 
   return (
-    <StepTracking tool={slug} titles={stepTitles}>
+    <StepTracking tool={slug} titles={stepTitles} chips={viChips}>
       <article className="tw:flex tw:flex-col">
         {/* Hero */}
         <section className={`${BLEED} tw:-mt-12 tw:bg-[#e5f0ec] tw:pt-12 tw:pb-14 tw:md:-mt-16 tw:md:pt-14 tw:md:pb-16`}>

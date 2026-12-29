@@ -5,7 +5,7 @@ import { useLocale } from 'next-intl';
 import { track } from '@/lib/analytics';
 import type { ToolSlug } from '@/lib/tools';
 
-type Info = { tool: ToolSlug; titles: string[] };
+type Info = { tool: ToolSlug; titles: string[]; chips: string[] };
 
 const StepInfo = createContext<Info | null>(null);
 
@@ -19,18 +19,19 @@ export function useStepParams(): Record<string, string> {
   return info && step ? { step_number: String(step), step_title: info.titles[step - 1] ?? '' } : {};
 }
 
-/** Which tool the page inside is about, and the Vietnamese titles of its steps (GA reports: one step = one row in any language). */
-export function StepTracking({ tool, titles, children }: Info & { children: ReactNode }) {
-  return <StepInfo value={{ tool, titles }}>{children}</StepInfo>;
+/** Which tool the page inside is about, and the Vietnamese texts of its steps and suggested questions (GA reports: one row in any language). */
+export function StepTracking({ tool, titles, chips, children }: Info & { children: ReactNode }) {
+  return <StepInfo value={{ tool, titles, chips }}>{children}</StepInfo>;
 }
 
-/** GA params of an "Ask AI" click: the tool, the language and, for the button of a step, that step. */
+/** GA params of an "Ask AI" click: the tool, the language and the step or suggested question (1-based) it came from. */
 export function useAskParams() {
   const info = useContext(StepInfo);
   const locale = useLocale();
-  return (step?: number): Record<string, string> => ({
+  return ({ step, chip }: { step?: number; chip?: number } = {}): Record<string, string> => ({
     ...(info && { tool_name: info.tool }),
     ...(info && step ? { step_number: String(step), step_title: info.titles[step - 1] ?? '' } : {}),
+    ...(info && chip ? { chip_number: String(chip), chip_title: info.chips[chip - 1] ?? '' } : {}),
     tool_language: locale,
   });
 }
