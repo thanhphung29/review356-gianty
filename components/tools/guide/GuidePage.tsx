@@ -46,6 +46,7 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import { Link } from '@/i18n/navigation';
 import { getTool, localizedHelpUrl, type ToolSlug } from '@/lib/tools';
+import NextStepLink from './NextStepLink';
 import ToolsCtaButton from './ToolsCtaButton';
 import AiAssistantCard from './AiAssistantCard';
 import GuideSteps from './GuideSteps';
@@ -357,8 +358,9 @@ export default async function GuidePage({ slug, hl }: { slug: ToolSlug; hl: stri
           <ul className="tw:m-0 tw:grid tw:list-none tw:gap-4 tw:p-0 tw:md:grid-cols-3">
             {guide.next.map((n, i) => (
               <li key={n} className="tw:flex">
-                <Link
-                  href={`/tools/${n}`}
+                <NextStepLink
+                  from={slug}
+                  to={n}
                   className="tw:group tw:flex tw:w-full tw:flex-col tw:gap-2.5 tw:rounded-2xl tw:border tw:border-transparent tw:bg-white tw:p-5 tw:transition-[border-color,box-shadow,translate] tw:hover:-translate-y-0.5 tw:hover:border-[#b5d3c9] tw:hover:shadow-[0_12px_28px_rgba(13,70,64,.1)]"
                 >
                   <span className="tw:text-[13px] tw:font-bold tw:text-[#e55942]">{i + 1}</span>
@@ -368,7 +370,7 @@ export default async function GuidePage({ slug, hl }: { slug: ToolSlug; hl: stri
                     {s('next.open')}
                     <FontAwesomeIcon icon={faArrowRight} className="tw:transition-transform tw:group-hover:translate-x-0.5" aria-hidden="true" />
                   </span>
-                </Link>
+                </NextStepLink>
               </li>
             ))}
           </ul>
