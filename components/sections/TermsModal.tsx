@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import { useTerms } from '@/components/terms/TermsContext';
+import { track } from "@/lib/analytics";
 
 export default function TermsModal() {
   const t = useTranslations("termsModal");
@@ -76,7 +77,7 @@ export default function TermsModal() {
           <div style={{ fontSize: "15px", fontWeight: "700", color: "#17231f", margin: "22px 0 8px" }}>{t("general.heading")}</div>
           <p style={{ fontSize: "13px", lineHeight: "1.7", color: "#66736f", margin: "0 0 12px" }}>{t("general.governingLaw")}</p>
           <p style={{ fontSize: "13px", lineHeight: "1.7", color: "#66736f", margin: "0 0 12px" }}>{t("general.entireAgreement")}</p>
-          <p style={{ fontSize: "13px", lineHeight: "1.7", color: "#66736f", margin: "0 0 12px" }} dangerouslySetInnerHTML={{ __html: t.raw("general.contact") }} />
+          <p style={{ fontSize: "13px", lineHeight: "1.7", color: "#66736f", margin: "0 0 12px" }} onClick={(e) => { if ((e.target as HTMLElement).closest('a[href^="mailto:"]')) track("contact_click", { contact_method: "email", contact_location: "terms" }); }} dangerouslySetInnerHTML={{ __html: t.raw("general.contact") }} />
         </div>
       </div>
     </div>

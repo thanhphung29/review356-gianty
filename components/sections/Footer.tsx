@@ -38,9 +38,9 @@ export default function Footer() {
             <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
               <a href="https://zalo.me/3120150977239370107" target="_blank" rel="noopener" onClick={() => track("zalo_click", { zalo_location: "footer" })} style={{ fontSize: "13px", color: "rgba(250,248,245,.35)" }} onMouseOver={(e) => { e.currentTarget.style.color='#E3A73C' }} onMouseOut={(e) => { e.currentTarget.style.color='rgba(250,248,245,.35)' }}>Zalo</a>
               {" "}
-              <a href="mailto:review365@gianty.com.vn" style={{ fontSize: "13px", color: "rgba(250,248,245,.35)" }} onMouseOver={(e) => { e.currentTarget.style.color='#E3A73C' }} onMouseOut={(e) => { e.currentTarget.style.color='rgba(250,248,245,.35)' }}>Email</a>
+              <a href="mailto:review365@gianty.com.vn" onClick={() => track("contact_click", { contact_method: "email", contact_location: "footer" })} style={{ fontSize: "13px", color: "rgba(250,248,245,.35)" }} onMouseOver={(e) => { e.currentTarget.style.color='#E3A73C' }} onMouseOut={(e) => { e.currentTarget.style.color='rgba(250,248,245,.35)' }}>Email</a>
               {" "}
-              <a href="tel:0362652365" style={{ fontSize: "13px", color: "rgba(250,248,245,.35)" }} onMouseOver={(e) => { e.currentTarget.style.color='#E3A73C' }} onMouseOut={(e) => { e.currentTarget.style.color='rgba(250,248,245,.35)' }}>Hotline</a>
+              <a href="tel:0362652365" onClick={() => track("contact_click", { contact_method: "phone", contact_location: "footer" })} style={{ fontSize: "13px", color: "rgba(250,248,245,.35)" }} onMouseOver={(e) => { e.currentTarget.style.color='#E3A73C' }} onMouseOut={(e) => { e.currentTarget.style.color='rgba(250,248,245,.35)' }}>Hotline</a>
             </div>
           </div>
           <div>
