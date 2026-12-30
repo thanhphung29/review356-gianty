@@ -232,7 +232,7 @@ export default async function GuidePage({ slug, hl }: { slug: ToolSlug; hl: stri
               {g('title')}
             </h1>
             <p className="tw:text-balance tw:m-0 tw:max-w-[640px] tw:text-[17px] tw:leading-[1.6] tw:text-[#475467]">{g('intro')}</p>
-            <AiAssistantCard ns={ns} location={`${guide.ns}_hero`} />
+            <AiAssistantCard ns={ns} />
             <a href="#steps" className="tw:group tw:flex tw:items-center tw:gap-2 tw:px-1 tw:py-2.5 tw:text-[15px] tw:font-semibold">
               <span className="tw:text-[#0d4640] tw:group-hover:text-[#145b53] tw:group-hover:underline tw:underline-offset-4">{g('toSteps')}</span>
               <FontAwesomeIcon icon={faArrowDown} className="tw:text-[#0d4640] tw:transition-transform tw:group-hover:translate-y-0.5" aria-hidden="true" />
@@ -247,15 +247,15 @@ export default async function GuidePage({ slug, hl }: { slug: ToolSlug; hl: stri
             <p className="tw:m-0 tw:text-[16px] tw:text-[#475467]">{g('steps.text')}</p>
           </div>
           {guide.preview === 'schema' ? (
-            <SchemaGuideSteps ns={ns} location={guide.ns} layout={guide.stepsLayout} icons={guide.stepIcons} />
+            <SchemaGuideSteps ns={ns} layout={guide.stepsLayout} icons={guide.stepIcons} />
           ) : guide.preview === 'map' ? (
-            <MapGuideSteps ns={ns} location={guide.ns} layout={guide.stepsLayout} icons={guide.stepIcons} />
+            <MapGuideSteps ns={ns} layout={guide.stepsLayout} icons={guide.stepIcons} />
           ) : guide.preview === 'tracking' ? (
-            <TrackingGuideSteps ns={ns} location={guide.ns} layout={guide.stepsLayout} icons={guide.stepIcons} />
+            <TrackingGuideSteps ns={ns} layout={guide.stepsLayout} icons={guide.stepIcons} />
           ) : guide.preview === 'calculator' ? (
             <ReviewCalculator />
           ) : (
-            <GuideSteps ns={ns} preview={guide.preview} layout={guide.stepsLayout} icons={guide.stepIcons} location={guide.ns} />
+            <GuideSteps ns={ns} preview={guide.preview} layout={guide.stepsLayout} icons={guide.stepIcons} />
           )}
         </section>
 
@@ -302,7 +302,7 @@ export default async function GuidePage({ slug, hl }: { slug: ToolSlug; hl: stri
 
             <AskAiButton
               question={g('mistakes.askQuestion')}
-              location={`${guide.ns}_mistakes`}
+              location="mistakes"
               className="tw:inline-flex tw:items-center tw:gap-2 tw:self-start tw:rounded-full tw:border tw:border-solid tw:border-[#4f7f78] tw:bg-transparent tw:px-[18px] tw:py-2.5 tw:text-left tw:text-[15px] tw:font-semibold tw:text-white tw:transition-colors tw:hover:border-white tw:hover:bg-white/10"
             >
               <ChatIcon />

@@ -15,12 +15,10 @@ const ZONES = [['code'], ['copy'], ['code'], ['code']] as const;
 /** Schema LocalBusiness guide: the form lives in step 1, the JSON-LD (updated live) on the right. */
 export default function SchemaGuideSteps({
   ns,
-  location,
   layout,
   icons,
 }: {
   ns: string;
-  location: string;
   layout?: 'accordion' | 'rows';
   icons?: IconDefinition[];
 }) {
@@ -31,7 +29,6 @@ export default function SchemaGuideSteps({
   return (
     <GuideSteps
       ns={ns}
-      location={location}
       layout={layout}
       icons={icons}
       hideSideLabel

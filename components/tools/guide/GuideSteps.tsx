@@ -23,7 +23,6 @@ const SMALL_BTN = { fontFamily: FONT, fontSize: 14, fontWeight: 600, lineHeight:
  */
 type Props = {
   ns: string;
-  location: string;
   layout?: 'accordion' | 'rows';
   /** 'rows' layout: one icon per step, shown in a map pin like the /tools cards (default: the step number) */
   icons?: IconDefinition[];
@@ -70,7 +69,6 @@ function linkify(text: string, links: Record<string, string> | undefined, newTab
 
 export default function GuideSteps({
   ns,
-  location,
   layout = 'accordion',
   icons,
   preview,
@@ -224,7 +222,7 @@ export default function GuideSteps({
       <div className="tw:flex tw:flex-wrap tw:gap-2.5 tw:lg:gap-1.5">
         <button
           type="button"
-          onClick={() => askAi(t('steps.askQuestion', { n: i + 1, title: s.title }), `${location}_step`, { params: askParams({ step: i + 1 }) })}
+          onClick={() => askAi(t('steps.askQuestion', { n: i + 1, title: s.title }), 'step', { params: askParams({ step: i + 1 }) })}
           className="tw:inline-flex tw:min-h-[38px] tw:cursor-pointer tw:items-center tw:gap-1.5 tw:rounded-full tw:border tw:border-[#b5d3c9] tw:bg-white tw:px-3.5 tw:py-2 tw:text-[14px] tw:whitespace-nowrap tw:lg:px-3 tw:font-semibold tw:text-[#0d4640] tw:transition-colors tw:hover:bg-[#f2f8f5]"
           style={SMALL_BTN}
         >
