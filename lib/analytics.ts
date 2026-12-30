@@ -6,5 +6,6 @@ import { sendGAEvent } from '@next/third-parties/google';
  */
 export function track(name: string, params?: Record<string, string>) {
   if (typeof window === 'undefined' || !process.env.NEXT_PUBLIC_GA_ID) return;
-  sendGAEvent('event', name, params ?? {});
+  // the site's Japanese locale is `jp` (URL /jp); report it as the language code `ja`
+  sendGAEvent('event', name, params?.tool_language === 'jp' ? { ...params, tool_language: 'ja' } : (params ?? {}));
 }
