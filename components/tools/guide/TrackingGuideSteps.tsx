@@ -37,6 +37,7 @@ export default function TrackingGuideSteps({
       icons={icons}
       zones={ZONES}
       sideIllustration
+      formChanged={(i) => (i === 0 ? state.websiteChanged : i === 3 ? state.reviewChanged : undefined)}
       extra={(i) => (i === 0 ? <WebsiteLinkFields state={state} /> : i === 3 ? <ReviewLinkFields state={state} /> : null)}
       side={(on) => (
         <div className="tw:flex tw:flex-col tw:gap-3" aria-hidden="true">

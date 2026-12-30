@@ -39,6 +39,8 @@ type Props = {
   zones?: readonly (readonly string[])[];
   /** extra content inside a step's panel (e.g. the form of a tool), by step index */
   extra?: (index: number) => ReactNode;
+  /** steps with a form: has the visitor changed it (undefined = no form in that step); sent with "Next" / "Start over" */
+  formChanged?: (index: number) => boolean | undefined;
   /** phrases in the step texts that become links (new tab), e.g. { 'Rich Results Test': 'https://…' } */
   textLinks?: Record<string, string>;
 };
@@ -77,6 +79,7 @@ export default function GuideSteps({
   hideSideLabel,
   zones: sideZones = [],
   extra,
+  formChanged,
   textLinks,
 }: Props) {
   const t = useTranslations(ns);
@@ -92,7 +95,9 @@ export default function GuideSteps({
   const trackStep = useTrackStep();
   const askParams = useAskParams();
   const pick = (n: number, action: 'step' | 'next' | 'restart' = 'step') => {
-    trackStep(n, action);
+    // `cur` is still the step being left
+    const changed = action === 'step' ? undefined : formChanged?.(cur - 1);
+    trackStep(n, action, changed === undefined ? undefined : { step: cur, changed });
     userPicked.current = true;
     setCur(n);
   };

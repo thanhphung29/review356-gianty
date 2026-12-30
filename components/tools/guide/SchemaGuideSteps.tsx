@@ -36,6 +36,7 @@ export default function SchemaGuideSteps({
       icons={icons}
       hideSideLabel
       zones={ZONES}
+      formChanged={(i) => (i === 0 ? state.changed : undefined)}
       extra={(i) => (i === 0 ? <SchemaFields state={state} /> : null)}
       // step 4: the test's name in the text links to it
       textLinks={{ 'Rich Results Test': RICH_RESULTS_TEST, 'リッチリザルト テスト': RICH_RESULTS_TEST }}

@@ -40,6 +40,9 @@ export function useMapEmbed() {
     previewQuery,
     code,
     placeholder,
+    // differs from the pre-filled values (GA `form_changed`)
+    queryChanged: query !== '',
+    sizeChanged: width !== '100%' || height !== '400' || zoom !== 16,
   };
 }
 export type MapEmbedState = ReturnType<typeof useMapEmbed>;

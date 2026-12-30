@@ -36,12 +36,22 @@ export function useAskParams() {
   });
 }
 
-/** GA `step_click`. `action`: the step itself in the stepper / list, or the "Next" / "Start over" button of a step. */
+/**
+ * GA `step_click`. `action`: the step itself in the stepper / list, or the "Next" / "Start over" button of a step.
+ * `form`: the step being left has a form ("Next" / "Start over" only) and whether the visitor changed it.
+ */
 export function useTrackStep() {
   const info = useContext(StepInfo);
   const locale = useLocale();
-  return (step: number, action: 'step' | 'next' | 'restart') => {
+  return (step: number, action: 'step' | 'next' | 'restart', form?: { step: number; changed: boolean }) => {
     if (!info) return;
-    track('step_click', { tool_name: info.tool, step_number: String(step), step_title: info.titles[step - 1] ?? '', step_action: action, tool_language: locale });
+    track('step_click', {
+      tool_name: info.tool,
+      step_number: String(step),
+      step_title: info.titles[step - 1] ?? '',
+      step_action: action,
+      ...(form && { form_step: String(form.step), form_changed: String(form.changed) }),
+      tool_language: locale,
+    });
   };
 }
