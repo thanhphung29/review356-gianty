@@ -85,7 +85,7 @@ function PulseDot() {
  * "Chatting" badge, the button becomes "Send to chat" and the line under the box says "replying…" / "conversation
  * open · N messages"; once closed: "N messages so far" + "View conversation".
  */
-export default function AiAssistantCard({ ns, location }: { ns: string; location: string }) {
+export default function AiAssistantCard({ ns }: { ns: string }) {
   const t = useTranslations('tools.guide.ai');
   const tp = useTranslations(`${ns}.ai`);
   const [q, setQ] = useState('');
@@ -143,7 +143,7 @@ export default function AiAssistantCard({ ns, location }: { ns: string; location
         className="tw:flex tw:flex-col tw:gap-2.5 tw:sm:flex-row tw:sm:items-stretch"
         onSubmit={(e) => {
           e.preventDefault();
-          send(q, location);
+          send(q, 'hero');
         }}
       >
         <label htmlFor="guide-ask" className="tw:sr-only">
@@ -199,7 +199,7 @@ export default function AiAssistantCard({ ns, location }: { ns: string; location
             )}
             <button
               type="button"
-              onClick={() => askAi('', `${location}_reopen`, { params: askParams() })}
+              onClick={() => askAi('', 'hero_reopen', { params: askParams() })}
               className="tw:inline-flex tw:min-h-9 tw:cursor-pointer tw:items-center tw:gap-1.5 tw:rounded-full tw:border tw:border-[#b5d3c9] tw:bg-white tw:px-3.5 tw:py-1.5 tw:text-[#0d4640] tw:transition-colors tw:hover:bg-[#f2f8f5]"
               style={{ font: '600 13px/1.4 var(--font-be-vietnam-pro), sans-serif' }}
             >
@@ -214,7 +214,7 @@ export default function AiAssistantCard({ ns, location }: { ns: string; location
           <button
             key={c}
             type="button"
-            onClick={() => send(c, `${location}_chip`, i + 1)}
+            onClick={() => send(c, 'hero_chip', i + 1)}
             className="tw:min-h-10 tw:cursor-pointer tw:rounded-full tw:border tw:border-[#eaecf0] tw:bg-[#f2f4f7] tw:px-3.5 tw:py-2 tw:text-left tw:text-[#344054] tw:transition-colors tw:hover:border-[#b5d3c9] tw:hover:bg-[#e5f0ec] tw:hover:text-[#0d4640]"
             style={{ font: '400 14px/1.4 var(--font-be-vietnam-pro), sans-serif' }}
           >

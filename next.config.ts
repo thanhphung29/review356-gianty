@@ -41,7 +41,9 @@ const nextConfig: NextConfig = {
     return [
       { source: "/index.html", destination: "/", permanent: true },
       { source: "/en.html", destination: "/en", permanent: true },
-      { source: "/jp.html", destination: "/jp", permanent: true },
+      { source: "/jp.html", destination: "/ja", permanent: true },
+      // Japanese pages moved from /jp to /ja
+      { source: "/jp/:path*", destination: "/ja/:path*", permanent: true },
     ];
   },
 };

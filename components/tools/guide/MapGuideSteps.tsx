@@ -35,12 +35,10 @@ function MapSketch({ pinOn, label }: { pinOn: boolean; label: string }) {
 /** Map embed guide: the fields live in steps 1–2; the map preview and the embed code (live) on the right. */
 export default function MapGuideSteps({
   ns,
-  location,
   layout,
   icons,
 }: {
   ns: string;
-  location: string;
   layout?: 'accordion' | 'rows';
   icons?: IconDefinition[];
 }) {
@@ -52,10 +50,10 @@ export default function MapGuideSteps({
   return (
     <GuideSteps
       ns={ns}
-      location={location}
       layout={layout}
       icons={icons}
       zones={ZONES}
+      formChanged={(i) => (i === 0 ? state.queryChanged : i === 1 ? state.sizeChanged : undefined)}
       extra={(i) => (i === 0 ? <MapQueryField state={state} /> : i === 1 ? <MapSizeFields state={state} /> : null)}
       side={(on) => (
         <>

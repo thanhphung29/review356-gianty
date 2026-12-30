@@ -35,6 +35,9 @@ export function useTrackingLink() {
     setPlaceId,
     tracked,
     invalid: website.length > 8 && !tracked,
+    // differs from the pre-filled values (GA `form_changed`)
+    websiteChanged: website !== 'https://' || campaign !== 'gbp',
+    reviewChanged: placeId !== '',
     reviewLink: id ? `https://search.google.com/local/writereview?placeid=${encodeURIComponent(id)}` : '',
   };
 }

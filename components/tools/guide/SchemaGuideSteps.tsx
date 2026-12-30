@@ -15,12 +15,10 @@ const ZONES = [['code'], ['copy'], ['code'], ['code']] as const;
 /** Schema LocalBusiness guide: the form lives in step 1, the JSON-LD (updated live) on the right. */
 export default function SchemaGuideSteps({
   ns,
-  location,
   layout,
   icons,
 }: {
   ns: string;
-  location: string;
   layout?: 'accordion' | 'rows';
   icons?: IconDefinition[];
 }) {
@@ -31,11 +29,11 @@ export default function SchemaGuideSteps({
   return (
     <GuideSteps
       ns={ns}
-      location={location}
       layout={layout}
       icons={icons}
       hideSideLabel
       zones={ZONES}
+      formChanged={(i) => (i === 0 ? state.changed : undefined)}
       extra={(i) => (i === 0 ? <SchemaFields state={state} /> : null)}
       // step 4: the test's name in the text links to it
       textLinks={{ 'Rich Results Test': RICH_RESULTS_TEST, 'リッチリザルト テスト': RICH_RESULTS_TEST }}

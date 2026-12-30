@@ -77,7 +77,9 @@ export function useSchema() {
   const set = (k: keyof Form) => (e: { target: { value: string } }) => setF((s) => ({ ...s, [k]: e.target.value }));
   const toggleDay = (d: string) => setDays((s) => (s.includes(d) ? s.filter((x) => x !== d) : [...s, d]));
   const filled = (['name', 'url', 'phone', 'street', 'city', 'postal', 'image', 'priceRange', 'mapsUrl'] as const).some((k) => f[k].trim());
-  return { f, set, days, toggleDay, filled, code: buildSchema(f, days) };
+  // differs from the pre-filled values (GA `form_changed`)
+  const changed = (Object.keys(EMPTY) as (keyof Form)[]).some((k) => f[k] !== EMPTY[k]) || days.length !== ALL_DAYS.length;
+  return { f, set, days, toggleDay, filled, changed, code: buildSchema(f, days) };
 }
 export type SchemaState = ReturnType<typeof useSchema>;
 

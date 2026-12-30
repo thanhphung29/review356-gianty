@@ -15,12 +15,10 @@ const PILL = 'tw:rounded-full tw:border tw:border-solid tw:border-[#d0d5dd] tw:p
 /** Tracking link guide: the link builders live in steps 1 and 4; where each link is used is illustrated on the right. */
 export default function TrackingGuideSteps({
   ns,
-  location,
   layout,
   icons,
 }: {
   ns: string;
-  location: string;
   layout?: 'accordion' | 'rows';
   icons?: IconDefinition[];
 }) {
@@ -32,11 +30,11 @@ export default function TrackingGuideSteps({
   return (
     <GuideSteps
       ns={ns}
-      location={location}
       layout={layout}
       icons={icons}
       zones={ZONES}
       sideIllustration
+      formChanged={(i) => (i === 0 ? state.websiteChanged : i === 3 ? state.reviewChanged : undefined)}
       extra={(i) => (i === 0 ? <WebsiteLinkFields state={state} /> : i === 3 ? <ReviewLinkFields state={state} /> : null)}
       side={(on) => (
         <div className="tw:flex tw:flex-col tw:gap-3" aria-hidden="true">
