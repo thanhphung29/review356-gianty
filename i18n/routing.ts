@@ -1,10 +1,13 @@
 import { defineRouting } from 'next-intl/routing';
 
+/** URL prefix per locale. The Japanese locale is `jp` inside the code but `/ja` in URLs (the language code). */
+export const pathPrefix = { vi: '', en: '/en', jp: '/ja' } as const;
+
 export const routing = defineRouting({
   locales: ['vi', 'en', 'jp'],
   defaultLocale: 'vi',
-  // vi -> "/", en -> "/en", jp -> "/jp"
-  localePrefix: 'as-needed',
+  // vi -> "/", en -> "/en", jp -> "/ja" (old /jp URLs redirect, see next.config.ts)
+  localePrefix: { mode: 'as-needed', prefixes: { jp: pathPrefix.jp } },
   // The legacy site never auto-redirected by Accept-Language; "/" is always Vietnamese.
   localeDetection: false,
   // hreflang is emitted via <link rel="alternate"> metadata (uses "ja" for the jp route).

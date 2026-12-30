@@ -4,7 +4,7 @@ import { getMessages, setRequestLocale } from 'next-intl/server';
 import Script from 'next/script';
 import { GoogleAnalytics } from '@next/third-parties/google';
 import { notFound } from 'next/navigation';
-import { routing, htmlLang, ogLocale, type Locale } from '@/i18n/routing';
+import { routing, htmlLang, ogLocale, pathPrefix, type Locale } from '@/i18n/routing';
 import { env } from '@/lib/env';
 import { fontFamilyStyle, fontVariables } from '../fonts';
 import '@/lib/fontawesome';
@@ -14,7 +14,7 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-const path = (l: Locale) => (l === routing.defaultLocale ? '/' : `/${l}`);
+const path = (l: Locale) => pathPrefix[l] || '/';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       languages: {
         vi: `${env.siteUrl}/`,
         en: `${env.siteUrl}/en`,
-        ja: `${env.siteUrl}/jp`,
+        ja: `${env.siteUrl}${path('jp')}`,
         'x-default': `${env.siteUrl}/`,
       },
     },
